@@ -278,7 +278,7 @@ class Runtime:
         if not isinstance(data, dict) or data.get("command") not in {"start", "stop", "panic", "resume"}:
             raise ValueError("Choose Connect, Stop, Silence or Resume.")
         command = data["command"]
-        _keys(data, {"command", "mode"} if command == "start" else {"command"})
+        _keys(data, {"command", "mode", "connection", "host", "device"} if command == "start" else {"command"})
         if command == "start":
             if data.get("mode") != "wifi":
                 raise ValueError("This instrument uses the shared Wi-Fi connection.")
@@ -288,9 +288,11 @@ class Runtime:
                 with self.lock:
                     revision = self._input_revision
                     if self.running:
+                        if not self.wifi.same_input(data):
+                            raise ValueError("End the current session before changing devices.")
                         self._lease = self.clock()
                         return self._snapshot(self._lease)
-                self.wifi.prepare()
+                prepared = self.wifi.prepare_input(data)
                 with self.lock:
                     if revision != self._input_revision:
                         raise ValueError("Connection was cancelled.")
@@ -299,7 +301,7 @@ class Runtime:
                     self.adapter = self.wifi
                     self.source = {**self._idle(), "mode": "wifi"}
                     try:
-                        self.wifi.start()
+                        self.wifi.start(prepared)
                     except Exception:
                         self._stop("Wi-Fi could not start. Check the shared connection.", error=True)
                         raise

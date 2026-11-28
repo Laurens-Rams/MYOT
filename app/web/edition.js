@@ -1,5 +1,7 @@
 import {browserSystem, guideFor, setupProblem, systems} from './setup-guide.js';
 
+import {createDevicePicker} from './device-picker.js';
+
 const $ = selector => document.querySelector(selector);
 const token = $('meta[name="airfield-token"]')?.content;
 const detected = browserSystem(navigator);
@@ -19,6 +21,14 @@ let guestSignature;
 let lastObservedAt = -Infinity;
 let lastState;
 let action = 'connect';
+let homeWifi = true;
+let choseMode = false;
+let engineLoading;
+const openPicker = createDevicePicker({
+  request, info: () => ({...setupInfo, platform: setupInfo.platform || detected}),
+  liveHelper: () => local && !setupInfo.preview, prepare: loadEngine,
+  connect: startInput, showDialog: openDialog
+});
 
 function setText(element, value) {
   if (element && element.textContent !== value) element.textContent = value;
@@ -36,7 +46,7 @@ async function request(path, body) {
   try {
     response = await fetch(path, {
       method: body ? 'POST' : 'GET', cache: 'no-store', credentials: 'same-origin',
-      headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(12000)
+      headers, body: body && JSON.stringify(body), signal: AbortSignal.timeout(body?.command === 'start' ? 105000 : 15000)
     });
   } catch {
     throw Error('The local tool is unreachable. Check its terminal and try again.');
@@ -50,7 +60,7 @@ async function request(path, body) {
 function renderGuide() {
   const platform = setupInfo.platform || detected;
   const known = Object.hasOwn(systems, platform);
-  $('#guide-platform').hidden = known;
+  $('#guide-platform').hidden = known || topic === 'regular';
   const os = known ? platform : $('#guide-platform-select').value;
   const content = guideFor(topic, os, setupInfo.message);
   setText($('#guide-platform-name'), systems[os] || '');
@@ -95,13 +105,27 @@ $('#guest-dialog-close').onclick = () => guestDialog.close();
 function showSetup(next, nextTopic, message) {
   action = next;
   topic = nextTopic;
-  const labels = {connect: 'Connect', check: 'Check again', preparing: 'Preparing…', checking: 'Checking…', starting: 'Connecting…'};
+  const labels = {choose: 'Choose device', connect: 'Connect', check: 'Check again', preparing: 'Preparing…', checking: 'Checking…', starting: 'Connecting…'};
   setText(beginLabel, labels[next]);
-  begin.disabled = !['connect', 'check'].includes(next);
+  begin.disabled = !['connect', 'check', 'choose'].includes(next);
   setText($('#setup-status'), message);
   $('#show-guide').hidden = ['preparing', 'checking', 'starting'].includes(next);
   if (guide.open) renderGuide();
 }
+
+function selectMode(home, user = true) {
+  if (operation === 'starting') return;
+  if (user) choseMode = true;
+  homeWifi = home;
+  $('#home-mode').setAttribute('aria-pressed', String(home));
+  $('#hotspot-mode').setAttribute('aria-pressed', String(!home));
+  setError();
+  if (home) showSetup('choose', 'regular', 'Use the Wi-Fi your phone is already on.');
+  else if (local) check();
+  else showSetup('connect', 'launch', 'Start the local tool on your computer.');
+}
+$('#home-mode').onclick = () => selectMode(true);
+$('#hotspot-mode').onclick = () => selectMode(false);
 
 function phase(value) {
   document.body.dataset.phase = value;
@@ -194,15 +218,23 @@ function showState(state) {
     phase('setup');
     const message = state.source?.state === 'error' ? state.source.message : 'The session ended. Check the connection to start again.';
     setupInfo = {...setupInfo, ready: false, running: false, message};
-    showSetup('check', setupProblem(setupInfo)[0], message);
+    showSetup(homeWifi ? 'choose' : 'check', homeWifi ? 'regular' : setupProblem(setupInfo)[0], message);
     return;
   }
-  const live = Boolean(state.wifi?.phones?.length);
+  const regular = ['router', 'iphone'].includes(state.wifi?.input);
+  const live = Boolean(state.wifi?.phones?.some(phone => phone.associated));
+  $('#change-device').hidden = !regular;
+  $('#guest-info').hidden = regular;
   phase(live ? 'live' : 'waiting');
-  $('#guest-path').hidden = false;
-  guestNotice(state.guest_notice);
-  setText($('#waiting-title'), 'Join the shared Wi-Fi');
-  setText($('#waiting-message'), 'On your phone, join this computer’s hotspot. Open an app to bring the circle to life.');
+  $('#guest-path').hidden = regular;
+  if (regular) {
+    setText($('#waiting-title'), state.wifi.selected_device || 'Device connected');
+    setText($('#waiting-message'), 'Open an app on this phone. Its internet traffic starts the circle.');
+  } else {
+    guestNotice(state.guest_notice);
+    setText($('#waiting-title'), 'Join the shared Wi-Fi');
+    setText($('#waiting-message'), 'On your phone, join this computer’s hotspot. Open an app to bring the circle to life.');
+  }
   setText($('#session-note'), 'Blue · sent     White · received     App and action labels are estimates');
 }
 
@@ -222,8 +254,15 @@ $('#fullscreen').onclick = async () => {
   } catch { setError('Fullscreen is unavailable in this browser.'); }
 };
 
-async function loadEngine() {
-  if (engineReady) return;
+function loadEngine() {
+  if (!engineLoading) engineLoading = mountEngine().catch(error => {
+    engineLoading = undefined;
+    throw error;
+  });
+  return engineLoading;
+}
+
+async function mountEngine() {
   const preferences = await request('/browser-preset.json');
   for (const [key, value] of Object.entries(preferences)) {
     localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
@@ -235,12 +274,26 @@ async function loadEngine() {
 }
 
 async function check() {
-  showSetup('checking', topic, 'Checking this computer…');
+  if (!homeWifi) showSetup('checking', topic, 'Checking this computer…');
   try {
     setupInfo = await request('/api/setup');
   } catch (error) {
-    showSetup('check', 'offline', error.message);
+    showSetup(homeWifi ? 'choose' : 'check', homeWifi ? 'regular' : 'offline', error.message);
     return;
+  }
+  if (setupInfo.running) {
+    homeWifi = ['router', 'iphone'].includes(setupInfo.input);
+    $('#home-mode').setAttribute('aria-pressed', String(homeWifi));
+    $('#hotspot-mode').setAttribute('aria-pressed', String(!homeWifi));
+  } else if (homeWifi) {
+    if (!choseMode && setupInfo.ready && !setupInfo.preview && setupInfo.preferred_input !== 'router') {
+      homeWifi = false;
+      $('#home-mode').setAttribute('aria-pressed', 'false');
+      $('#hotspot-mode').setAttribute('aria-pressed', 'true');
+    } else {
+      selectMode(true, false);
+      return;
+    }
   }
   guestNotice(setupInfo.guest_notice || {url: null, automatic: false});
   const [problem, message] = setupProblem(setupInfo);
@@ -256,6 +309,7 @@ async function check() {
       return;
     }
   }
+  if (homeWifi && !setupInfo.running) return;
   showSetup('connect', problem, message);
   if (setupInfo.running) {
     started = true;
@@ -264,7 +318,7 @@ async function check() {
   }
 }
 
-$('#stop-session').onclick = async () => {
+async function endSession(pickAgain) {
   if (operation) return;
   operation = 'stop';
   try {
@@ -274,13 +328,33 @@ $('#stop-session').onclick = async () => {
     phase('setup');
     setError();
     await check();
-    begin.focus({preventScroll: true});
+    if (pickAgain) openPicker(begin);
+    else begin.focus({preventScroll: true});
   } catch (error) { setError(error.message); }
   finally { operation = ''; }
-};
+}
+$('#stop-session').onclick = () => endSession(false);
+$('#change-device').onclick = () => endSession(true);
+
+async function startInput(options) {
+  if (operation === 'starting') return;
+  const previous = operation;
+  operation = 'starting';
+  try {
+    const state = await request('/api/command', {command: 'start', mode: 'wifi', ...options});
+    started = true;
+    choseMode = true;
+    showState(lastState?.edition_state_at > state.edition_state_at ? lastState : state);
+    if (started && !audioPlaying) $('#sound-toggle')?.click();
+  } catch (error) {
+    dispatchEvent(new Event('myot:stop-audio'));
+    throw error;
+  } finally { operation = previous; }
+}
 
 begin.onclick = async () => {
   if (operation) return;
+  if (action === 'choose') { openPicker(begin); return; }
   if (!local) {
     if (!detected && (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform))) {
       renderGuide();
@@ -295,12 +369,9 @@ begin.onclick = async () => {
   try {
     setError();
     if (action === 'check') { await check(); return; }
-    showSetup('starting', 'ready', 'Starting the circle and sound…');
+    showSetup('starting', 'ready', 'Starting the circle. Check the launcher if it asks for permission.');
     dispatchEvent(new Event('myot:unlock'));
-    const state = await request('/api/command', {command: 'start', mode: 'wifi'});
-    started = true;
-    showState(lastState?.edition_state_at > state.edition_state_at ? lastState : state);
-    if (started && !audioPlaying) $('#sound-toggle')?.click();
+    await startInput({});
   } catch (error) {
     dispatchEvent(new Event('myot:stop-audio'));
     setupInfo = {...setupInfo, ready: false, message: error.message};
@@ -308,5 +379,5 @@ begin.onclick = async () => {
   } finally { operation = ''; }
 };
 
+selectMode(true, false);
 if (local) await check();
-else showSetup('connect', 'launch', 'Start the local tool on your computer.');

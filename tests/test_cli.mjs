@@ -7,6 +7,7 @@ import {dependencyPlan,performPlan,parseOsRelease,environment} from '../cli/setu
 assert.equal(parseArgs([]).command,'start');
 assert.deepEqual(parseArgs(['start','--preview','--port','61340']).pythonArgs,['--preview','--port','61340']);
 assert.equal(parseArgs(['setup','--dry-run']).dryRun,true);
+assert.deepEqual(parseArgs(['--preview','--chrome']).pythonArgs,['--preview','--chrome']);
 assert.equal(parseArgs(['start','--no-install']).noInstall,true);
 for(const args of [['--port'],['--port','-1'],['--port','65536'],['--install'],['start','doctor'],['--dry-run'],['doctor','--yes'],['setup','--port','10']])assert.throws(()=>parseArgs(args));
 const launcher=fileURLToPath(new URL('../launcher.mjs',import.meta.url));
@@ -19,6 +20,9 @@ for(const option of ['--help','--version']){
 }
 const good={platform:'darwin',arch:'arm64',python:true,tshark:true,tcpdump:true,dumpcap:true,npcap:true,nmcli:true,ip:true,brew:true,winget:true,distro:{ID:'ubuntu'},isolated:false};
 assert.deepEqual(dependencyPlan(good),[]);
+assert.equal(parseArgs(['setup','--router']).routerOnly,true);
+assert.deepEqual(dependencyPlan({...good,platform:'linux',nmcli:false,ip:false,tcpdump:false},{routerOnly:true}),[]);
+assert.deepEqual(dependencyPlan({...good,platform:'win32',npcap:false,dumpcap:false},{routerOnly:true}),[]);
 assert.deepEqual(dependencyPlan({...good,python:false,tshark:false})[0].args,['install','python','wireshark']);
 assert.equal(dependencyPlan({...good,brew:false,python:false})[0].kind,'homebrew');
 assert.deepEqual(dependencyPlan({...good,tshark:false},{preview:true}),[]);

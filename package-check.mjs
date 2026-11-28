@@ -4,10 +4,10 @@ import {fileURLToPath} from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const errors = [];
-const required = ['launcher.mjs', 'run.py', 'receiver.py', 'doctor.py',
+const required = ['launcher.mjs', 'run.py', 'receiver.py', 'router_wifi.py', 'iphone_wifi.py', 'doctor.py',
   'platform_capture.py', 'guest_notice.py', 'guest_probe_mac.py',
   'cli/setup.mjs', 'preset.json', 'browser-preset.json', 'app/web/index.html',
-  'app/web/app.js', 'app/web/edition.js', 'app/web/setup-guide.js',
+  'app/web/app.js', 'app/web/edition.js', 'app/web/setup-guide.js', 'app/web/device-picker.js',
   'app/airfield/server.py', 'lab/wifi/mvp/stream.py', 'NOTICE.md'];
 for (const file of required) {
   if (!existsSync(join(root, file))) errors.push(`Missing required file: ${file}`);

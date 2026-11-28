@@ -18,7 +18,10 @@ HTTP requests are sent directly through the production handlers using in-memory
 connections. Capture, installers, DNS and firewall changes are replaced with
 fixtures. These tests do not change network settings or capture phone traffic.
 A real phone and hotspot are still needed to test capture and automatic notice
-opening on each operating system.
+opening on each operating system. Router Wi-Fi fixtures check current wireless
+associations, stale selections, packet direction, and exclusion of other phones.
+On macOS, a synthetic multi-interface PCAPNG file also passes through Apple's
+tcpdump with the same Wi-Fi filter as the trusted-iPhone reader.
 
 The optional browser runtime smoke test needs Node.js 22 or later, Python 3 and
 `jsdom` as a development-only dependency:
@@ -30,5 +33,5 @@ node tests/test_runtime.cjs
 
 It imports the production JavaScript modules, generates a state fixture through
 the Python runtime, and checks state polling, presentation mounting, muted audio
-and page teardown. Browser drawing, sound playback and network capture are not
+and page teardown. It also opens the device picker, selects a phone, checks the waiting and live states, and changes connection methods. Browser drawing, sound playback and network capture are not
 exercised by this headless test.

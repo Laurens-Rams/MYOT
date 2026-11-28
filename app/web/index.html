@@ -18,6 +18,7 @@
   <header class="edition-header">
     <div class="edition-brand"><span class="edition-signet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Browser edition</span></div>
     <div class="live-controls" id="session-controls" hidden>
+      <button id="change-device" hidden>Change device</button>
       <button id="guest-info">Wi-Fi notice</button>
       <button id="sound-button" aria-pressed="false">Enable sound</button>
       <button id="fullscreen">Fullscreen</button>
@@ -37,6 +38,10 @@
       </h1>
     </div>
     <div class="connection-actions">
+      <div class="source-switch" role="group" aria-label="Phone connection">
+        <button type="button" id="home-mode" aria-pressed="true">Router Wi-Fi</button>
+        <button type="button" id="hotspot-mode" aria-pressed="false">Computer hotspot</button>
+      </div>
       <button type="button" id="begin" class="primary"><span data-button-label>Connect</span><span class="button-arrow" aria-hidden="true">→</span></button>
       <div class="setup-guidance">
         <span role="status" id="setup-status">Open the tool on your computer.</span>
@@ -55,6 +60,21 @@
     <a href="https://laurens.art/" target="_blank" rel="noreferrer">Laurens Art Ramsenthaler <span aria-hidden="true">↗</span></a>
     <a href="https://github.com/Laurens-Rams/MYOT" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
   </footer>
+  <dialog id="device-picker" class="edition-dialog" aria-labelledby="picker-title">
+    <div class="dialog-top"><span>Router Wi-Fi</span><button class="close-dialog" id="picker-close" aria-label="Close device picker">×</button></div>
+    <h2 id="picker-title">Choose your device</h2>
+    <div class="source-switch picker-sources" role="group" aria-label="Get devices from">
+      <button id="router-source" aria-pressed="true">Wi-Fi router</button>
+      <button id="iphone-source" aria-pressed="false">iPhone via USB</button>
+    </div>
+    <div id="router-address"><label for="router-host">Router address</label>
+      <input id="router-host" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.168.1.1"></div>
+    <p id="picker-hint">Choose your own phone to start the music.</p>
+    <div id="device-list" aria-label="Available devices"></div>
+    <p class="picker-status" role="status" id="picker-status"></p>
+    <a id="picker-helper" class="inline-action" href="http://127.0.0.1:61329/" target="_blank" rel="noopener noreferrer" hidden>Open local tool ↗</a>
+    <details id="picker-help"><summary>Connection help</summary><p id="picker-help-text"></p></details>
+  </dialog>
   <dialog id="setup-guide" class="edition-dialog" aria-labelledby="guide-title">
     <div class="dialog-top"><span id="guide-platform-name"></span><button class="close-dialog" aria-label="Close setup guide" id="guide-close">×</button></div>
     <h2 id="guide-title">Connect your phone</h2>
@@ -76,7 +96,7 @@
   <dialog class="edition-dialog" id="about-dialog" aria-labelledby="about-title">
     <div class="dialog-top"><span>About the work</span><button class="close-dialog" id="about-close" aria-label="Close about">×</button></div>
     <h2 id="about-title">Mind Your Own Traffic</h2>
-    <p>An audiovisual instrument for one phone. Use an app on the shared Wi-Fi and the timing, size and direction of its traffic shape a circle of light and music.</p>
+    <p>An audiovisual instrument for one phone. Use an app on the connected phone and the timing, size and direction of its traffic shape a circle of light and music.</p>
     <p>Blue marks show what your phone sends. White marks show what it receives. App and action labels are estimates. The opening artwork is a composition. The live circle begins with traffic from the phone.</p>
     <div class="about-credit"><strong>Laurens Art Ramsenthaler</strong><span>MSc Creative Computing<br>UAL Creative Computing Institute</span><a class="inline-action" href="https://laurens.art/" target="_blank" rel="noreferrer">laurens.art ↗</a></div>
   </dialog>

@@ -53,6 +53,12 @@ const terminal = {
 };
 
 export function guideFor(topic, os, detail = '') {
+  if (topic === 'regular') return {title: 'Use your existing Wi-Fi', steps: [
+    ['Stay on Wi-Fi', 'Keep your computer and phone on the same network.'],
+    ['Choose a connection', 'An OpenWrt router with SSH access can list its wireless devices.' +
+      (os === 'darwin' || !os ? ' On a Mac with Xcode, a trusted iPhone can also connect by USB on any Wi-Fi.' : '')],
+    ['Choose your device', 'Select your phone to start, then open an app on it.']
+  ]};
   if (!systems[os]) return {title: 'Choose your computer', steps: []};
   const cmd = launch[os];
   const restart = ['Open the local tool', 'Run ', cmd, ' in the tool folder. Keep the terminal open and use the browser tab it opens.'];

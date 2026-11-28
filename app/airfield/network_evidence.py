@@ -44,7 +44,9 @@ def remember(mapping,key,value,limit):
 class NetworkEvidence:
     fields=DISPLAY_FIELDS
 
-    def __init__(self, gateway, mac):
+    def __init__(self, gateway, mac, *, include_http=True):
+        if not include_http:
+            self.fields = DISPLAY_FIELDS[:-len(HTTP_FIELDS)]
         self.mac=bytes.fromhex(mac.replace(':',''))
         self.gateway=bytes.fromhex(gateway.replace(':',''))
         self.directory=catalogue()

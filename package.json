@@ -1,6 +1,6 @@
 {
   "name": "mind-your-own-traffic-local",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "bin": {
@@ -20,6 +20,8 @@
     "doctor.py",
     "run.py",
     "receiver.py",
+    "router_wifi.py",
+    "iphone_wifi.py",
     "platform_capture.py",
     "guest_notice.py",
     "guest_probe_mac.py",

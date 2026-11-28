@@ -40,7 +40,7 @@ body.edition [hidden] { display: none !important; }
 .edition button:disabled { cursor: progress; opacity: .58; }
 .edition button:hover, .edition a:hover { color: white; }
 .edition a { color: inherit; }
-.edition :is(button, a, select):focus-visible { outline: 2px solid var(--signal); outline-offset: 5px; }
+.edition :is(button, a, select, input, summary):focus-visible { outline: 2px solid var(--signal); outline-offset: 5px; }
 .edition ::selection { background: #9bbfff; color: #101318; }
 .edition-header, .edition-footer {
   position: relative; z-index: 2; flex: none; margin: 0 var(--gutter);
@@ -95,6 +95,21 @@ body.edition [hidden] { display: none !important; }
 .logo-line { display: block; overflow: clip; padding: .035em .035em .045em; }
 .logo-line > span { display: block; }
 .connection-actions { display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: clamp(1px, 1.2vh, 15px); padding: 0 20px; }
+.source-switch { display: inline-flex; align-self: center; padding: 3px; gap: 2px; border: 1px solid var(--hairline); border-radius: 999px; }
+.edition .source-switch button { border-radius: 999px; padding: 7px 13px; font: 500 12px/1.25 var(--body-font); color: var(--subtle); }
+.edition .source-switch button[aria-pressed="true"] { color: var(--paper); background: #292d32; }
+.picker-sources { margin-bottom: 20px; }
+#router-address { display: grid; grid-template-columns: auto minmax(8em, 1fr); align-items: center; gap: 14px; margin: 0 0 20px; }
+#router-address label, #picker-hint, .picker-status, #picker-help { color: var(--subtle); font-size: 13px; }
+#router-host { min-width: 0; width: 100%; border: 1px solid var(--hairline); border-radius: 4px; padding: 8px 10px; background: var(--surface); color: var(--paper); font: inherit; }
+.edition #device-list button { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; width: 100%; min-height: 48px; padding: 8px 2px; gap: 0 14px; border-top: 1px solid var(--hairline); text-align: left; }
+#device-list button span { grid-column: 1; overflow-wrap: anywhere; }
+#device-list button small { grid-column: 1; color: var(--subtle); }
+#device-list button::after { content: "→"; grid-column: 2; grid-row: 1 / 3; color: var(--signal); }
+.edition .picker-status { margin: 14px 0; }
+#picker-help { margin-top: 16px; border-top: 1px solid var(--hairline); padding-top: 12px; }
+#picker-help summary { cursor: pointer; width: fit-content; color: var(--paper); }
+#picker-help p { margin: 8px 0 0; }
 .edition #begin {
   min-height: 46px; min-width: 150px; padding: 12px 20px 12px 23px; border-radius: 999px;
   display: inline-flex; justify-content: space-between; align-items: center; gap: 22px;

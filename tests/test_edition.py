@@ -96,6 +96,19 @@ class EditionChecks(unittest.TestCase):
                 self.assertEqual(get('/api/state',headers=dict(auth,Origin='https://unrelated.example'))[0],403)
                 self.assertEqual(get('/api/drums',{'action':'start'},auth)[0],409)
                 self.assertEqual(get('/api/command',{'command':'start','mode':'wifi'},auth)[0],409)
+                roster = {'command':'devices', 'connection':'router', 'host':'192.168.1.1'}
+                with patch('router_wifi.inspect_router') as lookup:
+                    self.assertEqual(get('/api/command', roster, auth)[0], 409)
+                    server.preview = False
+                    self.assertEqual(get('/api/command', roster)[0], 403)
+                    self.assertEqual(get('/api/command', roster, dict(auth, Origin='https://unrelated.example'))[0], 403)
+                    lookup.assert_not_called()
+                    lookup.return_value = ({}, [dict(key='02:00:00:00:00:02', name='Test phone', detail='Wi-Fi')])
+                    code, result = get('/api/command', roster, auth)
+                    self.assertEqual(code, 200)
+                    rows = json.loads(result)['devices']
+                    self.assertEqual([row['name'] for row in rows], ['Test phone'])
+                    self.assertNotIn(b'02:00:', result)
                 self.assertFalse(a.capture_running)
                 self.assertEqual(json.loads(get('/api/state',headers=auth)[1])['phone_limit'],1)
                 for path in ['/assets/piano/manifest.json', '/assets/piano/A0v8.mp3',
