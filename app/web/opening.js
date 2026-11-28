@@ -2,21 +2,29 @@
 const field = document.querySelector('#opening-field');
 const packetLayer = document.querySelector('.opening-packets');
 const letters = 'AFDCEBFADCBFEAC';
-const packets = [];
+const trackCount = 16;
+const packetsPerTrack = 8;
+const tracks = [];
 if (packetLayer) {
-  for (const [index, letter] of Array.from(letters).entries()) {
-    const packet = document.createElement('span');
-    const phase = (index + 0.4) / letters.length;
-    const period = 29 + (7 * index) % 19;
-    const reverse = index % 3 === 1;
-    packet.className = 'opening-packet';
-    packet.textContent = letter;
-    packet.style.offsetDistance = `${100 * phase}%`;
-    packet.style.setProperty('--period', `${period}s`);
-    packet.style.setProperty('--delay', `${-period * (reverse ? 1 - phase : phase)}s`);
-    packet.style.setProperty('--direction', reverse ? 'reverse' : 'normal');
-    packetLayer.append(packet);
-    packets.push(packet);
+  for (let lane = 0; lane < trackCount; lane++) {
+    const track = document.createElement('div');
+    track.className = 'opening-track';
+    for (let slot = 0; slot < packetsPerTrack; slot++) {
+      const index = slot * trackCount + lane;
+      const packet = document.createElement('span');
+      const phase = (slot / packetsPerTrack + (lane + 0.3) * 0.618034) % 1;
+      const period = 29 + ((index * 17) % 47) * 0.4;
+      const reverse = index % 5 < 2;
+      packet.className = 'opening-packet';
+      packet.textContent = letters[index % letters.length];
+      packet.style.offsetDistance = `${100 * phase}%`;
+      packet.style.setProperty('--period', `${period}s`);
+      packet.style.setProperty('--delay', `${-period * (reverse ? 1 - phase : phase)}s`);
+      packet.style.setProperty('--direction', reverse ? 'reverse' : 'normal');
+      track.append(packet);
+    }
+    packetLayer.append(track);
+    tracks.push(track);
   }
 }
 
@@ -57,13 +65,12 @@ function drawField() {
   gradient.addColorStop(1, '#dbdbdb');
 
   const count = width < 500 ? 64 : 92;
-  // Each letter follows one of the actual drawn strands, including through the fold.
-  const byStrand = new Map(packets.map((packet, i) => [Math.floor((i + 0.5) * count / packets.length), packet]));
+  const byStrand = new Map(tracks.map((track, i) => [Math.floor((i + 0.5) * count / trackCount), track]));
   ctx.strokeStyle = gradient;
   ctx.lineWidth = width < 500 ? 0.48 : 0.57;
   for (let i = 0; i < count; i++) {
     const strand = tau * i / count;
-    const packet = byStrand.get(i);
+    const track = byStrand.get(i);
     const vertices = [];
     ctx.globalAlpha = 0.26 + 0.36 * (0.5 + 0.5 * Math.sin(strand + 1.5));
     ctx.beginPath();
@@ -71,14 +78,28 @@ function drawField() {
       const [x, y] = point(tau * step / 320, strand);
       if (step === 0) ctx.moveTo(x, y);
       else ctx.lineTo(x, y);
-      if (packet && step % 2 === 0) {
+      if (track && step % 2 === 0) {
         vertices.push(`${(x + width / 2).toFixed(2)} ${(y + height / 2).toFixed(2)}`);
       }
     }
     ctx.stroke();
-    if (packet) packet.style.offsetPath = `path("M${vertices.join(' L')} Z")`;
+    if (track) track.style.setProperty('--strand', `path("M${vertices.join(' L')} Z")`);
   }
   ctx.globalAlpha = 1;
+
+  if (!packetLayer) return;
+  // Fixed pools of light reveal each letter as it travels through the fold.
+  const lightCount = 23;
+  const lights = Array.from({length: lightCount}, (_, i) => {
+    const theta = tau * (i + 0.23 * Math.sin(i * 2.4)) / lightCount;
+    const [x, y] = point(theta, tau * ((i * 0.381966) % 1));
+    const radius = width * (0.036 + 0.006 * Math.sin(i * 1.7));
+    const center = `${(x + width / 2).toFixed(2)}px ${(y + height / 2).toFixed(2)}px`;
+    return `radial-gradient(circle ${radius.toFixed(2)}px at ${center}, #000 0%, rgb(0 0 0 / 0.82) 27%, rgb(0 0 0 / 0.22) 68%, transparent 100%)`;
+  });
+  lights.push('linear-gradient(rgb(0 0 0 / 0.09), rgb(0 0 0 / 0.09))');
+  packetLayer.style.maskImage = lights.join(', ');
+  packetLayer.dataset.ready = '';
 }
 
 if (field) {
