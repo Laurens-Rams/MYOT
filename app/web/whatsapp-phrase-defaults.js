@@ -1,0 +1,1 @@
+export const COMPARISON_DEFAULTS=Object.freeze({distance:.6,travel:false,phraseSeconds:.85,phraseNotes:5,cueGap:1,tension:.65,temperature:.7,freedom:1,foreground:1,softness:.35,space:.2,release:.2,sendFullness:1,photoSpread:1});

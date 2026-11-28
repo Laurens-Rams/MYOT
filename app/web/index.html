@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="airfield-token" content="">
+  <meta name="theme-color" content="#070809">
+  <meta name="description" content="An audiovisual instrument by Laurens Art Ramsenthaler. Hear and see the network activity of one phone.">
+  <meta name="author" content="Laurens Art Ramsenthaler">
+  <title>Mind Your Own Traffic · Laurens Art Ramsenthaler</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/squared.woff2">
+  <link id="edition-style" rel="stylesheet" href="./edition.css">
+  <script type="module" src="./opening.js"></script>
+  <script type="module" src="./edition.js"></script>
+</head>
+<body class="edition" data-phase="setup">
+  <header class="edition-header">
+    <div class="edition-brand"><span class="edition-signet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Browser edition</span></div>
+    <div class="live-controls" id="session-controls" hidden>
+      <button id="guest-info">Wi-Fi notice</button>
+      <button id="sound-button" aria-pressed="false">Enable sound</button>
+      <button id="fullscreen">Fullscreen</button>
+      <button id="stop-session">End</button>
+    </div>
+    <button class="edition-text-button" id="about-open" aria-haspopup="dialog">About <span aria-hidden="true">↗</span></button>
+  </header>
+  <main id="setup" class="setup" aria-labelledby="edition-title">
+    <div class="hero-art">
+      <div class="opening-plate" aria-hidden="true"><canvas id="opening-field"></canvas></div>
+      <h1 id="edition-title" aria-label="Mind Your Own Traffic">
+        <span class="logo-line" aria-hidden="true"><span>Mind Your</span></span>
+        <span class="logo-line" aria-hidden="true"><span>Own Traffic</span></span>
+      </h1>
+    </div>
+    <div class="connection-actions">
+      <button type="button" id="begin" class="primary"><span data-button-label>Connect</span><span class="button-arrow" aria-hidden="true">→</span></button>
+      <div class="setup-guidance">
+        <span role="status" id="setup-status">Open the tool on your computer.</span>
+        <button class="inline-action" id="show-guide" aria-haspopup="dialog">Show me how</button>
+      </div>
+      <noscript>Enable JavaScript to connect.</noscript>
+    </div>
+  </main>
+  <section class="waiting" id="waiting" hidden aria-labelledby="waiting-title">
+    <span class="waiting-orbit" aria-hidden="true"></span>
+    <h2 id="waiting-title">Join the shared Wi-Fi</h2>
+    <p id="waiting-message" role="status">Open Wi-Fi settings on your phone and choose the hotspot on this computer.</p>
+    <div id="guest-path" hidden><p id="notice-hint"></p><div class="notice-address"><a id="notice-url"></a><button class="inline-action" id="copy-notice">Copy</button></div></div>
+  </section>
+  <footer class="edition-footer">
+    <a href="https://laurens.art/" target="_blank" rel="noreferrer">Laurens Art Ramsenthaler <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/Laurens-Rams/MYOT" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+  </footer>
+  <dialog id="setup-guide" class="edition-dialog" aria-labelledby="guide-title">
+    <div class="dialog-top"><span id="guide-platform-name"></span><button class="close-dialog" aria-label="Close setup guide" id="guide-close">×</button></div>
+    <h2 id="guide-title">Connect your phone</h2>
+    <div id="guide-platform" hidden><label for="guide-platform-select">Host computer</label>
+      <select id="guide-platform-select"><option value="">Choose a system</option><option value="darwin">macOS</option><option value="win32">Windows</option><option value="linux">Linux</option></select>
+    </div>
+    <ol id="guide-steps" class="guide-steps"></ol>
+    <a id="guide-source" class="inline-action" href="https://github.com/Laurens-Rams/MYOT" target="_blank" rel="noreferrer" hidden>Open the tool on GitHub ↗</a>
+  </dialog>
+  <dialog id="guest-dialog" class="edition-dialog" aria-labelledby="guest-title">
+    <div class="dialog-top"><span>Wi-Fi notice</span><button class="close-dialog" id="guest-dialog-close" aria-label="Close Wi-Fi notice">×</button></div>
+    <h2 id="guest-title">By connecting to this Wi-Fi</h2>
+    <p>The person hosting this hotspot can see when your phone sends and receives data, how much it exchanges and which internet addresses it contacts.</p>
+    <p>Patterns can suggest which app you’re using or what you’re doing. Those estimates can be wrong. Encrypted messages, photos and passwords stay private from this tool.</p>
+    <p>You can leave at any time by disconnecting from this Wi-Fi.</p>
+    <p class="notice-detail" id="guest-description"></p>
+    <div class="notice-address"><a id="guest-link" hidden></a><button class="inline-action" id="copy-guest-link" hidden>Copy</button></div>
+  </dialog>
+  <dialog class="edition-dialog" id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-top"><span>About the work</span><button class="close-dialog" id="about-close" aria-label="Close about">×</button></div>
+    <h2 id="about-title">Mind Your Own Traffic</h2>
+    <p>An audiovisual instrument for one phone. Use an app on the shared Wi-Fi and the timing, size and direction of its traffic shape a circle of light and music.</p>
+    <p>Blue marks show what your phone sends. White marks show what it receives. App and action labels are estimates. The opening artwork is a composition. The live circle begins with traffic from the phone.</p>
+    <div class="about-credit"><strong>Laurens Art Ramsenthaler</strong><span>MSc Creative Computing<br>UAL Creative Computing Institute</span><a class="inline-action" href="https://laurens.art/" target="_blank" rel="noreferrer">laurens.art ↗</a></div>
+  </dialog>
+  <div id="session-error" class="session-error" role="alert" hidden></div>
+  <p id="session-note" class="session-note" hidden></p>
+  <template id="engine-styles"><link rel="stylesheet" href="/circle-perform.css"></template>
+  <main id="app" aria-label="Live phone traffic"></main>
+  <button id="sound-toggle" type="button" hidden>Enable sound</button>
+</body>
+</html>

@@ -1,0 +1,20 @@
+@font-face{font-family:Squared;src:url("/assets/fonts/squared.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("/circle/fonts/SpaceGrotesk-variable.woff2") format("woff2");font-weight:300 700;font-display:swap}
+#circle-perform-stage{position:absolute;inset:0;background:var(--cg-circle-background,#06090f);z-index:1;--circle-caption-space:0px}
+.circle-native-field{position:absolute;inset:56px 0 0;right:calc(var(--cg-history-space,0px) + var(--circle-join-space,0px));overflow:visible;isolation:isolate}
+.circle-phone-name{position:absolute;z-index:7;transform:translateX(-50%);max-width:min(220px,45%);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#dce5ed;font:500 12px/1.15 "Space Grotesk",system-ui;pointer-events:none;text-align:center}
+.circle-phone{position:absolute;pointer-events:none;background:transparent}
+.circle-phone canvas{position:absolute;inset:0;width:100%;height:100%;background:transparent}
+.circle-phone canvas[data-circle-layer=dialHand]{z-index:0}
+.circle-phone canvas[data-circle-layer=dial]{z-index:1}
+.circle-phone canvas[data-circle-layer=activityTraces]{z-index:1;pointer-events:none}
+.circle-phone canvas[data-circle-layer=proximity]{inset:auto;left:calc(50% - 17.78%);top:calc(50% - 13.33%);width:35.56%;height:26.66%;z-index:2;opacity:var(--circle-centre-reveal,1)}
+.circle-phone canvas[data-circle-layer=pianoSparksLayer]{z-index:3}
+.circle-phone canvas[data-circle-layer=circle3d]{z-index:4}
+.circle-phone.circle-depth canvas:not([data-circle-layer=circle3d]){opacity:0}
+.circle-phone.performance-no-centre [data-circle-layer=proximity]{visibility:hidden}
+.circle-phone canvas[hidden]{display:none}
+.circle-band-value{position:absolute;z-index:5;transform:translate(-50%,-50%);font:26px/1 Squared,monospace;color:#fff;white-space:nowrap;pointer-events:none}
+.circle-phone canvas[data-circle-layer=sharpLabels]{display:none}
+.circle-phone.circle-depth canvas[data-circle-layer=sharpLabels]{display:block;opacity:1;z-index:6}
+.circle-native-field{inset:0}

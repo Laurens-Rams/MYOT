@@ -1,0 +1,13 @@
+{
+  "revision": "message-pattern-pilot-v2",
+  "status": "Experimental; developed on saved recordings, awaiting a new live validation",
+  "outgoing_group_gap_ms": 100,
+  "reply_window_ms": 600,
+  "text_exchange_min_bytes": 128,
+  "text_exchange_max_bytes": 2048,
+  "whatsapp_reply_bytes": [65, 74],
+  "small_write_bytes": 41,
+  "background_first_reply_bytes": 47,
+  "background_reply_window_ms": 100,
+  "limitation": "A text-sized exchange is not proof of text content. Larger texts and media can overlap. Typing candidates have no verified start/end or letter identity."
+}

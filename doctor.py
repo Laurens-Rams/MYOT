@@ -1,0 +1,41 @@
+"""Read-only installation checks. No capture, permission changes or installations."""
+import json
+import os
+import subprocess
+from pathlib import Path
+import sys
+HERE=Path(__file__).resolve().parent
+sys.path[:0]=[str(HERE/'app'),str(HERE/'lab')]
+from platform_capture import executable,windows_topology,mac_capture_access,linux_topology
+
+def inspect():
+    checks=[dict(id='python',label='Python',ok=sys.version_info>=(3,10),required=True,message=sys.version.split()[0])]
+    tshark=executable('tshark')
+    checks.append(dict(id='wireshark',label='Wireshark tools',ok=bool(tshark),required=True,message='Installed' if tshark else 'Install Wireshark with its command-line tools from https://www.wireshark.org/download.html'))
+    if sys.platform=='win32':
+        present=bool(executable('dumpcap'))
+        checks.append(dict(id='dumpcap',label='Packet reader',ok=present,required=True,message='Installed; Npcap is also required' if present else 'Install Wireshark with Npcap and command-line tools.'))
+        npcap=(Path(os.environ.get('SystemRoot','C:/Windows'))/'System32/Npcap/wpcap.dll').is_file()
+        checks.append(dict(id='npcap',label='Npcap',ok=npcap,required=True,message='Installed' if npcap else 'Run myot setup and include Npcap in the Wireshark installer.'))
+    if sys.platform.startswith('linux'):
+        for name in ['tcpdump','nmcli','ip']:
+            checks.append(dict(id=name,label=name,ok=bool(executable(name)),required=True,message='Installed' if executable(name) else 'Missing: '+name+'. Run myot setup.'))
+    try:
+        if sys.platform=='win32':windows_topology()
+        elif sys.platform=='darwin':
+            from receiver import topology
+            topology()
+        elif sys.platform.startswith('linux'):linux_topology()
+        else:raise ValueError('This pilot supports macOS, Windows and Linux with NetworkManager.')
+        checks.append(dict(id='sharing',label='Shared Wi-Fi',ok=True,required=False,message='One downstream sharing interface found'))
+    except (ValueError,OSError,RuntimeError,subprocess.SubprocessError) as e:
+        checks.append(dict(id='sharing',label='Shared Wi-Fi',ok=False,required=False,message=str(e)))
+    access=mac_capture_access() if sys.platform=='darwin' else 'sudo' if sys.platform.startswith('linux') else 'driver'
+    checks.append(dict(id='access',label='Capture access',ok=access=='direct',required=False,
+                       message='Already available to your account; no sudo needed' if access=='direct' else
+                       'The launcher will ask for your computer login password' if access=='sudo' else 'Provided by Npcap; depends on its installation settings'))
+    dependencies=all(c['ok'] for c in checks if c['required'])
+    return dict(checks=checks,capture_access=access,dependencies_ready=dependencies,
+                ready=dependencies and all(c['ok'] for c in checks if c['id']=='sharing'))
+
+if __name__=='__main__':print(json.dumps(inspect()))

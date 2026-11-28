@@ -1,0 +1,113 @@
+{
+  "domains": {
+    "Instagram": [
+      "instagram.com",
+      "cdninstagram.com"
+    ],
+    "WhatsApp": [
+      "whatsapp.com",
+      "whatsapp.net"
+    ],
+    "YouTube": [
+      "youtube.com"
+    ],
+    "Spotify": [
+      "spotify.com",
+      "scdn.co",
+      "spotifycdn.com"
+    ],
+    "TikTok": [
+      "tiktok.com",
+      "tiktokv.com",
+      "tiktokv.eu",
+      "tiktokv.us",
+      "tiktokcdn.com"
+    ],
+    "Snapchat": [
+      "snapchat.com",
+      "sc-cdn.net"
+    ],
+    "Signal": [
+      "signal.org"
+    ],
+    "Telegram": [
+      "telegram.org"
+    ],
+    "Discord": [
+      "discord.com",
+      "discordapp.com",
+      "discord.media"
+    ],
+    "Messenger": [
+      "messenger.com"
+    ],
+    "Reddit": [
+      "reddit.com",
+      "redditmedia.com",
+      "redditstatic.com"
+    ],
+    "Pinterest": [
+      "pinterest.com",
+      "pinimg.com"
+    ],
+    "LinkedIn": [
+      "linkedin.com",
+      "licdn.com"
+    ],
+    "X": [
+      "x.com",
+      "twitter.com",
+      "twimg.com"
+    ],
+    "Netflix": [
+      "netflix.com",
+      "nflxvideo.net"
+    ],
+    "Twitch": [
+      "twitch.tv",
+      "ttvnw.net"
+    ],
+    "SoundCloud": [
+      "soundcloud.com",
+      "sndcdn.com"
+    ],
+    "Slack": [
+      "slack.com",
+      "slack-msgs.com",
+      "slack-files.com"
+    ],
+    "Zoom": [
+      "zoom.us"
+    ],
+    "Dropbox": [
+      "dropbox.com",
+      "dropboxapi.com"
+    ],
+    "ChatGPT": [
+      "chatgpt.com"
+    ],
+    "Apple Music": [
+      "music.apple.com"
+    ]
+  },
+  "exact_hosts": {
+    "mobilemaps.googleapis.com": "Google Maps",
+    "mobilemaps-pa-gz.googleapis.com": "Google Maps",
+    "streetviewpixels-pa.googleapis.com": "Google Maps",
+    "youtubei.googleapis.com": "YouTube",
+    "mail.google.com": "Gmail",
+    "imap.gmail.com": "Gmail",
+    "smtp.gmail.com": "Gmail",
+    "gmail.googleapis.com": "Gmail",
+    "drive.google.com": "Google Drive",
+    "drive.googleapis.com": "Google Drive",
+    "meet.google.com": "Google Meet",
+    "meet.googleapis.com": "Google Meet",
+    "photos.google.com": "Google Photos",
+    "teams.microsoft.com": "Microsoft Teams",
+    "teams.live.com": "Microsoft Teams",
+    "outlook.live.com": "Outlook",
+    "outlook.office365.com": "Outlook",
+    "chat.openai.com": "ChatGPT"
+  }
+}

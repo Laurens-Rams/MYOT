@@ -1,0 +1,330 @@
+{
+  "groupMs": {
+    "type": "number",
+    "default": 50,
+    "min": 10,
+    "max": 250
+  },
+  "threshold": {
+    "type": "number",
+    "default": 1,
+    "min": 1,
+    "max": 50000
+  },
+  "reference": {
+    "type": "number",
+    "default": 12000,
+    "min": 64,
+    "max": 200000
+  },
+  "compression": {
+    "type": "number",
+    "default": 0.45,
+    "min": 0.15,
+    "max": 1
+  },
+  "direction": {
+    "type": "enum",
+    "default": "both",
+    "options": [
+      "both",
+      "up",
+      "down"
+    ]
+  },
+  "timbre": {
+    "type": "enum",
+    "default": "tone",
+    "options": [
+      "tone"
+    ]
+  },
+  "upHz": {
+    "type": "number",
+    "default": 350,
+    "min": 40,
+    "max": 2400
+  },
+  "downHz": {
+    "type": "number",
+    "default": 120,
+    "min": 40,
+    "max": 2400
+  },
+  "pitchSpan": {
+    "type": "number",
+    "default": 7,
+    "min": 0,
+    "max": 36
+  },
+  "attackMs": {
+    "type": "number",
+    "default": 2,
+    "min": 1,
+    "max": 40
+  },
+  "decayMs": {
+    "type": "number",
+    "default": 430,
+    "min": 10,
+    "max": 800
+  },
+  "brightness": {
+    "type": "number",
+    "default": 7000,
+    "min": 200,
+    "max": 14000
+  },
+  "stereo": {
+    "type": "number",
+    "default": 0.75,
+    "min": 0,
+    "max": 1
+  },
+  "volume": {
+    "type": "number",
+    "default": 0.25,
+    "min": 0,
+    "max": 0.7
+  },
+  "echo": {
+    "type": "number",
+    "default": 0.18,
+    "min": 0,
+    "max": 0.45
+  },
+  "delayMs": {
+    "type": "number",
+    "default": 300,
+    "min": 200,
+    "max": 1000
+  },
+  "windowS": {
+    "type": "number",
+    "default": 10,
+    "min": 5,
+    "max": 30
+  },
+  "logGraph": {
+    "type": "boolean",
+    "default": true
+  },
+  "upColour": {
+    "type": "enum",
+    "default": "glass",
+    "options": [
+      "pure",
+      "glass",
+      "crystal",
+      "spark",
+      "wire",
+      "sampled-glass"
+    ]
+  },
+  "downColour": {
+    "type": "enum",
+    "default": "glass",
+    "options": [
+      "pure",
+      "glass",
+      "crystal",
+      "spark",
+      "wire",
+      "sampled-glass"
+    ]
+  },
+  "colourDepth": {
+    "type": "number",
+    "default": 0.75,
+    "min": 0,
+    "max": 1
+  },
+  "detune": {
+    "type": "number",
+    "default": 7,
+    "min": 0,
+    "max": 24
+  },
+  "bendSt": {
+    "type": "number",
+    "default": 0,
+    "min": -12,
+    "max": 12
+  },
+  "upTail": {
+    "type": "number",
+    "default": 1,
+    "min": 0.25,
+    "max": 3
+  },
+  "downTail": {
+    "type": "number",
+    "default": 1,
+    "min": 0.25,
+    "max": 3
+  },
+  "upGain": {
+    "type": "number",
+    "default": 1,
+    "min": 0,
+    "max": 1.5
+  },
+  "downGain": {
+    "type": "number",
+    "default": 1,
+    "min": 0,
+    "max": 1.5
+  },
+  "minPacket": {
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 1500
+  },
+  "baseSound": {
+    "type": "enum",
+    "default": "Glass rain",
+    "options": [
+      "Glass rain",
+      "Toned pulses",
+      "High glass",
+      "Electrical crackle",
+      "Wire chimes",
+      "Glass pieces"
+    ]
+  },
+  "fxOn": {
+    "type": "boolean",
+    "default": true
+  },
+  "filterMix": {
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 1
+  },
+  "filterType": {
+    "type": "enum",
+    "default": "lowpass",
+    "options": [
+      "lowpass",
+      "bandpass",
+      "highpass",
+      "notch"
+    ]
+  },
+  "filterHz": {
+    "type": "number",
+    "default": 1800,
+    "min": 100,
+    "max": 12000
+  },
+  "filterQ": {
+    "type": "number",
+    "default": 1,
+    "min": 0.3,
+    "max": 8
+  },
+  "filterSweep": {
+    "type": "number",
+    "default": 0,
+    "min": -4,
+    "max": 4
+  },
+  "noiseMix": {
+    "type": "number",
+    "default": 0.12,
+    "min": 0,
+    "max": 0.7
+  },
+  "noiseHz": {
+    "type": "number",
+    "default": 1700,
+    "min": 300,
+    "max": 12000
+  },
+  "noiseGrain": {
+    "type": "integer",
+    "default": 12,
+    "min": 1,
+    "max": 32
+  },
+  "crushMix": {
+    "type": "number",
+    "default": 1,
+    "min": 0,
+    "max": 1
+  },
+  "crushBits": {
+    "type": "integer",
+    "default": 2,
+    "min": 1,
+    "max": 12
+  },
+  "crushDrive": {
+    "type": "number",
+    "default": 6,
+    "min": 1,
+    "max": 12
+  },
+  "buzzMix": {
+    "type": "number",
+    "default": 0,
+    "min": 0,
+    "max": 1
+  },
+  "buzzHz": {
+    "type": "number",
+    "default": 240,
+    "min": 30,
+    "max": 1600
+  },
+  "enabled": {
+    "type": "boolean",
+    "default": true
+  },
+  "effectAmount": {
+    "type": "number",
+    "default": 1,
+    "min": 0,
+    "max": 1
+  },
+  "effectPreset": {
+    "type": "enum",
+    "default": "Broken bits",
+    "options": [
+      "Clean",
+      "Packet fizz",
+      "Broken bits",
+      "Modem halo",
+      "Scanning filter",
+      "Custom"
+    ]
+  },
+  "pitchMode": {
+    "type": "enum",
+    "default": "bytes",
+    "options": [
+      "bytes",
+      "scale_distance"
+    ]
+  },
+  "noteMin": {
+    "type": "integer",
+    "default": 74,
+    "min": 48,
+    "max": 90
+  },
+  "noteMax": {
+    "type": "integer",
+    "default": 86,
+    "min": 49,
+    "max": 96
+  },
+  "sampleCrackle": {
+    "type": "number",
+    "default": 0.18,
+    "min": 0,
+    "max": 1
+  }
+}

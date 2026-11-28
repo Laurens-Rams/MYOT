@@ -1,0 +1,18 @@
+{
+  "instagram": {
+    "source": "https://github.com/homarr-labs/dashboard-icons/blob/main/png/instagram.png",
+    "sha": "8cf18cfa3038d13f850d5cceb1af485f976ccbe7"
+  },
+  "google-maps": {
+    "source": "https://github.com/homarr-labs/dashboard-icons/blob/main/png/google-maps.png",
+    "sha": "f4fc834dcfe220ca3e106ae4b6b92681aa44a63a"
+  },
+  "spotify": {
+    "source": "https://github.com/homarr-labs/dashboard-icons/blob/main/png/spotify.png",
+    "sha": "c24e18365965cedd1a8cd4c669317588a23fa727"
+  },
+  "whatsapp": {
+    "source": "https://github.com/simple-icons/simple-icons/blob/develop/icons/whatsapp.svg",
+    "sha": "2a6c69fdfcbd75a9ee458964de48eb0cefe600c1"
+  }
+}

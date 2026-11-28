@@ -1,0 +1,752 @@
+[
+  {
+    "file": "app/web/maps-current-samples.js",
+    "payloads": [
+      {
+        "key": "call-0-41",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-0-43",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-0-44",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-0-46",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-0-48",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-0-49",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-0-51",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-0-53",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-0-55",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-0-56",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "grain-0-0",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-0-1",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-0-2",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-0-3",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-0-4",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-0-5",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-0-6",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-0-7",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "pad-0",
+        "seconds": 3.447891156462585,
+        "data_url": false
+      },
+      {
+        "key": "call-1-41",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-1-43",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-1-44",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-1-46",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-1-48",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-1-49",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-1-51",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-1-53",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-1-55",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-1-56",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "grain-1-0",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-1-1",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-1-2",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-1-3",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-1-4",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-1-5",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-1-6",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-1-7",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "pad-1",
+        "seconds": 3.447891156462585,
+        "data_url": false
+      },
+      {
+        "key": "call-2-41",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-2-43",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-2-44",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-2-46",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-2-48",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-2-49",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-2-51",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-2-53",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-2-55",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "call-2-56",
+        "seconds": 0.69718820861678,
+        "data_url": false
+      },
+      {
+        "key": "grain-2-0",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-2-1",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-2-2",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-2-3",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-2-4",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-2-5",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-2-6",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "grain-2-7",
+        "seconds": 0.14786848072562359,
+        "data_url": false
+      },
+      {
+        "key": "pad-2",
+        "seconds": 3.447891156462585,
+        "data_url": false
+      },
+      {
+        "key": "answer-41",
+        "seconds": 0.2112471655328798,
+        "data_url": false
+      },
+      {
+        "key": "answer-43",
+        "seconds": 0.2112471655328798,
+        "data_url": false
+      },
+      {
+        "key": "answer-44",
+        "seconds": 0.2112471655328798,
+        "data_url": false
+      },
+      {
+        "key": "answer-46",
+        "seconds": 0.2112471655328798,
+        "data_url": false
+      },
+      {
+        "key": "answer-48",
+        "seconds": 0.2112471655328798,
+        "data_url": false
+      },
+      {
+        "key": "answer-49",
+        "seconds": 0.2112471655328798,
+        "data_url": false
+      },
+      {
+        "key": "answer-51",
+        "seconds": 0.2112471655328798,
+        "data_url": false
+      },
+      {
+        "key": "answer-53",
+        "seconds": 0.2112471655328798,
+        "data_url": false
+      },
+      {
+        "key": "answer-55",
+        "seconds": 0.2112471655328798,
+        "data_url": false
+      },
+      {
+        "key": "answer-56",
+        "seconds": 0.2112471655328798,
+        "data_url": false
+      },
+      {
+        "key": "bass",
+        "seconds": 0.19,
+        "data_url": false
+      },
+      {
+        "key": "room",
+        "seconds": 2.7999773242630384,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/maps-selected-samples.js",
+    "payloads": [
+      {
+        "key": "selectedLunar0",
+        "seconds": 1.6901587301587302,
+        "data_url": false
+      },
+      {
+        "key": "selectedLunar1",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "selectedLunar2",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "selectedLunar3",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "selectedBroken0",
+        "seconds": 1.6901587301587302,
+        "data_url": false
+      },
+      {
+        "key": "selectedBroken1",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "selectedBroken2",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "selectedBroken3",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "selectedCut0",
+        "seconds": 1.6901587301587302,
+        "data_url": false
+      },
+      {
+        "key": "selectedCut1",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "selectedCut2",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "selectedCut3",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/maps-perkons-samples.js",
+    "payloads": [
+      {
+        "key": "tensionTop",
+        "seconds": 15.36,
+        "data_url": false
+      },
+      {
+        "key": "tensionSynth",
+        "seconds": 15.36,
+        "data_url": false
+      },
+      {
+        "key": "carbon",
+        "seconds": 7.68,
+        "data_url": false
+      },
+      {
+        "key": "machined",
+        "seconds": 7.68,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/maps-role-samples.js",
+    "payloads": [
+      {
+        "key": "roleHigh",
+        "seconds": 0.12884375,
+        "data_url": false
+      },
+      {
+        "key": "roleThree",
+        "seconds": 2.44059375,
+        "data_url": false
+      },
+      {
+        "key": "roleGlass",
+        "seconds": 0.08884375,
+        "data_url": false
+      },
+      {
+        "key": "roleWobble",
+        "seconds": 2.74609375,
+        "data_url": false
+      },
+      {
+        "key": "rolePerc",
+        "seconds": 0.12503125,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/maps-burst-samples.js",
+    "payloads": [
+      {
+        "key": "swan0",
+        "seconds": 0.26,
+        "data_url": false
+      },
+      {
+        "key": "swan1",
+        "seconds": 0.2621875,
+        "data_url": false
+      },
+      {
+        "key": "swan2",
+        "seconds": 0.26,
+        "data_url": false
+      },
+      {
+        "key": "swan3",
+        "seconds": 0.26,
+        "data_url": false
+      },
+      {
+        "key": "warm",
+        "seconds": 1.69078125,
+        "data_url": false
+      },
+      {
+        "key": "growl",
+        "seconds": 1.7,
+        "data_url": false
+      },
+      {
+        "key": "typeTap",
+        "seconds": 0.17,
+        "data_url": false
+      },
+      {
+        "key": "typeTick",
+        "seconds": 0.13,
+        "data_url": false
+      },
+      {
+        "key": "searchSnare",
+        "seconds": 0.6,
+        "data_url": false
+      },
+      {
+        "key": "searchHat",
+        "seconds": 0.35171875,
+        "data_url": false
+      },
+      {
+        "key": "searchOpen",
+        "seconds": 0.4011875,
+        "data_url": false
+      },
+      {
+        "key": "searchMetal",
+        "seconds": 0.033,
+        "data_url": false
+      },
+      {
+        "key": "searchRim",
+        "seconds": 0.6,
+        "data_url": false
+      },
+      {
+        "key": "searchTom",
+        "seconds": 0.238125,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/maps-a-recordings.js",
+    "payloads": [
+      {
+        "key": "aPulse130",
+        "seconds": 1.8461451247165532,
+        "data_url": false
+      },
+      {
+        "key": "aOffbeat130",
+        "seconds": 1.8461451247165532,
+        "data_url": false
+      },
+      {
+        "key": "aPulse132",
+        "seconds": 1.8181859410430838,
+        "data_url": false
+      },
+      {
+        "key": "aOffbeat132",
+        "seconds": 1.8181859410430838,
+        "data_url": false
+      },
+      {
+        "key": "aPulse142",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "aOffbeat142",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "aPulse144",
+        "seconds": 1.6666666666666667,
+        "data_url": false
+      },
+      {
+        "key": "aOffbeat144",
+        "seconds": 1.6666666666666667,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/maps-a-clean-samples.js",
+    "payloads": [
+      {
+        "key": "aCleanPulse130",
+        "seconds": 1.8461451247165532,
+        "data_url": false
+      },
+      {
+        "key": "aCleanPulse132",
+        "seconds": 1.8181859410430838,
+        "data_url": false
+      },
+      {
+        "key": "aCleanPulse142",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "aCleanPulse144",
+        "seconds": 1.6666666666666667,
+        "data_url": false
+      },
+      {
+        "key": "aNoiseHat",
+        "seconds": 0.18,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/maps-carbon-samples.js",
+    "payloads": [
+      {
+        "key": "carbonBass0",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "carbonBass1",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "carbonBass2",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "carbonBass3",
+        "seconds": 1.6901587301587302,
+        "data_url": false
+      },
+      {
+        "key": "carbonBass4",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "carbonBass5",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "carbonPercussion0",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "carbonPercussion1",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "carbonPercussion2",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "carbonPercussion3",
+        "seconds": 1.6901587301587302,
+        "data_url": false
+      },
+      {
+        "key": "carbonPercussion4",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "carbonPercussion5",
+        "seconds": 1.6901360544217687,
+        "data_url": false
+      },
+      {
+        "key": "carbonKick",
+        "seconds": 0.42253968253968255,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/maps-reference-recordings.js",
+    "payloads": [
+      {
+        "key": "referencePulseLoop",
+        "seconds": 1.6668480725623582,
+        "data_url": false
+      },
+      {
+        "key": "referenceOffbeatLoop",
+        "seconds": 1.6668480725623582,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/neutral-drone-sample.js",
+    "payloads": [
+      {
+        "key": "neutral-drone-sample.js",
+        "seconds": 36,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/app-opening-drums.js",
+    "payloads": [
+      {
+        "key": "rim",
+        "seconds": 0.37786848072562357,
+        "data_url": false
+      },
+      {
+        "key": "tom",
+        "seconds": 1.0,
+        "data_url": false
+      }
+    ]
+  },
+  {
+    "file": "app/web/assets/guitar/muted.wav",
+    "key": "guitar-muted",
+    "seconds": 2.9227083333333335
+  },
+  {
+    "file": "app/web/assets/guitar/acoustic.wav",
+    "key": "guitar-acoustic",
+    "seconds": 6.916479166666667
+  },
+  {
+    "file": "app/web/assets/guitar/transform-source.wav",
+    "key": "guitar-transform-source",
+    "seconds": 6.916462585034013
+  },
+  {
+    "file": "app/web/assets/guitar/jazz.wav",
+    "key": "guitar-jazz",
+    "seconds": 0.5574583333333333
+  }
+]

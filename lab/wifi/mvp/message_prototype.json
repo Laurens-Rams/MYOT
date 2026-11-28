@@ -1,0 +1,40 @@
+{
+  "type": "learned_packet_sequence_prototype",
+  "train_intervals": {
+    "8": "message_A",
+    "9": "message_A",
+    "19": "message_B",
+    "20": "message_B",
+    "21": "message_B"
+  },
+  "held_intervals": {
+    "10": "message_A",
+    "22": "message_B"
+  },
+  "prototype_features": [
+    "anchor_bytes",
+    "reply1_bytes",
+    "reply2_bytes"
+  ],
+  "prototypes": {
+    "message_A": [
+      495.0,
+      65.0,
+      74.0
+    ],
+    "message_B": [
+      800.0,
+      26.0,
+      40.0
+    ]
+  },
+  "max_log_distance": 0.13976194237515863,
+  "reply_window_ms": 600,
+  "anchor_limits": [
+    128,
+    8192
+  ],
+  "scan_all_tcp_flows": true,
+  "probability_calibrated": false,
+  "independent_session_test": false
+}

@@ -1,0 +1,155 @@
+{
+  "name": "Salamander Grand Piano \u2014 Bubble Bath v8 layer",
+  "samples": [
+    {
+      "midi": 21,
+      "file": "A0v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 24,
+      "file": "C1v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 27,
+      "file": "Ds1v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 30,
+      "file": "Fs1v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 33,
+      "file": "A1v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 36,
+      "file": "C2v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 39,
+      "file": "Ds2v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 42,
+      "file": "Fs2v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 45,
+      "file": "A2v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 48,
+      "file": "C3v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 51,
+      "file": "Ds3v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 54,
+      "file": "Fs3v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 57,
+      "file": "A3v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 60,
+      "file": "C4v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 63,
+      "file": "Ds4v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 66,
+      "file": "Fs4v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 69,
+      "file": "A4v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 72,
+      "file": "C5v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 75,
+      "file": "Ds5v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 78,
+      "file": "Fs5v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 81,
+      "file": "A5v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 84,
+      "file": "C6v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 87,
+      "file": "Ds6v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 90,
+      "file": "Fs6v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 93,
+      "file": "A6v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 96,
+      "file": "C7v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 99,
+      "file": "Ds7v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 102,
+      "file": "Fs7v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 105,
+      "file": "A7v8.mp3",
+      "velocityLayer": 8
+    },
+    {
+      "midi": 108,
+      "file": "C8v8.mp3",
+      "velocityLayer": 8
+    }
+  ]
+}

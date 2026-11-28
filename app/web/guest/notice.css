@@ -1,0 +1,119 @@
+@font-face {
+  font-family: "Squared";
+  src: url("/assets/fonts/squared.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/space-grotesk/SpaceGrotesk-variable.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  background: #090a0b;
+  color: #f3f2ec;
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.notice {
+  width: min(100%, 32rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: max(20px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+}
+
+.masthead, footer { flex: none; }
+.masthead {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #383a3e;
+}
+
+.wordmark {
+  font: 400 1.2rem/1.1 Squared, "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+}
+
+.orbit {
+  position: relative;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  border: 1px solid #c5c6bf;
+  border-radius: 50%;
+}
+
+.orbit::after {
+  content: "";
+  position: absolute;
+  top: -.08rem;
+  right: .05rem;
+  width: .29rem;
+  height: .29rem;
+  background: #a2c5ff;
+  box-shadow: 0 0 0 2px #090a0b;
+  border-radius: 50%;
+}
+
+main { margin-block: auto; padding-block: clamp(2rem, 7vh, 4rem); }
+h1 {
+  margin: 0 0 1.4rem;
+  font-size: clamp(2.45rem, 9.6vw, 3.6rem);
+  font-weight: 500;
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+
+p { margin: 0 0 .85rem; font-size: 1rem; line-height: 1.48; }
+.secondary { color: #b8babd; }
+form { margin-top: 1.6rem; }
+button {
+  display: flex;
+  width: 100%;
+  min-height: 3.1rem;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  border: 0;
+  border-radius: .25rem;
+  padding: .8rem 1.05rem;
+  font: 600 1rem/1.3 "Space Grotesk", system-ui, sans-serif;
+  color: #121314;
+  background: #eeeee7;
+  cursor: pointer;
+}
+
+button:focus-visible { outline: 2px solid #a2c5ff; outline-offset: 4px; }
+.arrow { font: 400 1.25em/1 system-ui, sans-serif; }
+
+footer {
+  border-top: 1px solid #383a3e;
+  padding-top: .9rem;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: #a2a5a8;
+}
+footer span { color: #d7d8d3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .masthead, h1 { animation: arrive 460ms cubic-bezier(.22, 1, .36, 1) backwards; }
+  h1 { animation-delay: 50ms; }
+  .arrow { transition: transform 180ms ease-out; }
+  button:active .arrow { transform: translateX(3px); }
+  @keyframes arrive {
+    from { opacity: .55; transform: translateY(.28rem); }
+    to { opacity: 1; transform: none; }
+  }
+}

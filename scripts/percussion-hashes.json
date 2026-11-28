@@ -1,0 +1,17 @@
+[
+  {
+    "file": "app/web/drum-shaker-samples.js",
+    "sha256": "73ab1814594a9909745dbbec3e181efdfc256c4f4c77962c7480e79dd706df6b",
+    "generator": "scripts/generate_shakers.py"
+  },
+  {
+    "file": "app/web/maps-phrase-bank.js",
+    "sha256": "2c0625d8e611713fc838f2f8623c1bf73e1110a3a0bc8754b5196811425d1fce",
+    "generator": "scripts/generate_shakers.py"
+  },
+  {
+    "file": "app/web/maps-mrt2-pan.js",
+    "sha256": "c6f867aabb22d79c822bbf56b999a5463bdd75991e7a327f22c73738e9d2d7cf",
+    "generator": "scripts/generate_shakers.py"
+  }
+]

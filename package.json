@@ -1,0 +1,60 @@
+{
+  "name": "mind-your-own-traffic-local",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "myot": "launcher.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "darwin",
+    "win32",
+    "linux"
+  ],
+  "files": [
+    "launcher.mjs",
+    "package-check.mjs",
+    "doctor.py",
+    "run.py",
+    "receiver.py",
+    "platform_capture.py",
+    "guest_notice.py",
+    "guest_probe_mac.py",
+    "preset.json",
+    "browser-preset.json",
+    "release-marker.json",
+    "asset-replacements.json",
+    "app",
+    "lab",
+    "README.md",
+    "SOUND-NOTES.md",
+    "cli",
+    "start.sh",
+    "start.cmd",
+    "Start-Mac.command",
+    "Start-Windows.cmd",
+    "CHANGELOG.md",
+    "INSTALLATION.md",
+    "NOTICE.md",
+    "scripts",
+    "AUDIO-PROVENANCE.md"
+  ],
+  "scripts": {
+    "start": "node launcher.mjs",
+    "doctor": "node launcher.mjs doctor",
+    "prepack": "node package-check.mjs",
+    "setup": "node launcher.mjs setup",
+    "check": "node package-check.mjs",
+    "test": "python3 -B -m unittest discover -s tests -p \"test_*.py\" && node tests/test_cli.mjs"
+  },
+  "description": "Turn one phone’s network activity into live visuals and browser music.",
+  "author": "Laurens Art Ramsenthaler",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Laurens-Rams/MYOT.git"
+  },
+  "homepage": "https://github.com/Laurens-Rams/MYOT#readme"
+}

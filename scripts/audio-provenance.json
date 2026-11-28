@@ -1,0 +1,929 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "file": "app/web/app-opening-drums.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "4085930a4464f9b8160bb8211035867c8e93d63c130e119c4456df8e02e353bb",
+      "payloads": [
+        {
+          "bytes": 16708,
+          "sha256": "b5ec0925a5cb163b5fff08fe0e5fe3802718f1a5546eafe820fe45e37ee150b7"
+        },
+        {
+          "bytes": 44144,
+          "sha256": "5cf3082c7e362cc858f76a140a54a96d7dbcd79c3e6d018fdf9e8f88e83d0ad2"
+        }
+      ]
+    },
+    {
+      "file": "app/web/assets/bowed-strings/violin-64-f.wav",
+      "origin": "VSCO 2 CE / CC0 1.0",
+      "sha256": "47c07e9b756a8931533576d932dd05841b872ebcaa4a31bb99e23582745a0a35"
+    },
+    {
+      "file": "app/web/assets/bowed-strings/violin-64-p.wav",
+      "origin": "VSCO 2 CE / CC0 1.0",
+      "sha256": "84247aeeb23303a1b6a27daf6b56a91d041fc45e904db188ac19c6a399eb6cbb"
+    },
+    {
+      "file": "app/web/assets/bowed-strings/violin-69-f.wav",
+      "origin": "VSCO 2 CE / CC0 1.0",
+      "sha256": "342a9bb0a0aa33c3dbb460be89e91080dcc88a4c5257506ea61d6d527ac25c83"
+    },
+    {
+      "file": "app/web/assets/bowed-strings/violin-69-p.wav",
+      "origin": "VSCO 2 CE / CC0 1.0",
+      "sha256": "898fd2e214933891d057d592d812471bc21e9eb22554843f88cecc78c478a0c4"
+    },
+    {
+      "file": "app/web/assets/bowed-strings/violin-76-f.wav",
+      "origin": "VSCO 2 CE / CC0 1.0",
+      "sha256": "fc261a13a5209a802affb2a0a9675c9f02e416219aae9be05c9138b2cc29835d"
+    },
+    {
+      "file": "app/web/assets/bowed-strings/violin-76-p.wav",
+      "origin": "VSCO 2 CE / CC0 1.0",
+      "sha256": "39ea523b2c682d25bd010b325cd940f88e7b3a111453b39de4b344dc52affcb5"
+    },
+    {
+      "file": "app/web/assets/bowed-strings/violin-81-f.wav",
+      "origin": "VSCO 2 CE / CC0 1.0",
+      "sha256": "5f78ddbf2dd74171f0e7a9f7d8cfe6f4058344635d0aaed93fc948e1410f0c19"
+    },
+    {
+      "file": "app/web/assets/bowed-strings/violin-81-p.wav",
+      "origin": "VSCO 2 CE / CC0 1.0",
+      "sha256": "b144c02693bd6a24690cc3f2788137d7cdf040a9ba45117bd5b3ba4cfd7fb16b"
+    },
+    {
+      "file": "app/web/assets/drums/level-up-message.wav",
+      "origin": "scripts/build_level_up.py",
+      "sha256": "311136413003cb3ae25e4a982f2a926de5797532101446f7e6a828230eaf8073"
+    },
+    {
+      "file": "app/web/assets/guitar/acoustic.wav",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "8164e9fae9a293f5525c8200f3b3000a03963762c5ad53c32ec129d29db18126"
+    },
+    {
+      "file": "app/web/assets/guitar/jazz.wav",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "664cdd1cc3caf2d2925b0d51d84aac8ebc3c24609381f6ceba3c233f7ff2c291"
+    },
+    {
+      "file": "app/web/assets/guitar/muted.wav",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "8c4e8ba6c69c7dabaf3248ff61233bd686384d1a07bdae3ec500770616b069f7"
+    },
+    {
+      "file": "app/web/assets/guitar/transform-source.wav",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "8164e9fae9a293f5525c8200f3b3000a03963762c5ad53c32ec129d29db18126"
+    },
+    {
+      "file": "app/web/assets/piano/A0v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "0e7869511bd3342a63fcb7df2fa1e9c4ab656d93a32d6dc472adbf98e10364d3"
+    },
+    {
+      "file": "app/web/assets/piano/A1v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "ed415a636cd1ac0f461f55ab3997be6fa1f9877728077a91b89b1114e4339ae2"
+    },
+    {
+      "file": "app/web/assets/piano/A2v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "ea3b12700be31a2d7fa1db672ced04802368f75f08162ce3afd20ee2c56b6b1e"
+    },
+    {
+      "file": "app/web/assets/piano/A3v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "298d319fca1ca6934ea5b07d7100002f8dfdbf8cf36fa068c8df8b5a9eb49c13"
+    },
+    {
+      "file": "app/web/assets/piano/A4v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "c5270f435ab7100e6fa4a363d985b7a41ab1c20ea0d12dd8fc1106e7e753cd7c"
+    },
+    {
+      "file": "app/web/assets/piano/A5v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "4d8c5386a638ec0fd1f70081bf4b51cae2b8f6acf7ffc849052c37bb49da142c"
+    },
+    {
+      "file": "app/web/assets/piano/A6v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "1b9106440f720f7120c7ef723e4b8c95bb887e4b3d3d57d6f84bf56d34ec9535"
+    },
+    {
+      "file": "app/web/assets/piano/A7v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "08d8de462746153691f3ce4b3d822633713a324960f8861a172d46ffbe1bb02a"
+    },
+    {
+      "file": "app/web/assets/piano/C1v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "eca440cecae64d3665235abc0001a1d2ec9e2717ef772268755115ba80acb785"
+    },
+    {
+      "file": "app/web/assets/piano/C2v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "41664af78045c416e98c990d0bab0b6c26c61da63e2a7d62d6dd4dafc5a82167"
+    },
+    {
+      "file": "app/web/assets/piano/C3v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "790bf54430365989ae14fad704264a46bce4baedced5298d6d700a1d3c7600c6"
+    },
+    {
+      "file": "app/web/assets/piano/C4v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "497464f6d8e0455c6b72b35bf7fed1bbd14a382b90bb389c3c88ebf9ffc8a566"
+    },
+    {
+      "file": "app/web/assets/piano/C5v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "9748a6d4668a571291983c3dbe3907cb3597a17f33cdb63672f25043c685b028"
+    },
+    {
+      "file": "app/web/assets/piano/C6v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "583f570482c22e94fe37df0e31cadb005ba9f9ce742cc465311ba06c235d994d"
+    },
+    {
+      "file": "app/web/assets/piano/C7v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "86faf0061f6aa4e47c8b50a656650bc3a274dbd3281668fcdd7bdebec9eaf9ec"
+    },
+    {
+      "file": "app/web/assets/piano/C8v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "e1ecc25a213df0fe9493de7ffb101678a5d974fbbee84f0cf21e05fa9e7e40fc"
+    },
+    {
+      "file": "app/web/assets/piano/Ds1v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "2675110d0f94adfafdd66a0c6d273c6897ccfc0f7419762e9c61590e01a9a690"
+    },
+    {
+      "file": "app/web/assets/piano/Ds2v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "acd6c32d9a88675c1ae326f14727aae0a3667cc70f9ef7a39b6bc5c1a3a0342c"
+    },
+    {
+      "file": "app/web/assets/piano/Ds3v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "dcca048dc25de903f86efddfac6b4320597deb4f300cea70f215dd1d900cdca6"
+    },
+    {
+      "file": "app/web/assets/piano/Ds4v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "423aeb40f9719f32892eb313236b56e39a363e13616fccc7f721ab0427eb9150"
+    },
+    {
+      "file": "app/web/assets/piano/Ds5v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "88ed771278770d796255976303d3645252f2b4299cf865df51d8e9ad44df84d1"
+    },
+    {
+      "file": "app/web/assets/piano/Ds6v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "fecea39137ab19a7a45a5fe97e9b338eddbab7bd9bb15746cf185f49ddcfa4e9"
+    },
+    {
+      "file": "app/web/assets/piano/Ds7v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "93af8aeafe102ac69c7ccfc447589a118392b4eb37d3a03cecc222cab8842d44"
+    },
+    {
+      "file": "app/web/assets/piano/Fs1v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "9e908e308a21501ca3cd936d22922a83041674a1076528a137a31135d1b0d1a1"
+    },
+    {
+      "file": "app/web/assets/piano/Fs2v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "710685dd1a82b0dfa849c0056b50f4e6836c818c393e582b3c07ff17ddcacd04"
+    },
+    {
+      "file": "app/web/assets/piano/Fs3v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "e632f2dc532a3158693c026b93698c8ed6c6fc03c9854bb75c887542cef118da"
+    },
+    {
+      "file": "app/web/assets/piano/Fs4v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "eefc4e8bc71867c06dbb5c926bff50ccde942d19ee885e958ec110186cf631b1"
+    },
+    {
+      "file": "app/web/assets/piano/Fs5v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "7a0830da67ed80a322f9bd3718ef0050c8ba8a4588f7f33599b1719ad0fbdb67"
+    },
+    {
+      "file": "app/web/assets/piano/Fs6v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "f6dd2f92614e9e07f10e0928f31ec887f6f5540952a2991b478d824ad3ffb087"
+    },
+    {
+      "file": "app/web/assets/piano/Fs7v8.mp3",
+      "origin": "Salamander Grand Piano / Alexander Holm / CC BY 3.0",
+      "sha256": "47ded87b96753c7f763b2f70ee777fd406fb369e0e29d957375a07e8c91bbcc6"
+    },
+    {
+      "file": "app/web/drum-shaker-samples.js",
+      "origin": "scripts/generate_shakers.py",
+      "sha256": "73ab1814594a9909745dbbec3e181efdfc256c4f4c77962c7480e79dd706df6b",
+      "payloads": [
+        {
+          "bytes": 3678,
+          "sha256": "4ceab81f483d24302a20ac80e643df69c9fa6366e6eacd90335ea147a41f006e"
+        },
+        {
+          "bytes": 9294,
+          "sha256": "3943de9f565c85ae615a19513243f51794b4a61fa7de54a78d747a3fc876131c"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-a-clean-samples.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "b507338e425e31577921b46c2bbae9778c03c16364fdd3ef0d3bc2e74ed897e3",
+      "payloads": [
+        {
+          "bytes": 81458,
+          "sha256": "72407ba42cbb55f079974198b2536487446ea4ef35263a51ef319c2a24f1984b"
+        },
+        {
+          "bytes": 80226,
+          "sha256": "eb8c917c97f309233a40e07d509d4a966bca761c184d58c88d16402b4bef98d1"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 73544,
+          "sha256": "826b356dc144ecf55e1d01fdf3fe8fba72f6926ed324c41fe86663ade5f7e5c5"
+        },
+        {
+          "bytes": 7982,
+          "sha256": "f36216c31c4abc3d1486ae54ad5710edb1c3c8d91fa1f790c459685d84b0b80f"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-a-recordings.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "f501e0ff195aa14863901029e39a5f9f042d5a95ecd09e404614818253f0d1e1",
+      "payloads": [
+        {
+          "bytes": 81458,
+          "sha256": "72407ba42cbb55f079974198b2536487446ea4ef35263a51ef319c2a24f1984b"
+        },
+        {
+          "bytes": 81458,
+          "sha256": "72407ba42cbb55f079974198b2536487446ea4ef35263a51ef319c2a24f1984b"
+        },
+        {
+          "bytes": 80226,
+          "sha256": "eb8c917c97f309233a40e07d509d4a966bca761c184d58c88d16402b4bef98d1"
+        },
+        {
+          "bytes": 80226,
+          "sha256": "eb8c917c97f309233a40e07d509d4a966bca761c184d58c88d16402b4bef98d1"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 73544,
+          "sha256": "826b356dc144ecf55e1d01fdf3fe8fba72f6926ed324c41fe86663ade5f7e5c5"
+        },
+        {
+          "bytes": 73544,
+          "sha256": "826b356dc144ecf55e1d01fdf3fe8fba72f6926ed324c41fe86663ade5f7e5c5"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-burst-samples.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "55de77431f4cbcece4bf49c2df655131d692f1eeba077c9f7214788710b96a9a",
+      "payloads": [
+        {
+          "bytes": 11510,
+          "sha256": "aa7d0b759a8e3927d6154dd44c3bbccfd50590adc5c2aad7824c4ae5a001a796"
+        },
+        {
+          "bytes": 11606,
+          "sha256": "0ebe6d06b7af38fde815f9c8edf6662dd7d11aeadf7698557577641b3fe8338a"
+        },
+        {
+          "bytes": 11510,
+          "sha256": "aa7d0b759a8e3927d6154dd44c3bbccfd50590adc5c2aad7824c4ae5a001a796"
+        },
+        {
+          "bytes": 11510,
+          "sha256": "aa7d0b759a8e3927d6154dd44c3bbccfd50590adc5c2aad7824c4ae5a001a796"
+        },
+        {
+          "bytes": 74606,
+          "sha256": "478f734e1c24396161cb5189390f450c678f91cdbc1b4c7f0b508b1a1fd32d7b"
+        },
+        {
+          "bytes": 75014,
+          "sha256": "e00425e0b50ef77b10424278d2d836daa443c2f25380c3aaeb4c81d92641a381"
+        },
+        {
+          "bytes": 7540,
+          "sha256": "d8abfe150485d21a95c25c9acf11e3dd7f0e6fc5b6500e7e09c4888c7e268d04"
+        },
+        {
+          "bytes": 5776,
+          "sha256": "14cfebaf2f245c8424d4931217c3058a4a13ffeb3a00d3df137fe2f8605439bf"
+        },
+        {
+          "bytes": 26504,
+          "sha256": "ed88d9c256bfc159c2a0c2a2f74f8b05ec9b7bf19ab3842f0bd36f7833b9b6ff"
+        },
+        {
+          "bytes": 15554,
+          "sha256": "960aac00b9ffc1240f377ea4836bf793ae762c1775ea9feb87e11b530e57b696"
+        },
+        {
+          "bytes": 17736,
+          "sha256": "7125377f9f30f199aa614324c947bc88806cc531f502c8dc961825483122844c"
+        },
+        {
+          "bytes": 1808,
+          "sha256": "d727041c32a2617289ae7e972c4c8806cf6689fd549cffe2e6c7572f1ce5af19"
+        },
+        {
+          "bytes": 26504,
+          "sha256": "ed88d9c256bfc159c2a0c2a2f74f8b05ec9b7bf19ab3842f0bd36f7833b9b6ff"
+        },
+        {
+          "bytes": 10544,
+          "sha256": "ff43b407bbcf19ecf446061b63509e4b9062b0a5e3270fa166615d3a75569dff"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-carbon-samples.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "431d3b90687bd46cc1c6d59da559574d5abbcb14bdc1e870a3af293d83e121c1",
+      "payloads": [
+        {
+          "bytes": 74578,
+          "sha256": "56e708e8edfed94f64b36d24366b1d566444db09c369e45babea6823ef98ef3c"
+        },
+        {
+          "bytes": 74578,
+          "sha256": "56e708e8edfed94f64b36d24366b1d566444db09c369e45babea6823ef98ef3c"
+        },
+        {
+          "bytes": 74578,
+          "sha256": "56e708e8edfed94f64b36d24366b1d566444db09c369e45babea6823ef98ef3c"
+        },
+        {
+          "bytes": 74578,
+          "sha256": "56e708e8edfed94f64b36d24366b1d566444db09c369e45babea6823ef98ef3c"
+        },
+        {
+          "bytes": 74578,
+          "sha256": "56e708e8edfed94f64b36d24366b1d566444db09c369e45babea6823ef98ef3c"
+        },
+        {
+          "bytes": 74578,
+          "sha256": "56e708e8edfed94f64b36d24366b1d566444db09c369e45babea6823ef98ef3c"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 18678,
+          "sha256": "4f79f277534981d109f37f4e121126e425fd479b9368accd63793647d7c15745"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-current-samples.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "d8406f79586fcb402c054480f9f9945a7047018fcd9546a896475e338923bb71",
+      "payloads": [
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 152096,
+          "sha256": "e4785db1c6555f466fa7ab6ef5ed7a76cdd05f3f12897f4bea8f145dc36b1f18"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 152096,
+          "sha256": "e4785db1c6555f466fa7ab6ef5ed7a76cdd05f3f12897f4bea8f145dc36b1f18"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 30788,
+          "sha256": "32ac1083228c2d1cbdbfa92707ca0b083a237551dd11d6db66910b8876d90a5e"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 6564,
+          "sha256": "1c1b62a098a2fc9229db9af8cac6e23d6cb78766486887c809815966d9578958"
+        },
+        {
+          "bytes": 152096,
+          "sha256": "e4785db1c6555f466fa7ab6ef5ed7a76cdd05f3f12897f4bea8f145dc36b1f18"
+        },
+        {
+          "bytes": 9360,
+          "sha256": "8d2125746919c3fb8397f2c28a576dce0c6c8a83b34507436a26a3d183204538"
+        },
+        {
+          "bytes": 9360,
+          "sha256": "aa07aefc846243fc6b7f6ac2e7f0d763918694f78815566bf87adf866e71909f"
+        },
+        {
+          "bytes": 9360,
+          "sha256": "62f1998eec2b7bed31c4c60a2f4187acb813e03a5fb59252bff170910ae22787"
+        },
+        {
+          "bytes": 9360,
+          "sha256": "445712e151f683f83827cb0642c7d38f06fd882bfb8f023ee59cb1f7440633b0"
+        },
+        {
+          "bytes": 9360,
+          "sha256": "ac9b2a5ba952daddae094f979353329ba37d565a84cb3a55c58a251e49c6905d"
+        },
+        {
+          "bytes": 9360,
+          "sha256": "b51d1fc7485211d2445d0b4a9b4f97506b9fcd3d60dab592b1c40278ce2ce2c0"
+        },
+        {
+          "bytes": 9360,
+          "sha256": "70da9f96b0af58f115b7c5dd789185c412c19cf46ca8143a21261e7fce833da4"
+        },
+        {
+          "bytes": 9360,
+          "sha256": "f20902e09cdcfb00424020131510c7c401565de118a3b6923847bf68146a71bd"
+        },
+        {
+          "bytes": 9360,
+          "sha256": "133e7d53948004bc5c8756ab07491c6065af0b98500c9171dc1ecaae9671461c"
+        },
+        {
+          "bytes": 9360,
+          "sha256": "69333b1b3218b2430210fd797872f1e8f25f4e6b81ec54430d530f2556dbad1c"
+        },
+        {
+          "bytes": 8422,
+          "sha256": "5d8ebcb48d3bb6a8161fe8b1d69efc17b4bdec42e9c7102f8f80aeb865c07274"
+        },
+        {
+          "bytes": 123522,
+          "sha256": "a6c39b5dcb6d1083d887eb5d947b5aefef4cdd128d5254030ea5b01016e1f4c4"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-mrt2-pan.js",
+      "origin": "scripts/generate_shakers.py",
+      "sha256": "c6f867aabb22d79c822bbf56b999a5463bdd75991e7a327f22c73738e9d2d7cf",
+      "payloads": [
+        {
+          "bytes": 187,
+          "sha256": "8689026d4114d4260022a9dca37748deabd856527873bcf6c20bbf6b66b90d7b"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-perkons-samples.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "90bf45b4ab9f5a6f49a74abc6e3634d5c0b1ddfb564cf3547b45460b2139b700",
+      "payloads": [
+        {
+          "bytes": 677420,
+          "sha256": "5ee502e00b997fb9d63870c6e9def3689b9a3868a53b49813dd6dc5587cc71d7"
+        },
+        {
+          "bytes": 677420,
+          "sha256": "cf2d2dac143b101487e1154419e0ba88bd1a58c7b0428be27b5b53bedd837819"
+        },
+        {
+          "bytes": 338732,
+          "sha256": "34327844bd73e001ea924f7c8f47b530c660755e178b1e8249269448d26a49c9"
+        },
+        {
+          "bytes": 338732,
+          "sha256": "34327844bd73e001ea924f7c8f47b530c660755e178b1e8249269448d26a49c9"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-phrase-bank.js",
+      "origin": "scripts/generate_shakers.py",
+      "sha256": "2c0625d8e611713fc838f2f8623c1bf73e1110a3a0bc8754b5196811425d1fce",
+      "payloads": [
+        {
+          "bytes": 163840,
+          "sha256": "35bb6fa786ec59097d33129778d3b1678f7f9f25d0b1dd5c1c75fa4fe05ff459"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "237d7afba9f6de1ac61edcc8dea7739962aad342b6c4f034caaea197e9cbec5c"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "8275aa07a7fc3d3155d8ea9819d156de5b496e51277d36ce66b101d61e36ae41"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "19d0856015258f6590825c231ae81fe15ddcd7158d7930d8fc1b18917a262b8c"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "eb7e86fea3afd217b66b0e38e94e77512c0ff315626bd61a367b47ad1b3a201b"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "41352f5ce71b8cfbabfd8832f22365d9ea8a6f03c1b06635c34b748c6c3ddbf3"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "efc498169c0f478cea53e2bee9b518b0ecabf6411d5725779a57f18d071892db"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "b8f37a6c6ed68c4e0cd50a5874ed2e63455faa2d7b2f92b1af00ffdbfb492345"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "15fdf12318637849e9dea807f877878ef15cce1d62b55af1cec6865b89b74e5b"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "d4678c2dc9767037d01aa7ee2aa22a9ae7dae605b5f12da968f224148254a1d3"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "032b1a3c188ac3b39e7f9beda0cfd54e817f3a9195e32002b46e6eba8e1855f7"
+        },
+        {
+          "bytes": 163840,
+          "sha256": "23ad05a6fa1fdacffb3b6dbc192fe89282b76bd4db03a5139342a384c50392b4"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-reference-recordings.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "0d7547af55b888805fdb95a960efc9dfee036283732b389b630f003258c81e98",
+      "payloads": [
+        {
+          "bytes": 73552,
+          "sha256": "c805e6707855c40952f0bcb555a4a38027c5d622854a0c79a7fc535fb8877b3e"
+        },
+        {
+          "bytes": 73552,
+          "sha256": "c805e6707855c40952f0bcb555a4a38027c5d622854a0c79a7fc535fb8877b3e"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-role-samples.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "e0d306cf7abc091b0ab2c7e19e4f631616adc5cf637c71856ffb3c349dbfdf6a",
+      "payloads": [
+        {
+          "bytes": 5726,
+          "sha256": "602fea3649869a2875f4d00f68babb05cf1581b234351f4efe36b4fe5258f98e"
+        },
+        {
+          "bytes": 107674,
+          "sha256": "f4eeed4f90ed24970c73a9348803458960614e3385fa31caa50a008957bea345"
+        },
+        {
+          "bytes": 3962,
+          "sha256": "04242a54c1aae028126bb4e836cf8043a496f6c0be1f6bba2adbc055ccb8671c"
+        },
+        {
+          "bytes": 121146,
+          "sha256": "e57ffe296574a1fb9078a1210e1f874351de2265104b35f1aa7de482c93160c4"
+        },
+        {
+          "bytes": 5556,
+          "sha256": "e1e8fc1a92defb168dcd8b42bc014e7b37284dff571eba232e6c804fe7dfb3ba"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-selected-samples.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "da820c8e58b7512760e4a48688787929034d499608e78cf453233cf3c91d006a",
+      "payloads": [
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        },
+        {
+          "bytes": 74580,
+          "sha256": "4c44b9af4af25bd5a5689ea1b6a020a06e880ada854b4e020a1cfeab640b2d7f"
+        }
+      ]
+    },
+    {
+      "file": "app/web/maps-typing-glass-sample.js",
+      "origin": "scripts/build_typing_glass.py",
+      "sha256": "ea3ab24803445fc39d3bb34ac0ed8a713ed58d194585a0613ec2e5ffb65ac2da",
+      "payloads": [
+        {
+          "bytes": 137636,
+          "sha256": "7fdbd15b999403e18547a0f98a4eb6a9b5ef471d9a9f3d6c9fbf3d83a0b5874b"
+        }
+      ]
+    },
+    {
+      "file": "app/web/neutral-drone-sample.js",
+      "origin": "scripts/generate_audio.py",
+      "sha256": "cc5c6be0b279d26464bfdfde8f09db883e0fab1ba42c9cc47219ae84db94216e",
+      "payloads": [
+        {
+          "bytes": 1587644,
+          "sha256": "4e067429f2141662c44c982e17a59a7aa630da445abb992c49e6a7bdbb50a474"
+        }
+      ]
+    }
+  ]
+}

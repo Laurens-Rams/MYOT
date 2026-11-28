@@ -1,0 +1,6 @@
+Squared by DairyProduct
+https://www.dafont.com/squared.font
+
+The author’s DaFont listing describes Squared as “100% Free”. The original
+download contains Squared.ttf. This project uses a WOFF2 conversion of that
+file for the exhibition wordmark and display lettering.

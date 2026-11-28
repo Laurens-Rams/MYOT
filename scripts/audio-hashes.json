@@ -1,0 +1,92 @@
+[
+  {
+    "file": "app/web/maps-current-samples.js",
+    "sha256": "d8406f79586fcb402c054480f9f9945a7047018fcd9546a896475e338923bb71",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 69
+  },
+  {
+    "file": "app/web/maps-selected-samples.js",
+    "sha256": "da820c8e58b7512760e4a48688787929034d499608e78cf453233cf3c91d006a",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 12
+  },
+  {
+    "file": "app/web/maps-perkons-samples.js",
+    "sha256": "90bf45b4ab9f5a6f49a74abc6e3634d5c0b1ddfb564cf3547b45460b2139b700",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 4
+  },
+  {
+    "file": "app/web/maps-role-samples.js",
+    "sha256": "e0d306cf7abc091b0ab2c7e19e4f631616adc5cf637c71856ffb3c349dbfdf6a",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 5
+  },
+  {
+    "file": "app/web/maps-burst-samples.js",
+    "sha256": "55de77431f4cbcece4bf49c2df655131d692f1eeba077c9f7214788710b96a9a",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 14
+  },
+  {
+    "file": "app/web/maps-a-recordings.js",
+    "sha256": "f501e0ff195aa14863901029e39a5f9f042d5a95ecd09e404614818253f0d1e1",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 8
+  },
+  {
+    "file": "app/web/maps-a-clean-samples.js",
+    "sha256": "b507338e425e31577921b46c2bbae9778c03c16364fdd3ef0d3bc2e74ed897e3",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 5
+  },
+  {
+    "file": "app/web/maps-carbon-samples.js",
+    "sha256": "431d3b90687bd46cc1c6d59da559574d5abbcb14bdc1e870a3af293d83e121c1",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 13
+  },
+  {
+    "file": "app/web/maps-reference-recordings.js",
+    "sha256": "0d7547af55b888805fdb95a960efc9dfee036283732b389b630f003258c81e98",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 2
+  },
+  {
+    "file": "app/web/neutral-drone-sample.js",
+    "sha256": "cc5c6be0b279d26464bfdfde8f09db883e0fab1ba42c9cc47219ae84db94216e",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 1
+  },
+  {
+    "file": "app/web/app-opening-drums.js",
+    "sha256": "4085930a4464f9b8160bb8211035867c8e93d63c130e119c4456df8e02e353bb",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 2
+  },
+  {
+    "file": "app/web/assets/guitar/muted.wav",
+    "sha256": "8c4e8ba6c69c7dabaf3248ff61233bd686384d1a07bdae3ec500770616b069f7",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 1
+  },
+  {
+    "file": "app/web/assets/guitar/acoustic.wav",
+    "sha256": "8164e9fae9a293f5525c8200f3b3000a03963762c5ad53c32ec129d29db18126",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 1
+  },
+  {
+    "file": "app/web/assets/guitar/transform-source.wav",
+    "sha256": "8164e9fae9a293f5525c8200f3b3000a03963762c5ad53c32ec129d29db18126",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 1
+  },
+  {
+    "file": "app/web/assets/guitar/jazz.wav",
+    "sha256": "664cdd1cc3caf2d2925b0d51d84aac8ebc3c24609381f6ceba3c233f7ff2c291",
+    "generator": "scripts/generate_audio.py",
+    "payloads": 1
+  }
+]

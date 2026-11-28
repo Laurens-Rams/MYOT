@@ -1,0 +1,92 @@
+[
+  {
+    "file": "maps-current-samples.js",
+    "replaced_recordings": 69,
+    "sha256": "d8406f79586fcb402c054480f9f9945a7047018fcd9546a896475e338923bb71",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "maps-selected-samples.js",
+    "replaced_recordings": 12,
+    "sha256": "da820c8e58b7512760e4a48688787929034d499608e78cf453233cf3c91d006a",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "maps-perkons-samples.js",
+    "replaced_recordings": 4,
+    "sha256": "90bf45b4ab9f5a6f49a74abc6e3634d5c0b1ddfb564cf3547b45460b2139b700",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "maps-role-samples.js",
+    "replaced_recordings": 5,
+    "sha256": "e0d306cf7abc091b0ab2c7e19e4f631616adc5cf637c71856ffb3c349dbfdf6a",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "maps-burst-samples.js",
+    "replaced_recordings": 14,
+    "sha256": "55de77431f4cbcece4bf49c2df655131d692f1eeba077c9f7214788710b96a9a",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "maps-a-recordings.js",
+    "replaced_recordings": 8,
+    "sha256": "f501e0ff195aa14863901029e39a5f9f042d5a95ecd09e404614818253f0d1e1",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "maps-a-clean-samples.js",
+    "replaced_recordings": 5,
+    "sha256": "b507338e425e31577921b46c2bbae9778c03c16364fdd3ef0d3bc2e74ed897e3",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "maps-carbon-samples.js",
+    "replaced_recordings": 13,
+    "sha256": "431d3b90687bd46cc1c6d59da559574d5abbcb14bdc1e870a3af293d83e121c1",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "maps-reference-recordings.js",
+    "replaced_recordings": 2,
+    "sha256": "0d7547af55b888805fdb95a960efc9dfee036283732b389b630f003258c81e98",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "neutral-drone-sample.js",
+    "replaced_recordings": 1,
+    "sha256": "cc5c6be0b279d26464bfdfde8f09db883e0fab1ba42c9cc47219ae84db94216e",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "app-opening-drums.js",
+    "replaced_recordings": 2,
+    "sha256": "4085930a4464f9b8160bb8211035867c8e93d63c130e119c4456df8e02e353bb",
+    "generator": "scripts/generate_audio.py"
+  },
+  {
+    "file": "drum-shaker-samples.js",
+    "replaced_recordings": 2,
+    "sha256": "73ab1814594a9909745dbbec3e181efdfc256c4f4c77962c7480e79dd706df6b",
+    "generator": "scripts/generate_shakers.py"
+  },
+  {
+    "file": "maps-phrase-bank.js",
+    "replaced_recordings": 12,
+    "sha256": "2c0625d8e611713fc838f2f8623c1bf73e1110a3a0bc8754b5196811425d1fce",
+    "generator": "scripts/generate_shakers.py"
+  },
+  {
+    "file": "maps-mrt2-pan.js",
+    "replaced_recordings": 1,
+    "sha256": "c6f867aabb22d79c822bbf56b999a5463bdd75991e7a327f22c73738e9d2d7cf",
+    "generator": "scripts/generate_shakers.py"
+  },
+  {
+    "file": "assets/drums/level-up-message.wav",
+    "replaced_recordings": 1,
+    "sha256": "311136413003cb3ae25e4a982f2a926de5797532101446f7e6a828230eaf8073",
+    "generator": "scripts/build_level_up.py"
+  }
+]

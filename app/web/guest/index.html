@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Wi-Fi notice · Mind Your Own Traffic</title>
+  <link rel="stylesheet" href="/guest/notice.css">
+</head>
+<body>
+  <div class="notice">
+    <header class="masthead">
+      <span class="orbit" aria-hidden="true"></span>
+      <span class="wordmark">Mind Your Own Traffic</span>
+    </header>
+
+    <main>
+      <h1>What the host<br>can see</h1>
+      <p>By connecting to this Wi-Fi, your phone sends traffic through the host’s computer. The host can see when data travels, how much your phone sends and receives, and which internet addresses it contacts.</p>
+      <p>Mind Your Own Traffic uses those patterns to estimate which apps you use and what you might be doing. These estimates can be wrong. Your encrypted messages and photos stay unreadable to the tool.</p>
+      <p class="secondary">The tool processes traffic on the host’s computer without saving a traffic recording. You can leave at any time by disconnecting from this Wi-Fi.</p>
+      <form action="/guest/continue" method="post">
+        <input type="hidden" name="session" value="__GUEST_TOKEN__">
+        <button type="submit">Continue <span class="arrow" aria-hidden="true">→</span></button>
+      </form>
+    </main>
+
+    <footer>A project by <span>Laurens Art Ramsenthaler</span></footer>
+  </div>
+</body>
+</html>

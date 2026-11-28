@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "profiles": [
+    {"id":"string","instrument":"string","instrument_label":"String","label":"String","selector":0,"recipe":"string"},
+    {"id":"stringbass","instrument":"stringbass","instrument_label":"String + Talking bass","label":"String + Talking bass","selector":4,"recipe":"starter"},
+    {"id":"bursts","instrument":"bursts","instrument_label":"Router bursts","label":"Router bursts","selector":8,"recipe":"starter"},
+    {"id":"dub","instrument":"dub","instrument_label":"Earlier · Dub memory","label":"Earlier · Dub memory","selector":16,"recipe":"starter"},
+    {"id":"beat","instrument":"beat","instrument_label":"Shake drums","label":"Shake drums","selector":24,"recipe":"starter"},
+    {"id":"bass","instrument":"bass","instrument_label":"Talking bass","label":"Talking bass","selector":32,"recipe":"starter"},
+    {"id":"pulses","instrument":"synth","instrument_label":"Synth field","label":"Pulses","selector":42,"recipe":"pulses"},
+    {"id":"chords","instrument":"chords","instrument_label":"Earlier · Open chords","label":"Earlier · Open chords","selector":50,"recipe":"starter"},
+    {"id":"orbits","instrument":"orbits","instrument_label":"Currents + Orbits","label":"Currents + Orbits","selector":58,"recipe":"starter"},
+    {"id":"drums","instrument":"drums","instrument_label":"Groove drums","label":"Groove drums","selector":66,"recipe":"starter"},
+    {"id":"bows","instrument":"bows","instrument_label":"Bowed strings","label":"Bowed strings","selector":74,"recipe":"starter"},
+    {"id":"cuts","instrument":"synth","instrument_label":"Synth field","label":"Cuts","selector":85,"recipe":"cuts"},
+    {"id":"freeze","instrument":"synth","instrument_label":"Synth field","label":"Spectral freeze · Test","selector":90,"recipe":"spectral_freeze","description":"Recaptures a frozen spectrum every half second with smooth transitions. Amount blends in the frozen texture; capture is automatic."},
+    {"id":"crunch","instrument":"synth","instrument_label":"Synth field","label":"Digital crunch · Test","selector":94,"recipe":"redux_crunch","description":"Blends in Redux bit and sample-rate reduction for a digital edge. Amount controls the blend; pitch and playing style stay the same."},
+    {"id":"direct","instrument":"direct","instrument_label":"Radio acid","label":"Radio acid","selector":100,"recipe":"starter"},
+    {"id":"acid_spectral","instrument":"direct","instrument_label":"Radio acid","label":"Deep spectral · Test","selector":107,"recipe":"acid_spectral","description":"A regularly refreshed spectral texture with a darker, spreading delay. Amount blends it with Radio acid; the original notes and directional response stay in place."},
+    {"id":"reeds","instrument":"reeds","instrument_label":"Breath + reeds","label":"Breath + reeds","selector":114,"recipe":"starter"},
+    {"id":"piano","instrument":"piano","instrument_label":"Piano","label":"Piano","selector":127,"recipe":"piano"}
+  ]
+}

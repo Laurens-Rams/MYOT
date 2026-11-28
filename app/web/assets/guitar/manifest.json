@@ -1,0 +1,17 @@
+[
+  {
+    "id": "acoustic",
+    "file": "acoustic.wav",
+    "midi": 60
+  },
+  {
+    "id": "muted",
+    "file": "muted.wav",
+    "midi": 48
+  },
+  {
+    "id": "jazz",
+    "file": "jazz.wav",
+    "midi": 60
+  }
+]

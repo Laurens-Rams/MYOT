@@ -1,0 +1,63 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {execFileSync} = require('node:child_process');
+const {pathToFileURL} = require('node:url');
+const {JSDOM} = require('jsdom');
+const root = path.resolve(__dirname, '..');
+const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+const fixture = JSON.parse(execFileSync(process.env.PYTHON || 'python3', ['-B', '-c', `import json, tempfile
+from pathlib import Path
+import receiver
+from run import EditionRuntime
+with tempfile.TemporaryDirectory() as temp:
+    adapter = receiver.SharedWifiAdapter(Path(temp) / 'wifi')
+    runtime = EditionRuntime(config_path=Path(temp) / 'config.json', wifi_adapter=adapter)
+    try:
+        runtime.import_config(json.loads(Path('preset.json').read_text()), persist=False)
+        print(json.dumps(runtime.state()))
+    finally:
+        runtime.close()
+`], {cwd: root, encoding: 'utf8'}));
+const dom = new JSDOM(read('app/web/index.html'), {url: 'http://myot.test/', pretendToBeVisual: true});
+for (const name of ['Node', 'document', 'localStorage', 'CustomEvent', 'Event', 'HTMLElement', 'Element', 'MutationObserver']) global[name] = dom.window[name];
+global.window = dom.window;
+// This smoke test exercises lifecycle and state; pixel rendering is a browser check.
+window.HTMLCanvasElement.prototype.getContext = () => null;
+for (const name of ['addEventListener', 'removeEventListener', 'dispatchEvent']) global[name] = window[name].bind(window);
+global.matchMedia = () => ({matches: false, addEventListener() {}, removeEventListener() {}});
+global.requestAnimationFrame = () => 1;
+global.cancelAnimationFrame = () => {};
+global.BroadcastChannel = class {postMessage() {} close() {}};
+global.Worker = class {postMessage() {} terminate() {}};
+global.AudioWorkletNode = class {};
+global.ResizeObserver = class {observe() {} disconnect() {}};
+for (const [key, value] of Object.entries(JSON.parse(read('browser-preset.json')))) localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));
+const requests = [], errors = [], states = [];
+global.fetch = async url => {
+  const request = new URL(url, 'http://myot.test');
+  requests.push(request.pathname);
+  assert.equal(request.pathname, '/api/state');
+  return {ok: true, json: async () => structuredClone(fixture)};
+};
+addEventListener('myot:error', event => errors.push(event.detail));
+addEventListener('myot:state', event => states.push(event.detail));
+(async () => {
+  try {
+    await import(pathToFileURL(path.join(root, 'app/web/app.js')).href);
+    await new Promise(resolve => setTimeout(resolve, 250));
+    assert.ok(states.length > 0, 'The app receives the current backend state');
+    assert.ok(document.querySelector('#circle-perform-stage'), 'The live presentation is mounted');
+    assert.equal(document.querySelector('#sound-toggle').getAttribute('aria-pressed'), 'false');
+    assert.deepEqual(errors, []);
+    assert.equal(document.querySelector('#circle-perform-stage').dataset.feedError, undefined);
+    dispatchEvent(new Event('myot:stop-audio'));
+    assert.equal(document.querySelector('#sound-toggle').getAttribute('aria-pressed'), 'false');
+    dispatchEvent(new Event('pagehide'));
+    assert.equal(document.querySelector('#circle-perform-stage'), null);
+    console.log('Browser runtime: imports, state polling, presentation mounting and teardown passed.');
+  } finally {
+    dispatchEvent(new Event('pagehide'));
+    dom.window.close();
+  }
+})().catch(error => {console.error(error); process.exitCode = 1;});
