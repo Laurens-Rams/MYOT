@@ -1,5 +1,7 @@
 # Tests
 
+Same-Wi-Fi regression tests additionally exercise three desktop topology fixtures, selected-device/network binding, IPv4/IPv6 forwarding and exclusion, NDP checksums, repair announcements, confirmed forced reader shutdown, cleanup failures and an unarmed launch failure. They use synthetic frames and fake OS/capture processes; they neither contact phones nor validate physical adapters. The browser lifecycle test selects Same Wi-Fi, checks partial coverage text and switches back to OpenWrt/USB/hotspot controls.
+
 From the repository root:
 
 ```sh

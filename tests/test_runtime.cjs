@@ -54,7 +54,7 @@ global.fetch = async (url, options = {}) => {
   const body = JSON.parse(options.body);
   commands.push(body);
   if (body.command === 'devices') {
-    const devices = body.connection === 'router' ? [
+    const devices = ['router','same_wifi'].includes(body.connection) ? [
       {id:'first', name:'First phone', detail:'192.168.2.2'},
       {id:'second', name:'Second phone', detail:'192.168.2.3'}
     ] : [{id:'usb', name:'My iPhone', detail:'iPhone'}];
@@ -100,14 +100,21 @@ addEventListener('myot:state', event => states.push(event.detail));
     assert.equal(playRequests, 1);
     assert.equal(el('guest-path').hidden, true);
     const start = commands.find(c => c.command === 'start');
-    assert.deepEqual(start, {command:'start', mode:'wifi', connection:'router', host:'192.168.2.1', device:'second'});
+    assert.deepEqual(start, {command:'start', mode:'wifi', connection:'same_wifi', method:'dual', device:'second'});
     dispatchEvent(new CustomEvent('myot:state', {detail:{...current, edition_state_at:++clock,
-      wifi:{...current.wifi, phones:[{associated:true}]}}}));
+      wifi:{...current.wifi, phones:[{associated:true}],same_wifi:{paths:{ipv4:{up:3,down:4},ipv6:{up:2,down:0}},remaining_s:590}}}}));
     assert.equal(document.body.dataset.phase, 'live');
+    assert.match(el('session-note').textContent,/IPV4: both directions/);
+    assert.match(el('session-note').textContent,/IPV6: outgoing only/);
     el('change-device').click();
     await settle();
     assert.equal(el('device-picker').open, true);
     assert.equal(commands.filter(c => c.command === 'stop').length, 1);
+    el('router-source').click();
+    await settle();
+    assert.equal(el('router-address').hidden,false);
+    assert.equal(el('same-wifi-options').hidden,true);
+    assert.match(el('device-list').textContent,/Second phone/);
     el('iphone-source').click();
     await settle();
     assert.equal(el('router-address').hidden, true);
@@ -117,7 +124,7 @@ addEventListener('myot:state', event => states.push(event.detail));
     await settle();
     assert.match(el('begin').textContent, /Check again/);
     assert.equal(commands.filter(c => c.command === 'start').length, 1);
-    console.log('Device picker: named devices, chosen source, waiting/live states, end/switch and hotspot fallback passed.');
+    console.log('Device picker: same-Wi-Fi selection, partial coverage, router/USB options, waiting/live states, end/switch and hotspot fallback passed.');
     dispatchEvent(new Event('myot:stop-audio'));
     assert.equal(document.querySelector('#sound-toggle').getAttribute('aria-pressed'), 'false');
     dispatchEvent(new Event('pagehide'));

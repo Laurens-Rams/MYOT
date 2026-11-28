@@ -3,6 +3,7 @@ import json
 import os
 import shutil
 import subprocess
+import ctypes.util
 from pathlib import Path
 import sys
 HERE=Path(__file__).resolve().parent
@@ -14,6 +15,12 @@ def inspect():
     tshark=executable('tshark')
     checks.append(dict(id='wireshark',label='Wireshark tools',ok=bool(tshark),required=True,message='Installed' if tshark else 'Install Wireshark with its command-line tools from https://www.wireshark.org/download.html'))
     router_tools = bool(tshark and shutil.which('ssh'))
+    pcap = bool((Path(os.environ.get('SystemRoot','C:/Windows'))/'System32/Npcap/wpcap.dll').is_file()) if sys.platform=='win32' else bool(ctypes.util.find_library('pcap'))
+    same_tools=bool(tshark and pcap and (executable('dumpcap') if sys.platform=='win32' else executable('tcpdump'))
+                    and (sys.platform!='linux' or executable('ip') and executable('ping')))
+    checks.append(dict(id='same_wifi',label='Same Wi-Fi · experimental',ok=same_tools,required=False,
+        message='Tools found. Choose Same Wi-Fi to check the adapter and select one participating phone.' if same_tools else
+                'Run the launcher with --same-wifi to install local capture tools. Windows also needs Npcap.'))
     checks.append(dict(id='router', label='Router Wi-Fi', ok=router_tools, required=False,
                        message='Reader installed. Choose your router in the browser to check its connection.'
                        if router_tools else 'Install OpenSSH and TShark to read from an OpenWrt router.'))
@@ -48,7 +55,7 @@ def inspect():
                        'Selecting a local packet reader can ask for your computer login password' if access=='sudo' else 'Provided by Npcap; depends on its installation settings'))
     dependencies=all(c['ok'] for c in checks if c['required'])
     return dict(checks=checks,capture_access=access,dependencies_ready=dependencies,
-                router_tools=router_tools, iphone_tools=iphone_tools,
+                router_tools=router_tools, iphone_tools=iphone_tools, same_wifi_tools=same_tools,
                 ready=dependencies and all(c['ok'] for c in checks if c['id']=='sharing'))
 
 if __name__=='__main__':print(json.dumps(inspect()))

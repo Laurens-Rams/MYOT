@@ -45,6 +45,7 @@ class EditionHandler(Handler):
             self._send(200, dict(status, platform=sys.platform, running=r.running,
                                 capture=r.wifi.capture_health(), preview=self.server.preview,
                                 router_host=getattr(self.server, 'router_host', ''), input=r.wifi.source_kind,
+                                same_wifi_supported=sys.platform in ('darwin','win32','linux'),
                                 preferred_input=os.environ.get('MYOT_PREFERRED_INPUT'),
                                 device=(r.wifi.selected or {}).get('name'),
                                 guest_notice=r.wifi.guest_notice.status()))

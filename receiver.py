@@ -23,6 +23,7 @@ LAB = HERE / 'lab'
 sys.path[:0] = [str(APP), str(LAB)]
 import iphone_wifi
 import router_wifi
+import same_wifi_network
 from guest_notice import GuestNotice
 from airfield.server import Runtime
 from airfield.wifi_router import WifiRouterAdapter
@@ -119,6 +120,10 @@ class SharedWifiAdapter(WifiRouterAdapter):
         self.station = None
         self.network_factory = NetworkEvidence
         self.picker_secret = secrets.token_bytes(32)
+        self.discovery = same_wifi_network.Discovery()
+        self.same_wifi_stats = {}
+        self.same_wifi_cleanup = None
+        self.same_wifi_armed = False
 
     def check_tools(self):
         if not shutil.which("tshark") and not os.environ.get("MYOT_TSHARK"):
@@ -132,7 +137,11 @@ class SharedWifiAdapter(WifiRouterAdapter):
         return self.snapshot()
 
     def roster(self, kind, host):
-        if kind == 'iphone' and not host:
+        if kind == 'same_wifi' and not host:
+            raw, rows = self.discovery.watch()
+            topo = dict(interface=raw['interface'], gateway=raw['mac'], raw=raw,
+                        profile=make_profile(raw['networks'], raw['addresses']+[raw['router']]))
+        elif kind == 'iphone' and not host:
             try:
                 topo, rows = None, iphone_wifi.devices()
             except (OSError, subprocess.TimeoutExpired):
@@ -143,13 +152,14 @@ class SharedWifiAdapter(WifiRouterAdapter):
             raise ValueError('Choose a phone connection.')
         for row in rows:
             identity = f"{kind}/{host}/{row['key']}".encode()
+            if kind == 'same_wifi': identity += ('/'+raw['signature']+'/'+row['address']).encode()
             row['id'] = hmac.digest(self.picker_secret, identity, 'sha256').hex()[:24]
-        return topo, sorted(rows, key=lambda row: (row['name'].casefold(), row['detail'], row['id']))
+        return topo, rows if kind == 'same_wifi' else sorted(rows, key=lambda row: (row['name'].casefold(), row['detail'], row['id']))
 
     def authorize_local_input(self, kind):
-        if os.environ.get('MYOT_LAUNCH_AUTH') != '1':
+        if os.environ.get('MYOT_LAUNCH_AUTH') != '1' and kind != 'same_wifi':
             return
-        required = os.environ.get('MYOT_CAPTURE_MODE') == 'sudo'
+        required = os.environ.get('MYOT_CAPTURE_MODE') == 'sudo' or (kind == 'same_wifi' and sys.platform != 'win32')
         notice = kind == 'hotspot' and os.environ.get('MYOT_JOIN_WINDOW') == '1'
         if not (required or notice):
             return
@@ -171,6 +181,7 @@ class SharedWifiAdapter(WifiRouterAdapter):
         self.check_tools()
         kind = data.get('connection', 'hotspot')
         host = data.get('host', '')
+        if 'method' in data and kind != 'same_wifi': raise ValueError('Choose a same-Wi-Fi method only for that connection.')
         if kind == 'hotspot':
             if 'device' in data or 'host' in data:
                 raise ValueError('Choose one connection method.')
@@ -183,6 +194,12 @@ class SharedWifiAdapter(WifiRouterAdapter):
         selected = next((row for row in rows if row['id'] == data['device']), None)
         if not selected:
             raise ValueError('That device disconnected. Choose a device from the current list.')
+        if kind == 'same_wifi':
+            method=data.get('method','dual')
+            if method not in ('dual','ipv4'): raise ValueError('Choose IPv4 + IPv6 or IPv4 only.')
+            same_wifi_network.selected_device(topo['raw'], selected['address'], selected['key'], method)
+            topo['method']=method
+            self.authorize_local_input(kind)
         if kind == 'iphone':
             topo = iphone_wifi.topology()
             self.authorize_local_input(kind)
@@ -190,12 +207,15 @@ class SharedWifiAdapter(WifiRouterAdapter):
 
     def same_input(self, data):
         return (self.source_kind == data.get('connection', 'hotspot') and self.input_host == data.get('host', '')
-                and (self.selected or {}).get('id') == data.get('device'))
+                and (self.selected or {}).get('id') == data.get('device')
+                and (self.source_kind != 'same_wifi' or self.topo.get('method') == data.get('method','dual')))
 
     def start(self, prepared=None):
         if self.capture_running:
             return
         self.source_kind, self.input_host, self.selected, self.topo = prepared or self.prepare_input({})
+        self.discovery.close()
+        self.same_wifi_stats={};self.same_wifi_cleanup=None;self.same_wifi_armed=False
         self.station = None
         self.failure = None
         self.entries = {}
@@ -215,7 +235,14 @@ class SharedWifiAdapter(WifiRouterAdapter):
         self.last_topology = time.monotonic()
         user = pwd.getpwuid(os.getuid()).pw_name if os.name != "nt" else ""
         pipe = subprocess.DEVNULL
-        if self.source_kind == 'router':
+        if self.source_kind == 'same_wifi':
+            self.station=bytes.fromhex(self.selected['key'].replace(':',''))
+            command=[sys.executable,'-I','-B',str(HERE/'same_wifi_worker.py'),
+                     '--ip',self.selected['address'],'--mac',self.selected['key'],
+                     '--signature',self.topo['raw']['signature'],'--method',self.topo['method']]
+            if sys.platform != 'win32': command=['sudo','-n','--',*command]
+            pipe=subprocess.PIPE
+        elif self.source_kind == 'router':
             self.station = bytes.fromhex(self.selected['key'].replace(':', ''))
             command = router_wifi.capture(self.input_host, self.topo, self.selected['key'])
             pipe = subprocess.PIPE
@@ -232,8 +259,8 @@ class SharedWifiAdapter(WifiRouterAdapter):
                            connection=dict(state='connected', message='Wi-Fi reader connected'))
         self._threads = []
         tasks = [self.read_capture, self.read_stats, self.analyse]
-        if self.source_kind == 'router':
-            tasks.extend([self.router_heartbeat, self.guard_router])
+        if self.source_kind in ('router','same_wifi'): tasks.append(self.router_heartbeat)
+        if self.source_kind == 'router': tasks.append(self.guard_router)
         for task in tasks:
             thread = threading.Thread(target=task, daemon=True)
             self._threads.append(thread)
@@ -247,6 +274,7 @@ class SharedWifiAdapter(WifiRouterAdapter):
         try:
             while not self._stop.is_set():
                 self._process.stdin.write(b'live\n')
+                self._process.stdin.flush()
                 if self._stop.wait(3):
                     break
         except (BrokenPipeError, OSError, ValueError):
@@ -298,6 +326,14 @@ class SharedWifiAdapter(WifiRouterAdapter):
 
     def read_stats(self):
         for line in iter(self._process.stderr.readline, b''):
+            if self.source_kind == 'same_wifi' and line.startswith(b'{') and len(line)<8192:
+                try:
+                    event=json.loads(line)
+                    if event.get('event')=='armed': self.same_wifi_armed=True
+                    elif event.get('event')=='stats': self.same_wifi_stats=event
+                    elif event.get('event')=='stopped': self.same_wifi_cleanup=event.get('cleanup')
+                    elif event.get('event')=='error': self.failure=str(event.get('message','Same-Wi-Fi stopped.'))[:300]
+                except (ValueError,TypeError): pass
             count = capture_drop_report(line)
             if count is not None:
                 self.capture_drops, self.stats_at = count, time.time()
@@ -374,7 +410,9 @@ class SharedWifiAdapter(WifiRouterAdapter):
             if self.failure:
                 self.guest_notice.close()
                 self._stop.set()
-                if self._process and self._process.poll() is None:
+                if self.source_kind == 'same_wifi' and self._process and self._process.stdin:
+                    self._process.stdin.close()
+                elif self._process and self._process.poll() is None:
                     self._process.terminate()
 
     def capture_health(self):
@@ -415,6 +453,7 @@ class SharedWifiAdapter(WifiRouterAdapter):
             if self.failure:
                 status = dict(state='error',message=self.failure,connection=dict(state='disconnected',message=self.failure))
             result.update(phones=phones, auto_remove=False, status=status, input=self.source_kind,
+                same_wifi=dict(self.same_wifi_stats, cleanup=self.same_wifi_cleanup) if self.source_kind=='same_wifi' else None,
                 selected_device=self.selected['name'] if self.selected else None,
                 activity_error=self.failure, warning='One phone · no distance measurement',
                 connection_setup={'paired':True,'can_pair':False,'phone_management':False,'can_disconnect':False,'join_code_network':None},
@@ -457,16 +496,24 @@ class SharedWifiAdapter(WifiRouterAdapter):
         raise ValueError('Configure Wi-Fi sharing in your operating system settings.')
 
     def stop(self):
+        self.discovery.close()
         self.guest_notice.close()
         self._stop.set()
         process = self._process
-        if process and process.poll() is None:
+        if self.source_kind=='same_wifi' and process:
+            if process.stdin and not process.stdin.closed: process.stdin.close()
+            try: process.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                raise ValueError('Same-Wi-Fi restoration is still running. Wait and press End again.') from None
+        elif process and process.poll() is None:
             process.terminate()
             try: process.wait(timeout=4)
             except subprocess.TimeoutExpired:
                 raise ValueError('Packet reader did not stop. Press Ctrl-C in its Terminal.')
         for t in self._threads:
             if t is not threading.current_thread(): t.join(timeout=3)
+        if self.source_kind=='same_wifi' and process and self.same_wifi_armed and not (self.same_wifi_cleanup or {}).get('verified'):
+            raise ValueError('Same-Wi-Fi cleanup is unconfirmed. Rejoin Wi-Fi on the phone. If Retry End still fails, close and relaunch the tool before reconnecting.')
         if process:
             for pipe in (process.stdin, process.stdout, process.stderr):
                 if pipe: pipe.close()
@@ -493,10 +540,13 @@ class SharedWifiRuntime(Runtime):
                 raise ValueError('A connection check is already in progress.')
             try:
                 with self.lock:
-                    if self.running:
+                    if self.running or self.adapter is not None:
                         raise ValueError('End the current session to choose another device.')
                 _, rows = self.wifi.roster(data.get('connection'), data.get('host', ''))
-                return {'devices': [{k: row[k] for k in ('id', 'name', 'detail')} for row in rows]}
+                same=data.get('connection')=='same_wifi'
+                return {'devices': [{k: row[k] for k in ('id', 'name', 'detail')} for row in rows],
+                        'scanning':self.wifi.discovery.scanning if same else False,
+                        'message':self.wifi.discovery.message if same else ''}
             finally:
                 self._wifi_operation.release()
         return super().command(data)

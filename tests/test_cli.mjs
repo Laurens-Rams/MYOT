@@ -9,6 +9,9 @@ assert.deepEqual(parseArgs(['start','--preview','--port','61340']).pythonArgs,['
 assert.equal(parseArgs(['setup','--dry-run']).dryRun,true);
 assert.deepEqual(parseArgs(['--preview','--chrome']).pythonArgs,['--preview','--chrome']);
 assert.equal(parseArgs(['start','--no-install']).noInstall,true);
+assert.equal(parseArgs(['setup','--same-wifi']).sameWifiOnly,true);
+assert.throws(()=>parseArgs(['--same-wifi','--router']),/Choose/);
+assert.throws(()=>parseArgs(['doctor','--same-wifi']),/read-only/);
 for(const args of [['--port'],['--port','-1'],['--port','65536'],['--install'],['start','doctor'],['--dry-run'],['doctor','--yes'],['setup','--port','10']])assert.throws(()=>parseArgs(args));
 const launcher=fileURLToPath(new URL('../launcher.mjs',import.meta.url));
 const {version}=JSON.parse(readFileSync(new URL('../package.json',import.meta.url)));
@@ -18,7 +21,7 @@ for(const option of ['--help','--version']){
  if(option==='--help')assert.match(r.stdout,/myot setup --dry-run/);
  else assert.equal(r.stdout.trim(),version);
 }
-const good={platform:'darwin',arch:'arm64',python:true,tshark:true,tcpdump:true,dumpcap:true,npcap:true,nmcli:true,ip:true,brew:true,winget:true,distro:{ID:'ubuntu'},isolated:false};
+const good={platform:'darwin',arch:'arm64',python:true,tshark:true,tcpdump:true,dumpcap:true,npcap:true,nmcli:true,ip:true,ping:true,brew:true,winget:true,distro:{ID:'ubuntu'},isolated:false};
 assert.deepEqual(dependencyPlan(good),[]);
 assert.equal(parseArgs(['setup','--router']).routerOnly,true);
 assert.deepEqual(dependencyPlan({...good,platform:'linux',nmcli:false,ip:false,tcpdump:false},{routerOnly:true}),[]);
@@ -39,6 +42,11 @@ for(const [distro,manager,packageName] of [[{ID:'ubuntu'},'apt-get','tshark'],[{
  assert.ok(!JSON.stringify(steps).includes('systemctl'));
 }
 assert.throws(()=>dependencyPlan({...good,platform:'linux',nmcli:false}),/No network manager/);
+const direct=dependencyPlan({...good,platform:'linux',distro:{ID:'ubuntu'},nmcli:false,ip:false,ping:false,tcpdump:false},{sameWifiOnly:true});
+assert.ok(direct.at(-1).args.includes('iproute2'));
+assert.ok(direct.at(-1).args.includes('iputils-ping'));
+assert.ok(direct.at(-1).args.includes('tcpdump'));
+assert.ok(!JSON.stringify(direct).includes('network-manager'));
 assert.throws(()=>dependencyPlan({...good,platform:'linux',isolated:true}),/WSL/);
 assert.throws(()=>dependencyPlan({...good,platform:'freebsd'}),/Unsupported/);
 assert.throws(()=>dependencyPlan({...good,arch:'ia32'}),/x64/);

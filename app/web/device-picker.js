@@ -1,3 +1,5 @@
+import {sameWifiHelp} from './setup-guide.js';
+
 export function createDevicePicker({request, info, liveHelper, prepare, connect, showDialog}) {
   const $ = selector => document.querySelector(selector);
   const dialog = $('#device-picker');
@@ -6,7 +8,9 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
   const status = $('#picker-status');
   const router = $('#router-source');
   const iphone = $('#iphone-source');
-  let source = 'router';
+  const same = $('#same-wifi-source');
+  const method = $('#same-wifi-method');
+  let source = 'same_wifi';
   let timer, pending, generation = 0, signature = null, connecting = false;
 
   function cancelRefresh() {
@@ -33,13 +37,13 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
         connecting = true;
         cancelRefresh();
         const options = connection();
-        for (const element of [router, iphone, host, $('#picker-close'), ...list.children]) element.disabled = true;
-        status.textContent = 'Connecting to ' + device.name + '…' + (source === 'iphone' ? ' Check Terminal if asked for permission.' : '');
+        for (const element of [same, method, router, iphone, host, $('#picker-close'), ...list.children]) element.disabled = true;
+        status.textContent = 'Connecting to ' + device.name + '…' + (source !== 'router' ? ' Check the launcher if asked for permission.' : '');
         try {
           // Unlock sound in the device-selection gesture.
           dispatchEvent(new Event('myot:unlock'));
           if (pending) await pending.catch(() => {});
-          await connect({...options, device: device.id});
+          await connect({...options, ...(source === 'same_wifi' ? {method:method.value} : {}), device: device.id});
           dialog.close();
         } catch (error) {
           status.textContent = error.message;
@@ -47,7 +51,7 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
           schedule(3500);
         } finally {
           connecting = false;
-          for (const element of [router, iphone, host, $('#picker-close'), ...list.children]) element.disabled = false;
+          for (const element of [same, method, router, iphone, host, $('#picker-close'), ...list.children]) element.disabled = false;
         }
       };
       return button;
@@ -83,7 +87,7 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
       status.textContent = 'Enter your router’s local address.';
       return;
     }
-    if (!list.childElementCount) status.textContent = source === 'router' ? 'Checking the router…' : 'Looking for a trusted iPhone…';
+    if (!list.childElementCount) status.textContent = source === 'same_wifi' ? 'Looking for devices on this Wi-Fi…' : source === 'router' ? 'Checking the router…' : 'Looking for a trusted iPhone…';
     const task = Promise.all([request('/api/command', {command: 'devices', ...options}), prepare()]);
     pending = task;
     let retry = 6000;
@@ -91,7 +95,7 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
       const [response] = await task;
       if (current !== generation || !dialog.open) return;
       renderDevices(response.devices);
-      status.textContent = response.devices.length ? '' : source === 'router'
+      status.textContent = source === 'same_wifi' ? (response.scanning ? 'Looking for devices… ' : '') + (response.message || 'Wake your phone on the same Wi-Fi. The list refreshes automatically.') : response.devices.length ? '' : source === 'router'
         ? 'No wireless devices listed yet. Join this router’s Wi-Fi on your phone.'
         : 'Connect your iPhone by USB, unlock it and tap Trust.';
     } catch (error) {
@@ -109,12 +113,14 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
     if (connecting) return;
     cancelRefresh();
     source = value;
+    same.setAttribute('aria-pressed', String(source === 'same_wifi'));
     router.setAttribute('aria-pressed', String(source === 'router'));
     iphone.setAttribute('aria-pressed', String(source === 'iphone'));
     $('#router-address').hidden = source !== 'router';
-    $('#picker-hint').textContent = source === 'router' ? 'Select your phone from your OpenWrt router to start.' : 'Leave Wi-Fi on. Plug your iPhone into this Mac, then select it below.';
-    $('#picker-help-text').textContent = source === 'router'
-      ? 'Use an OpenWrt router you manage, with iw, tcpdump and a trusted SSH key for root from this computer. For other routers, use iPhone via USB on a Mac, or Computer hotspot.'
+    $('#same-wifi-options').hidden = source !== 'same_wifi';
+    $('#picker-hint').textContent = source === 'same_wifi' ? 'Keep your computer and phone on the same ordinary Wi-Fi. Wake the phone and select its IP address below.' : source === 'router' ? 'Select your phone from your OpenWrt router to start.' : 'Leave Wi-Fi on. Plug your iPhone into this Mac, then select it below.';
+    $('#picker-help-text').textContent = source === 'same_wifi' ? sameWifiHelp(info().platform) : source === 'router'
+      ? 'Use an OpenWrt router you manage, with iw, tcpdump and a trusted SSH key for root from this computer. For other routers, try Same Wi-Fi, iPhone via USB on a Mac, or Computer hotspot.'
       : 'Install and open Xcode once. Connect the unlocked phone with a data cable and trust this Mac in Finder and on the phone. Keep it connected while you play.';
     renderDevices([]);
     status.textContent = '';
@@ -122,6 +128,7 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
   }
 
   router.onclick = () => chooseSource('router');
+  same.onclick = () => chooseSource('same_wifi');
   iphone.onclick = () => chooseSource('iphone');
   host.oninput = () => {
     cancelRefresh();
@@ -138,6 +145,7 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
     const mac = info().platform === 'darwin';
     iphone.hidden = !mac;
     if (source === 'iphone' && !mac) source = 'router';
+    if (info().preferred_input === 'router' && source === 'same_wifi') source = 'router';
     if (!host.value && info().router_host) host.value = info().router_host;
     $('#picker-help').open = false;
     showDialog(dialog, opener);

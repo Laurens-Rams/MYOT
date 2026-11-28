@@ -1,6 +1,18 @@
 const launch = {darwin: 'bash start.sh', win32: '.\\start.cmd', linux: 'bash start.sh'};
 export const systems = {darwin: 'macOS', win32: 'Windows', linux: 'Linux'};
 
+export function sameWifiHelp(os) {
+  const platform = {
+    darwin: 'On Mac, turn Internet Sharing off. Allow Local Network access in System Settings → Privacy & Security if macOS asks. Enter your login password in the launcher when selecting a phone.',
+    win32: 'On Windows, turn Mobile hotspot off. Install Wireshark with Npcap. Approve Npcap access if asked; installations restricted to administrators need an authorized administrator to approve access. Use the native Windows launcher, not WSL.',
+    linux: 'On Linux, use the native Wi-Fi adapter, not a container or virtual/VPN interface. The launcher needs iproute2, ping, tcpdump and libpcap. Enter your login password in the launcher when selecting a phone.'
+  };
+  return (platform[os] || 'Run the local tool on a Mac, Windows PC or native Linux computer.') +
+    ' Keep IP and DNS on Automatic on the phone. Read its IP under iPhone: Settings → Wi-Fi → ⓘ, or Android: Settings → Network & internet/Connections → Wi-Fi → your network. No USB cable or phone app is needed.' +
+    ' Guest/client isolation, protected neighbour tables, VPNs and some adapters can prevent this test. Use a network you manage; do not change a shared venue’s router settings without permission.' +
+    ' IPv4 only leaves IPv6 unobserved. If IPv6 neighbours are missing, wake the phone and retry. End or Change device sends neighbour repair announcements; if phone internet does not return, disconnect and rejoin Wi-Fi. Device names and complete discovery are not guaranteed; large networks are scanned only around this computer plus cached neighbours.';
+}
+
 export function browserSystem(nav) {
   const ua = nav.userAgent || '';
   const platform = nav.userAgentData?.platform || nav.platform || '';
@@ -55,7 +67,9 @@ const terminal = {
 export function guideFor(topic, os, detail = '') {
   if (topic === 'regular') return {title: 'Use your existing Wi-Fi', steps: [
     ['Stay on Wi-Fi', 'Keep your computer and phone on the same network.'],
-    ['Choose a connection', 'An OpenWrt router with SSH access can list its wireless devices.' +
+    ['Choose Same Wi-Fi', 'Select your participating phone from the automatically refreshed list. No cable, phone app or manual IP change is needed. This is a ten-minute experimental session.'],
+    ['Check this computer', sameWifiHelp(os)],
+    ['Other connection options', 'An OpenWrt router with SSH access can also list its wireless devices.' +
       (os === 'darwin' || !os ? ' On a Mac with Xcode, a trusted iPhone can also connect by USB on any Wi-Fi.' : '')],
     ['Choose your device', 'Select your phone to start, then open an app on it.']
   ]};

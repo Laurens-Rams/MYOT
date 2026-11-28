@@ -1,5 +1,30 @@
 # Installation and distribution notes
 
+## Same Wi-Fi without a cable · experimental
+
+Use **Router Wi-Fi → Choose device → Same Wi-Fi** for one participating phone on the computer’s ordinary Wi-Fi. No router SSH access is required. This is targeted ARP/NDP redirection with an Ethernet relay in a separate helper process. It is a new portable forwarding implementation; the earlier full-app Mac tests do not establish that this implementation works on real adapters.
+
+| Host | Required setup | Limitations |
+| --- | --- | --- |
+| macOS, Intel or Apple Silicon | Ordinary Wi-Fi is the default route; Internet Sharing off; system tcpdump/libpcap; approve sudo in the launcher; allow Local Network access if requested | macOS privacy policy, VPN routes and Wi-Fi driver restrictions can block capture or injection |
+| Windows, x64/ARM64 where the installed driver matches Python | Ordinary physical Wi-Fi adapter; Wireshark/TShark/dumpcap and Npcap; Mobile hotspot off; approve Npcap’s access prompt if shown | Npcap/adapter architecture and policy matter; not WSL; managed accounts may lack capture access |
+| Native Linux | Wi-Fi is the default route; Python, TShark, tcpdump/libpcap, iproute2 and ping; sudo for the helper | No container/WSL/virtual-interface fallback; NetworkManager is not required for this mode; an already forwarding host is rejected |
+| iPhone, Android and other participants | Same Wi-Fi; ordinary Automatic IP and DNS settings; select the consenting device on the host | No phone application or USB cable; discovery and app-recognition coverage vary; these are participants, not supported host computers |
+
+Run `bash start.sh --same-wifi` or `.\start.cmd --same-wifi`. `setup --same-wifi --dry-run` shows the package plan. Linux installs `iputils-ping` on Debian/Ubuntu or `iputils` on Fedora when needed. No new Python/npm runtime dependency is introduced; the helper uses the system libpcap/Npcap already supplied with the capture tools. On other distributions, install the listed tools yourself. Do not run the browser server as root or administrator.
+
+Opening the picker starts a bounded, leased discovery pass: IPv4 probes over at most the local /24 plus cached peers (maximum 512 addresses), and one IPv6 all-nodes echo probe per 30 seconds when IPv6 is present. It stops when the view stops renewing its lease. Cached neighbours can be stale; response ordering is not app activity, distance or exact association time. Selection is tied to the IP, MAC and network signature and checked again in the helper before any announcement. There is no automatic choice of an arbitrary device.
+
+The relay opens only Ethernet **PCAP 2.4**, link type **EN10MB / 1**, with **262144-byte** bounded snapshots. The worker rejects cooked, monitor-mode, PCAPNG and oversized captures. Windows uses `dumpcap -P`; Mac/Linux use tcpdump with an explicit Wi-Fi interface. Capture/injection must be ready before neighbour changes begin. The filter and relay accept only the selected phone’s Internet path; a single phone-facing copy enters the existing activity reader. Data stays in bounded memory and is not saved as a PCAP. A per-host lock prevents overlapping relay sessions. No DNS, DHCP, certificates, firewall rules, OS forwarding flags or default routes are changed.
+
+IPv4 and IPv6 have separate observed-direction counts. IPv6 uses the phone’s observed link-local neighbour and learns at most eight addresses from its selected Ethernet sender; a missing neighbour fails the dual-family start with guidance. IPv4-only mode explicitly leaves IPv6 outside capture. Counts represent observed forwarding attempts, not proof of delivery, complete coverage or accuracy. Bounded queue overflow is exposed as missed packets. High traffic can exceed the userspace relay’s capacity; this needs real throughput testing.
+
+The helper stops on End, input EOF, ten seconds without the parent heartbeat, a network/device-identity change, or a ten-minute limit. It sends genuine neighbour repair announcements before closing the reader, and reports a cleanup receipt. A confirmed forced reader exit is a warning; failed restoration remains an error and blocks switching. Failure before the armed marker made no neighbour changes. Remote neighbour caches cannot be read back, so successful local cleanup is not proof of restored browsing. Disconnect/rejoin the phone’s Wi-Fi if browsing does not recover. Killing the helper forcibly or losing power cannot guarantee repair announcements.
+
+Guest/client isolation, dynamic ARP inspection, protected neighbour tables, VPNs and drivers that reject Ethernet injection can prevent this mode. The tool does not disable those protections. Existing OpenWrt, trusted-iPhone USB and computer-hotspot paths remain available. Physical-phone verification on all three operating systems is still pending.
+
+References: [Npcap installation and per-process access](https://npcap.com/guide/npcap-users-guide.html), [dumpcap formats and link types](https://www.wireshark.org/docs/man-pages/dumpcap.html), [tcpdump capture options](https://www.tcpdump.org/manpages/tcpdump.1.html).
+
 ## Use an existing Wi-Fi network
 
 **Any home router with an iPhone and Mac.** Install and open Apple’s Xcode once. Unlock the iPhone, connect it to the Mac with a USB data cable, and trust the pairing in Finder and on the phone. In MYOT choose **Router Wi-Fi → Choose device → iPhone via USB**. Select the phone by name. Internet traffic still travels by Wi-Fi. Apple’s Remote Virtual Interface supplies the selected device’s Wi-Fi frames over the cable. MYOT closes the interface it created when the session ends. [Apple’s packet trace documentation](https://developer.apple.com/documentation/network/recording-a-packet-trace)

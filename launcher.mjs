@@ -16,6 +16,7 @@ export function parseArgs(args){
   if(['start','setup','doctor'].includes(value)&&!command){result.command=value;command=true;}
   else if(['--preview','--no-browser','--chrome'].includes(value))result.pythonArgs.push(value);
   else if(value==='--router')result.routerOnly=true;
+  else if(value==='--same-wifi')result.sameWifiOnly=true;
   else if(value==='--manual-notice')result.manualNotice=true;
   else if(value==='--dry-run')result.dryRun=true;
   else if(value==='--yes')result.yes=true;
@@ -27,7 +28,8 @@ export function parseArgs(args){
  }
  if(result.manualNotice&&result.command!=='start')throw Error('Use --manual-notice when launching the tool.');
  if(result.dryRun&&result.command!=='setup')throw Error('Use myot setup --dry-run to inspect the installation plan.');
- if(result.command==='doctor'&&(result.routerOnly||result.yes||result.noInstall||result.pythonArgs.length))throw Error('myot doctor is a read-only check; use it without launch/install options.');
+ if(result.routerOnly&&result.sameWifiOnly)throw Error('Choose --same-wifi or --router, not both.');
+ if(result.command==='doctor'&&(result.sameWifiOnly||result.routerOnly||result.yes||result.noInstall||result.pythonArgs.length))throw Error('myot doctor is a read-only check; use it without launch/install options.');
  if(result.command==='setup'&&(result.noInstall||result.pythonArgs.some(v=>v!=='--preview')))throw Error('Use myot setup [--dry-run] [--yes] [--preview].');
  return result;
 }
@@ -36,7 +38,7 @@ export async function main(args=process.argv.slice(2)){
  try{
   const options=parseArgs(args);
   if(options.command==='help'){
-   console.log(`Mind Your Own Traffic ${version}\n\nUsage: myot [start | setup | doctor] [options]\n\n  myot                 Install missing tools, then open the browser\n  myot setup           Install dependencies without starting the app\n  myot setup --dry-run Show the installation plan without changes\n  myot doctor          Read-only check of tools, hotspot and capture access\n  --yes                Approve the package plan; OS prompts still apply\n  --no-install         Launch only if dependencies are already available\n  --preview            Interface only, no capture or capture permission\n  --router             Set up only the laptop tools for a Wi-Fi router connection\n  --manual-notice      Use only the phone link, without the Mac join pop-up\n  --chrome             Open the local tool in Google Chrome\n  --no-browser         Print the local URL without opening a browser\n  --port NUMBER        Local port (default 61329)\n  --version            Show the version\n\nmacOS: Homebrew. Windows: WinGet + interactive Npcap installation.\nLinux: Ubuntu/Debian or Fedora with NetworkManager (experimental).\nChoose Router Wi-Fi or Computer hotspot in the browser.\nThe circle and music run in your browser. Keep this terminal open.`);
+   console.log(`Mind Your Own Traffic ${version}\n\nUsage: myot [start | setup | doctor] [options]\n\n  myot                 Install missing tools, then open the browser\n  myot setup           Install dependencies without starting the app\n  myot setup --dry-run Show the installation plan without changes\n  myot doctor          Read-only check of tools, hotspot and capture access\n  --yes                Approve the package plan; OS prompts still apply\n  --no-install         Launch only if dependencies are already available\n  --preview            Interface only, no capture or capture permission\n  --same-wifi          Set up local cable-free Wi-Fi capture (experimental)\n  --router             Set up only the laptop tools for a Wi-Fi router connection\n  --manual-notice      Use only the phone link, without the Mac join pop-up\n  --chrome             Open the local tool in Google Chrome\n  --no-browser         Print the local URL without opening a browser\n  --port NUMBER        Local port (default 61329)\n  --version            Show the version\n\nmacOS: Homebrew. Windows: WinGet + interactive Npcap installation.\nLinux: Ubuntu/Debian or Fedora with NetworkManager (experimental).\nChoose Router Wi-Fi → Same Wi-Fi, OpenWrt router, iPhone via USB, or Computer hotspot.\nThe circle and music run in your browser. Keep this terminal open.`);
    return 0;
   }
   if(options.command==='version'){console.log(version);return 0;}
@@ -51,14 +53,18 @@ export async function main(args=process.argv.slice(2)){
    try{dependencyPlan(state,{routerOnly:true});}catch(e){console.error(e.message);return 1;}
    if(!state.python){console.error('Run myot setup to install Python and the other missing tools.');return 1;}
   }else{
-   if(state.platform==='linux'&&(!state.nmcli||state.isolated)||state.platform==='win32'&&state.tshark&&!state.npcap)options.routerOnly=true;
-   const steps=dependencyPlan(state,{preview,routerOnly:options.routerOnly});
+   if(!options.sameWifiOnly) {
+    if(state.platform==='linux'&&state.isolated)options.routerOnly=true;
+    else if(state.platform==='linux'&&!state.nmcli&&!options.routerOnly)options.sameWifiOnly=true;
+   }
+   const steps=dependencyPlan(state,{preview,routerOnly:options.routerOnly,sameWifiOnly:options.sameWifiOnly});
    if(steps.length){
     if(options.noInstall)throw Error('Dependencies are missing. Run myot setup (or myot setup --dry-run to inspect the plan).');
     state=await setup({...options,preview});env=environment();
    }
   }
   if(options.routerOnly)env.MYOT_PREFERRED_INPUT='router';
+  if(options.sameWifiOnly)env.MYOT_PREFERRED_INPUT='same_wifi';
   const py=findPython(env);
   if(!py)throw Error('Python 3.10+ is not available. Run myot setup.');
   const checked=spawnSync(py.command,[...py.args,'-B','doctor.py'],{cwd,encoding:'utf8',timeout:25000,env});
@@ -68,9 +74,10 @@ export async function main(args=process.argv.slice(2)){
   }
   if(options.command==='doctor'){
    for(const c of report.checks)console.log(`${c.ok?'OK':c.id==='access'?'INFO':'SETUP'}  ${c.label}: ${c.message}`);
-   console.log('\nRead-only: no capture, installations or settings changes.');return report.ready||report.router_tools||report.iphone_tools?0:1;
+   console.log('\nRead-only: no capture, installations or settings changes.');return report.ready||report.router_tools||report.iphone_tools||report.same_wifi_tools?0:1;
   }
-  if(!options.routerOnly&&!report.dependencies_ready&&!preview)throw Error(report.checks.filter(c=>c.required&&!c.ok).map(c=>c.message).join('\n'));
+  if(!preview && options.sameWifiOnly && !report.same_wifi_tools)throw Error('Same-Wi-Fi tools are missing. Run myot setup --same-wifi and include Npcap on Windows.');
+  if(!options.routerOnly&&!options.sameWifiOnly&&!report.dependencies_ready&&!preview)throw Error(report.checks.filter(c=>c.required&&!c.ok).map(c=>c.message).join('\n'));
   if(['darwin','linux'].includes(process.platform)&&!preview){
    env.MYOT_CAPTURE_MODE=report.capture_access;
    env.MYOT_LAUNCH_AUTH='1';
@@ -90,7 +97,7 @@ export async function main(args=process.argv.slice(2)){
   child.stdin.on('error',()=>{});
   const stop=()=>{
    if(stopping)return;stopping=true;child.stdin.end('stop\n');
-   shutdownTimer=setTimeout(()=>child.kill('SIGKILL'),10000);shutdownTimer.unref();
+   shutdownTimer=setTimeout(()=>child.kill('SIGKILL'),30000);shutdownTimer.unref();
   };
   const interrupt=()=>stop(),terminate=()=>stop();
   process.once('SIGINT',interrupt);process.once('SIGTERM',terminate);

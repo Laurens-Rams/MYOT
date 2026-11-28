@@ -64,8 +64,13 @@
     <div class="dialog-top"><span>Router Wi-Fi</span><button class="close-dialog" id="picker-close" aria-label="Close device picker">×</button></div>
     <h2 id="picker-title">Choose your device</h2>
     <div class="source-switch picker-sources" role="group" aria-label="Get devices from">
-      <button id="router-source" aria-pressed="true">Wi-Fi router</button>
+      <button id="same-wifi-source" aria-pressed="true">Same Wi-Fi</button>
+      <button id="router-source" aria-pressed="false">OpenWrt router</button>
       <button id="iphone-source" aria-pressed="false">iPhone via USB</button>
+    </div>
+    <div id="same-wifi-options"><label for="same-wifi-method">Traffic to observe</label>
+      <select id="same-wifi-method"><option value="dual">IPv4 + IPv6</option><option value="ipv4">IPv4 only · IPv6 may bypass</option></select>
+      <p class="notice-detail">Experimental · one participating phone · ten minutes. Select only your own phone or a visitor who has agreed, on a network you are allowed to test. Other devices are not selected automatically.</p>
     </div>
     <div id="router-address"><label for="router-host">Router address</label>
       <input id="router-host" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="192.168.1.1"></div>

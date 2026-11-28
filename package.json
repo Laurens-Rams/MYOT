@@ -20,6 +20,8 @@
     "doctor.py",
     "run.py",
     "receiver.py",
+    "same_wifi_network.py",
+    "same_wifi_worker.py",
     "router_wifi.py",
     "iphone_wifi.py",
     "platform_capture.py",

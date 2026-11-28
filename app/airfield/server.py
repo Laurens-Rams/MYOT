@@ -278,7 +278,7 @@ class Runtime:
         if not isinstance(data, dict) or data.get("command") not in {"start", "stop", "panic", "resume"}:
             raise ValueError("Choose Connect, Stop, Silence or Resume.")
         command = data["command"]
-        _keys(data, {"command", "mode", "connection", "host", "device"} if command == "start" else {"command"})
+        _keys(data, {"command", "mode", "connection", "host", "device", "method"} if command == "start" else {"command"})
         if command == "start":
             if data.get("mode") != "wifi":
                 raise ValueError("This instrument uses the shared Wi-Fi connection.")

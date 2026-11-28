@@ -35,15 +35,16 @@ export function inspectDependencies(platform=process.platform,env=environment())
     dumpcap:platform!=='win32'||has('dumpcap',['--version'],env),npcap,
     tcpdump:platform==='win32'||has(platform==='darwin'?'/usr/sbin/tcpdump':'tcpdump',['--version'],env),
     nmcli:platform!=='linux'||has('nmcli',['--version'],env),ip:platform!=='linux'||has('ip',['-Version'],env),
+    ping:platform!=='linux'||has('ping',['-V'],env),
     brew:platform==='darwin'&&has('brew',['--version'],env),
     winget:platform==='win32'&&has('winget',['--version'],env),
     isolated:platform==='linux'&&(/microsoft/i.test(release())||existsSync('/.dockerenv'))};
 }
-export function dependencyPlan(s,{preview=false,routerOnly=false}={}){
+export function dependencyPlan(s,{preview=false,routerOnly=false,sameWifiOnly=false}={}){
   if(!['darwin','win32','linux'].includes(s.platform))throw Error(`Unsupported system: ${s.platform}. Use macOS, Windows, or a Linux desktop with NetworkManager.`);
   if(!['arm64','x64'].includes(s.arch))throw Error(`This pilot supports x64 and arm64 computers; found ${s.arch}.`);
   if(s.isolated&&!preview&&!routerOnly)throw Error('Live capture needs the host computer. WSL and containers cannot use this hotspot path; run on Windows or the Linux desktop.');
-  const need=preview?(!s.python?['python']:[]):['python','tshark',...(routerOnly?[]:s.platform==='win32'?['dumpcap','npcap']:['tcpdump']),...(!routerOnly&&s.platform==='linux'?['nmcli','ip']:[])].filter(k=>!s[k]);
+  const need=preview?(!s.python?['python']:[]):['python','tshark',...(routerOnly?[]:s.platform==='win32'?['dumpcap','npcap']:['tcpdump']),...(!routerOnly&&s.platform==='linux'?[...(sameWifiOnly?[]:['nmcli']),'ip','ping']:[])].filter(k=>!s[k]);
   const steps=[];const add=(label,command,args)=>steps.push({label,command,args});
   if(!need.length)return steps;
   if(s.platform==='darwin'){
@@ -59,13 +60,13 @@ export function dependencyPlan(s,{preview=false,routerOnly=false}={}){
         [...winget('WiresharkFoundation.Wireshark'),'--interactive',...(s.tshark||s.dumpcap?['--force']:[])]);
   }else{
     // Do not install/enable another network manager: that can disturb an existing connection.
-    if(!preview&&!routerOnly&&!s.nmcli)throw Error('This Linux pilot needs a desktop already managed by NetworkManager. No network manager will be installed or enabled automatically.');
+    if(!preview&&!routerOnly&&!sameWifiOnly&&!s.nmcli)throw Error('This Linux pilot needs a desktop already managed by NetworkManager. No network manager will be installed or enabled automatically.');
     const family=[s.distro.ID,...(s.distro.ID_LIKE||'').split(' ')];
     if(family.some(v=>['ubuntu','debian'].includes(v))){
       add('Refresh package lists','sudo',['apt-get','update']);
-      add('Install missing tools','sudo',['apt-get','install',...(!s.python?['python3']:[]),...(!preview&&!s.tshark?['tshark']:[]),...(!preview&&!routerOnly&&!s.tcpdump?['tcpdump']:[]),...(!preview&&!routerOnly&&!s.ip?['iproute2']:[])]);
+      add('Install missing tools','sudo',['apt-get','install',...(!s.python?['python3']:[]),...(!preview&&!s.tshark?['tshark']:[]),...(!preview&&!routerOnly&&!s.tcpdump?['tcpdump']:[]),...(!preview&&!routerOnly&&!s.ip?['iproute2']:[]),...(!preview&&!routerOnly&&!s.ping?['iputils-ping']:[])]);
     }else if(family.includes('fedora')){
-      add('Install missing tools','sudo',['dnf','install',...(!s.python?['python3']:[]),...(!preview&&!s.tshark?['wireshark-cli']:[]),...(!preview&&!routerOnly&&!s.tcpdump?['tcpdump']:[]),...(!preview&&!routerOnly&&!s.ip?['iproute']:[])]);
+      add('Install missing tools','sudo',['dnf','install',...(!s.python?['python3']:[]),...(!preview&&!s.tshark?['wireshark-cli']:[]),...(!preview&&!routerOnly&&!s.tcpdump?['tcpdump']:[]),...(!preview&&!routerOnly&&!s.ip?['iproute']:[]),...(!preview&&!routerOnly&&!s.ping?['iputils']:[])]);
     }else throw Error(`No automatic installer for ${s.distro.PRETTY_NAME||'this Linux distribution'} yet. Install Python 3.10+, tshark, tcpdump and iproute2, then run setup again.`);
   }
   return steps;
@@ -93,8 +94,8 @@ export async function performPlan(steps,{env=environment(),run=execute}={}){
     }else await run(step.command,step.args,env);
   }
 }
-export async function setup({dryRun=false,yes=false,preview=false,routerOnly=false}={}){
-  const env=environment(),state=inspectDependencies(process.platform,env),steps=dependencyPlan(state,{preview,routerOnly});
+export async function setup({dryRun=false,yes=false,preview=false,routerOnly=false,sameWifiOnly=false}={}){
+  const env=environment(),state=inspectDependencies(process.platform,env),steps=dependencyPlan(state,{preview,routerOnly,sameWifiOnly});
   console.log(`\nMind Your Own Traffic · ${state.platform} / ${state.arch}`);
   if(!steps.length){console.log('Required tools are already installed.');return state;}
   for(const s of steps)console.log(`  ${s.label}${s.command?'\n    '+[s.command,...s.args].join(' '):'\n    https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh'}`);
@@ -107,6 +108,6 @@ export async function setup({dryRun=false,yes=false,preview=false,routerOnly=fal
   }
   await performPlan(steps,{env});
   const after=inspectDependencies(process.platform,environment());
-  if(dependencyPlan(after,{preview,routerOnly}).length)throw Error('Setup is incomplete. Finish the installer (including TShark and Npcap on Windows), then reopen Terminal and run myot setup again.');
+  if(dependencyPlan(after,{preview,routerOnly,sameWifiOnly}).length)throw Error('Setup is incomplete. Finish the installer (including TShark and Npcap on Windows), then reopen Terminal and run myot setup again.');
   console.log('\nDependencies ready.');return after;
 }
