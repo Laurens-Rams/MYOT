@@ -6,12 +6,18 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
   const host = $('#router-host');
   const list = $('#device-list');
   const status = $('#picker-status');
+  const failure = $('#picker-error');
   const router = $('#router-source');
   const iphone = $('#iphone-source');
   const same = $('#same-wifi-source');
   const method = $('#same-wifi-method');
   let source = 'same_wifi';
   let timer, pending, generation = 0, signature = null, connecting = false;
+
+  function showConnectionError(message = '') {
+    failure.textContent = message;
+    failure.hidden = !message;
+  }
 
   function cancelRefresh() {
     generation++;
@@ -35,6 +41,7 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
       button.onclick = async () => {
         if (connecting) return;
         connecting = true;
+        showConnectionError();
         cancelRefresh();
         const options = connection();
         for (const element of [same, method, router, iphone, host, $('#picker-close'), ...list.children]) element.disabled = true;
@@ -46,7 +53,8 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
           await connect({...options, ...(source === 'same_wifi' ? {method:method.value} : {}), device: device.id});
           dialog.close();
         } catch (error) {
-          status.textContent = error.message;
+          showConnectionError(error.message || 'The connection stopped before the session could start.');
+          status.textContent = '';
           renderDevices([]);
           schedule(3500);
         } finally {
@@ -112,6 +120,7 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
   function chooseSource(value) {
     if (connecting) return;
     cancelRefresh();
+    if (source !== value) showConnectionError();
     source = value;
     same.setAttribute('aria-pressed', String(source === 'same_wifi'));
     router.setAttribute('aria-pressed', String(source === 'router'));
@@ -130,7 +139,9 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
   router.onclick = () => chooseSource('router');
   same.onclick = () => chooseSource('same_wifi');
   iphone.onclick = () => chooseSource('iphone');
+  method.onchange = () => showConnectionError();
   host.oninput = () => {
+    showConnectionError();
     cancelRefresh();
     renderDevices([]);
     status.textContent = '';
