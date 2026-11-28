@@ -75,11 +75,13 @@ body.edition [hidden] { display: none !important; }
 .opening-packets { position: absolute; inset: 0; user-select: none; }
 .opening-track { position: absolute; inset: 0; }
 .opening-packet {
+  --direction: normal;
   position: absolute; top: 0; left: 0; visibility: hidden;
   offset-path: var(--strand, none); offset-position: 0 0; offset-anchor: center; offset-rotate: 0deg;
-  color: #ededed; font: 600 clamp(3.25px, .36vw, 4.5px)/1 ui-monospace, Menlo, monospace;
+  color: #245cff; font: 600 clamp(3.25px, .36vw, 4.5px)/1 ui-monospace, Menlo, monospace;
   -webkit-text-stroke: .65px var(--surface); paint-order: stroke fill;
 }
+.opening-packet--return { --direction: reverse; color: #fff; }
 @supports (offset-path: path("M0 0 L1 1")) {
   .opening-packets[data-ready] .opening-packet { visibility: visible; }
 }

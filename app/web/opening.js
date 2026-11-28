@@ -15,12 +15,11 @@ if (packetLayer) {
       const phase = (slot / packetsPerTrack + (lane + 0.3) * 0.618034) % 1;
       const period = 29 + ((index * 17) % 47) * 0.4;
       const reverse = index % 5 < 2;
-      packet.className = 'opening-packet';
+      packet.className = reverse ? 'opening-packet opening-packet--return' : 'opening-packet';
       packet.textContent = letters[index % letters.length];
       packet.style.offsetDistance = `${100 * phase}%`;
       packet.style.setProperty('--period', `${period}s`);
       packet.style.setProperty('--delay', `${-period * (reverse ? 1 - phase : phase)}s`);
-      packet.style.setProperty('--direction', reverse ? 'reverse' : 'normal');
       track.append(packet);
     }
     packetLayer.append(track);
