@@ -1,0 +1,19 @@
+{
+  "runtime": "v24.19.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "backend": "wasm",
+  "init_ms": 15.15,
+  "initial_models": 1,
+  "final_models": 2,
+  "notes": 160,
+  "right_p95_ms": 0.7735830000000021,
+  "left_p95_ms": 0.3973749999999967,
+  "tensors_after_right": 13,
+  "tensors_after_left": 18,
+  "rss_mib": 111.421875,
+  "heap_used_mib": 17.07312774658203,
+  "warnings": [
+    "TensorFlow.js deprecation warnings have been disabled."
+  ]
+}

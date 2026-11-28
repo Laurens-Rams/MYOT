@@ -188,56 +188,190 @@ def selected_device(topo, ip, address, method):
     return dict(ip=str(ip),mac=address,gateway=gateway,router6mac=router6mac,link6=link,addresses6=addresses6)
 
 
+def ptr_name(output, reverse):
+    """Accept a PTR result for this address, including DNS-SD's numeric format."""
+    if isinstance(output, bytes):
+        output = output.decode('utf-8', errors='replace')
+    pattern = re.compile(re.escape(reverse) + r'\.?\s+(?:PTR|12)\s+(?:IN|1)\s+(?:\d+\s+)?(.+?)\s*$')
+    for line in (output or '').splitlines():
+        if not re.search(r'\bAdd\b', line):
+            continue
+        match = pattern.search(line)
+        if not match:
+            continue
+        value = match[1]
+        # dns-sd prints absolute PTR names with a final dot. Failure messages
+        # such as "No Such Record" must never become device labels.
+        if not value.endswith('.') or len(value) > 254:
+            continue
+        name = value[:-1]
+        if not name or any(not char.isprintable() or char.isspace() for char in name):
+            continue
+        if any(not label or len(label) > 63 for label in name.split('.')):
+            continue
+        name = re.sub(r'\\([0-9]{3})', lambda item: chr(int(item[1])) if int(item[1]) <= 255 else '', name)
+        if all(char.isprintable() for char in name):
+            return name[:80]
+    return ''
+
+
+def device_name(topo, address):
+    """Prefer a phone-advertised name, then fall back to the network resolver."""
+    if sys.platform != 'darwin':
+        return ''
+    reverse = ipaddress.IPv4Address(address).reverse_pointer
+    for extra in (['-fmc'], []):
+        try:
+            result = subprocess.run(['/usr/bin/dns-sd', '-i', topo['interface'], '-t', '2',
+                                     *extra, '-Q', reverse, 'PTR'],
+                                    capture_output=True, text=True, timeout=3)
+            output = result.stdout
+        except subprocess.TimeoutExpired as error:
+            # A result may arrive before the command's deadline.
+            output = error.stdout
+        except (OSError, subprocess.SubprocessError):
+            return ''
+        name = ptr_name(output, reverse)
+        if name:
+            return name
+    return ''
+
+
+def display_device_name(value):
+    """Format the advertised hostname while keeping selection tied to IP/MAC."""
+    label = value.split('.', 1)[0]
+    words = re.sub(r'[-_]+', ' ', label).split()
+    spelling = {'iphone': 'iPhone', 'ipad': 'iPad', 'ipod': 'iPod',
+                'macbook': 'MacBook', 'imac': 'iMac'}
+    return ' '.join(spelling.get(word.casefold(), word) for word in words)
+
+
 class Discovery:
-    """Opening the picker leases discovery; it never starts interception."""
+    """Lease discovery while the picker is open, including advertised names."""
     def __init__(self):
-        self.lock=threading.Lock();self.until=0;self.thread=None;self.devices=[];self.message='';self.scanning=False;self.signature='';self.last_v6=0
+        self.lock = threading.Lock()
+        self.until = 0
+        self.thread = None
+        self.devices = []
+        self.message = ''
+        self.scanning = False
+        self.signature = ''
+        self.last_v6 = 0
+        self.names = {}
+        self.stopping = threading.Event()
+
     def close(self):
-        with self.lock: self.until=0
+        with self.lock:
+            self.until = 0
+            self.stopping.set()
+
     def watch(self):
-        topo=topology()
+        topo = topology()
         with self.lock:
             if topo['signature'] != self.signature:
-                self.devices=[];self.signature=topo['signature']
-            self.until=time.monotonic()+18
+                self.stopping.set()
+                self.devices = []
+                self.names = {}
+                self.signature = topo['signature']
+                self.last_v6 = 0
+            self.until = time.monotonic() + 18
             if not self.thread or not self.thread.is_alive():
-                self.scanning=True
-                self.thread=threading.Thread(target=self.scan,args=(topo,),daemon=True);self.thread.start()
-            return topo,[dict(r) for r in self.devices]
-    def scan(self, topo):
-        network=ipaddress.ip_network(topo['network']);responses={};started=time.monotonic()
+                self.stopping = threading.Event()
+                self.scanning = True
+                self.thread = threading.Thread(target=self.scan, args=(topo, self.stopping), daemon=True)
+                self.thread.start()
+            return topo, [dict(row) for row in self.devices]
+
+    def resolve_names(self, topo, rows, stopping):
+        """Reuse the installation's Bonjour lookup, with four concurrent queries."""
+        pending = []
+        now = time.monotonic()
+        with self.lock:
+            for row in rows:
+                key = (topo['signature'], row['key'], row['address'])
+                name, until = self.names.get(key, ('', 0))
+                if until > now:
+                    row['name'] = name
+                elif len(pending) < 12:
+                    pending.append((key, row))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            for offset in range(0, len(pending), 4):
+                if stopping.is_set():
+                    return
+                batch = [(key, row, pool.submit(device_name, topo, row['address']))
+                         for key, row in pending[offset:offset + 4]]
+                for key, row, future in batch:
+                    name = future.result()
+                    if stopping.is_set():
+                        return
+                    row['name'] = name
+                    with self.lock:
+                        if self.signature == topo['signature']:
+                            self.names[key] = (name, time.monotonic() + 120)
+
+    def scan(self, topo, stopping):
+        network = ipaddress.ip_network(topo['network'])
+        responses = {}
+        started = time.monotonic()
+
+        def publish():
+            if stopping.is_set():
+                return
+            peers = neighbours(topo)
+            now = time.monotonic()
+            rows = []
+            for ip, address in peers.items():
+                if ':' in ip or ipaddress.ip_address(ip) not in network or ip in (topo['address'], topo['router']):
+                    continue
+                if address in (topo['mac'], peers.get(topo['router'])):
+                    continue
+                age = round(now - responses[ip]) if ip in responses else None
+                response = ('Responded just now' if age < 2 else 'Responded ' + str(age) + 's ago') if age is not None else 'Cached neighbour · wake to verify'
+                rows.append(dict(key=address, address=ip, name='', detail=ip + ' · ' + response,
+                                 recent=age is not None, response_age=age))
+            self.resolve_names(topo, rows, stopping)
+            for row in rows:
+                row['name'] = display_device_name(row['name']) or 'Unnamed device · ' + row['key'][-8:]
+            rows.sort(key=lambda row: (not row['recent'], row['response_age'] if row['recent'] else 0,
+                                       row['name'].casefold(), ipaddress.ip_address(row['address'])))
+            with self.lock:
+                if not stopping.is_set() and self.signature == topo['signature']:
+                    self.devices = rows
+                    self.message = 'Choose your phone by name. Devices that do not advertise a name appear as Unnamed device.'
+
         try:
-            if time.monotonic()-self.last_v6>30:
-                self.last_v6=time.monotonic();probe_ipv6_neighbours(topo)
-            cached=neighbours(topo)
-            own=ipaddress.ip_address(topo['address'])
-            # At most a /24 around this computer, plus known neighbours on larger LANs.
-            nearby=ipaddress.ip_network(str(own)+'/24',strict=False)
-            candidates={str(a) for a in (network if network.prefixlen>=24 else nearby).hosts()}
+            if time.monotonic() - self.last_v6 > 30:
+                self.last_v6 = time.monotonic()
+                probe_ipv6_neighbours(topo)
+            cached = neighbours(topo)
+            own = ipaddress.ip_address(topo['address'])
+            nearby = ipaddress.ip_network(str(own) + '/24', strict=False)
+            candidates = {str(a) for a in (network if network.prefixlen >= 24 else nearby).hosts()}
             candidates.update(ip for ip in cached if ':' not in ip and ipaddress.ip_address(ip) in network)
-            candidates=sorted(candidates-{topo['address'],topo['router']},key=ipaddress.ip_address)[:512]
-            def publish():
-                peers=neighbours(topo);now=time.monotonic();rows=[]
-                for ip,address in peers.items():
-                    if ':' in ip or ipaddress.ip_address(ip) not in network or ip in (topo['address'],topo['router']): continue
-                    if address in (topo['mac'],peers.get(topo['router'])): continue
-                    age=round(now-responses[ip]) if ip in responses else None
-                    rows.append(dict(key=address,address=ip,name=ip,detail=(('Responded just now' if age<2 else 'Responded '+str(age)+'s ago') if age is not None else 'Cached neighbour · wake to verify')+' · '+address[-8:],recent=age is not None,response_age=age))
-                rows.sort(key=lambda r:(not r['recent'],r['response_age'] if r['recent'] else 0,ipaddress.ip_address(r['address'])))
-                with self.lock:
-                    if self.signature==topo['signature']:
-                        self.devices=rows;self.message='Latest probe responses first. Names and exact Wi-Fi join times are not guaranteed.'
+            candidates = sorted(candidates - {topo['address'], topo['router']},
+                                key=lambda ip: (ip not in cached, ipaddress.ip_address(ip)))[:512]
             publish()
             with concurrent.futures.ThreadPoolExecutor(max_workers=16) as pool:
-                for offset in range(0,len(candidates),16):
-                    if time.monotonic()>self.until: break
-                    batch=candidates[offset:offset+16]
-                    for ip,ok in zip(batch,pool.map(probe,batch)):
-                        if ok: responses[ip]=time.monotonic()
-                    if time.monotonic()-started>2: publish();started=time.monotonic()
-            if topology()['signature']!=topo['signature']: raise ValueError('Wi-Fi changed. Reopen the device list.')
+                for offset in range(0, len(candidates), 16):
+                    if stopping.is_set() or time.monotonic() > self.until:
+                        break
+                    batch = candidates[offset:offset + 16]
+                    for ip, ok in zip(batch, pool.map(probe, batch)):
+                        if ok:
+                            responses[ip] = time.monotonic()
+                    if time.monotonic() - started > 2:
+                        publish()
+                        started = time.monotonic()
+            if stopping.is_set():
+                return
+            if topology()['signature'] != topo['signature']:
+                raise ValueError('Wi-Fi changed. Reopen the device list.')
             publish()
-        except (ValueError,OSError,subprocess.SubprocessError) as exc:
-            with self.lock: self.devices=[];self.message=str(exc)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            with self.lock:
+                if not stopping.is_set() and self.signature == topo['signature']:
+                    self.devices = []
+                    self.message = str(exc)
         finally:
-            with self.lock: self.scanning=False
+            with self.lock:
+                self.scanning = False

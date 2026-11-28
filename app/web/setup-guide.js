@@ -3,9 +3,9 @@ export const systems = {darwin: 'macOS', win32: 'Windows', linux: 'Linux'};
 
 export function sameWifiHelp(os) {
   const platform = {
-    darwin: 'On Mac, turn Internet Sharing off. Allow Local Network access in System Settings → Privacy & Security if macOS asks. Enter your login password in the launcher when selecting a phone.',
+    darwin: 'On Mac, use your normal Wi-Fi connection with Internet Sharing off. The helper saves the forwarding settings and restores them when you end the session. An existing IPv6 forwarding value of 1 is supported. Allow Local Network access in System Settings → Privacy & Security if macOS asks. Confirm participant consent, select the phone and enter your login password in the launcher if asked.',
     win32: 'On Windows, turn Mobile hotspot off. Install Wireshark with Npcap. Approve Npcap access if asked; installations restricted to administrators need an authorized administrator to approve access. Use the native Windows launcher, not WSL.',
-    linux: 'On Linux, use the native Wi-Fi adapter, not a container or virtual/VPN interface. The launcher needs iproute2, ping, tcpdump and libpcap. Enter your login password in the launcher when selecting a phone.'
+    linux: 'On Linux, use the native Wi-Fi adapter, not a container or virtual/VPN interface. The launcher needs iproute2, ping, tcpdump and libpcap. Confirm participant consent, select the phone and enter your login password in the launcher if asked.'
   };
   return (platform[os] || 'Run the local tool on a Mac, Windows PC or native Linux computer.') +
     ' Keep IP and DNS on Automatic on the phone. Read its IP under iPhone: Settings → Wi-Fi → ⓘ, or Android: Settings → Network & internet/Connections → Wi-Fi → your network. No USB cable or phone app is needed.' +

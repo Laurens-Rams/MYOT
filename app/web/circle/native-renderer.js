@@ -40,7 +40,7 @@ export class NativeCircleRenderer{
  }
  configure(view){this.view=view;void this.joinQR.sync(this.sample,this.cards.size,view.visuals);}
  resetArchive(){this.archive.reset();for(const card of this.cards.values())card.renderer.resetArchive();}
- config(){return {view:this.view,count:Math.max(1,this.cards.size),ensemble:Math.max(1,this.cards.size),backgroundLevel:this.cards.size>1?this.backgroundLevel:1,layout:this.view.settings.enabled?'concentric':'beside',detail:this.view.settings.detail,readability:0,hideCentre:this.cards.size>1||this.view.visuals.centreMode==='none',hideAppBadges:false,centreScale:1,labelScale:1,musicScale:1};}
+ config(){return {view:this.view,count:Math.max(1,this.cards.size),ensemble:Math.max(1,this.cards.size),backgroundLevel:this.backgroundLevel,layout:this.view.settings.enabled?'concentric':'beside',detail:this.view.settings.detail,readability:0,hideCentre:this.cards.size>1||this.view.visuals.centreMode==='none',hideAppBadges:false,centreScale:1,labelScale:1,musicScale:1};}
  reconcile(){
   const now=performance.now();let ids=this.automatic.update(this.sample,now);if(!this.view.settings.enabled)ids=ids.slice(0,1);
   if(!ids.length&&this.cards.size)this.joinQR.returnToQR([...this.cards.values()].flatMap(c=>this.qrTargets(c,this.cards.size)),now);
@@ -182,7 +182,7 @@ export class NativeCircleRenderer{
   if(now-(this.healthAt||0)>1000){this.healthAt=now;const t=this.times.slice().sort((a,b)=>a-b),mean=this.times.reduce((a,b)=>a+b,0)/this.times.length,work=this.workTimes.reduce((a,b)=>a+b,0)/this.workTimes.length,callback=this.callbackTimes.reduce((a,b)=>a+b,0)/this.callbackTimes.length;
    // Spend less on ordinary traffic first. Accepted notes, their timing and
    // the user's saved visual/audio settings are never changed by this budget.
-   if(n<=1)this.backgroundLevel=1;
+   if(n===0)this.backgroundLevel=1;
    else if(this.frames>180&&now-(this.qualityAt||0)>3000){this.qualityAt=now;const callbacks=this.callbackTimes.slice().sort((a,b)=>a-b);this.backgroundLevel=nextBackgroundLevel(this.backgroundLevel,{phones:n,frameMs:mean,workMs:work,callbackMs:callbacks[Math.floor(callbacks.length*.1)]});}
    Object.assign(this.stage.dataset,this.health.read(now));
    Object.assign(this.stage.dataset,{workMs:work.toFixed(2),callbackFps:(1000/callback).toFixed(1)});

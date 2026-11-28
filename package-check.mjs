@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const errors = [];
-const required = ['launcher.mjs', 'run.py', 'receiver.py', 'router_wifi.py', 'iphone_wifi.py', 'doctor.py', 'same_wifi_network.py', 'same_wifi_worker.py',
+const required = ['launcher.mjs', 'run.py', 'receiver.py', 'router_wifi.py', 'iphone_wifi.py', 'doctor.py', 'same_wifi_network.py', 'same_wifi_worker.py', 'app/airfield/same_wifi_network.py', 'app/airfield/same_wifi_packets.py',
   'platform_capture.py', 'guest_notice.py', 'guest_probe_mac.py',
   'cli/setup.mjs', 'preset.json', 'browser-preset.json', 'app/web/index.html',
   'app/web/app.js', 'app/web/edition.js', 'app/web/setup-guide.js', 'app/web/device-picker.js',
@@ -15,7 +15,7 @@ for (const file of required) {
 const files = [];
 function walk(directory) {
   for (const item of readdirSync(directory, {withFileTypes: true})) {
-    if (item.name.startsWith('.') || ['node_modules', '__pycache__', 'tests'].includes(item.name)) continue;
+    if (item.name.startsWith('.') || ['node_modules', '__pycache__', 'tests', 'audit'].includes(item.name)) continue;
     const path = join(directory, item.name);
     if (item.isSymbolicLink()) errors.push(`Unexpected symbolic link: ${relative(root, path)}`);
     else if (item.isDirectory()) walk(path);

@@ -22,6 +22,13 @@ for(const option of ['--help','--version']){
  else assert.equal(r.stdout.trim(),version);
 }
 const good={platform:'darwin',arch:'arm64',python:true,tshark:true,tcpdump:true,dumpcap:true,npcap:true,nmcli:true,ip:true,ping:true,brew:true,winget:true,distro:{ID:'ubuntu'},isolated:false};
+for(const platform of ['darwin','win32','linux'])for(const arch of ['x64','arm64']){
+ const state={...good,platform,arch};
+ assert.deepEqual(dependencyPlan(state,{sameWifiOnly:true}),[]);
+ const plan=dependencyPlan({...state,python:false,tshark:false},{sameWifiOnly:true});
+ assert(plan.length>0,`${platform}/${arch} has an explicit dependency plan`);
+ assert(!JSON.stringify(plan).includes('systemctl'));
+}
 assert.deepEqual(dependencyPlan(good),[]);
 assert.equal(parseArgs(['setup','--router']).routerOnly,true);
 assert.deepEqual(dependencyPlan({...good,platform:'linux',nmcli:false,ip:false,tcpdump:false},{routerOnly:true}),[]);

@@ -14,7 +14,7 @@ Download **Code → Download ZIP** and extract the folder. Open **Start-Mac.comm
 
 | Connection | In the browser |
 | --- | --- |
-| Same ordinary Wi-Fi · no cable | Choose **Router Wi-Fi → Choose device → Same Wi-Fi**. Keep the computer and your participating phone on the same network, wake the phone and select its IP address. Experimental on macOS, Windows and native Linux; some networks/adapters block it. |
+| Same ordinary Wi-Fi · no cable | Choose **Router Wi-Fi → Choose device → Same Wi-Fi**. Keep the computer and your participating phone on the same network, wake the phone and select its name, checking the address underneath. Experimental on macOS, Windows and native Linux; some networks/adapters block it. |
 | Home Wi-Fi and an iPhone | On a Mac with Xcode’s device tools, keep the phone on Wi-Fi, plug it in by USB and tap **Trust**. Choose **Router Wi-Fi → Choose device → iPhone via USB**, then select your phone. |
 | Wi-Fi router you manage | With a supported OpenWrt router, choose **Router Wi-Fi → Choose device → OpenWrt router**. Confirm the router address and select your phone from the wireless device list. The router needs SSH key access and tcpdump. |
 | Computer hotspot | Share Ethernet over Wi-Fi on the computer. Choose **Computer hotspot → Connect**, show the visitor the Wi-Fi notice and join the hotspot from one phone. **Show me how** gives the steps for your system. |
@@ -25,11 +25,13 @@ Open an app on the phone. The circle appears when the phone sends internet traff
 
 1. Join the same ordinary Wi-Fi on the computer and phone. Turn the computer’s hotspot/Internet Sharing off. Leave the phone’s IP and DNS on **Automatic**.
 2. Launch with `bash start.sh --same-wifi` on Mac/Linux, or `.\start.cmd --same-wifi` on Windows. Missing dependencies are offered for installation. Keep the launcher open.
-3. Open **Router Wi-Fi → Choose device → Same Wi-Fi**. Devices appear automatically. Read your phone’s IP under iPhone **Settings → Wi-Fi → ⓘ**, or Android **Wi-Fi → your network → Details**; wording varies by manufacturer.
-4. Select your phone. On Mac/Linux, approve capture in the launcher with your login password. On Windows, approve any Npcap request. Use only a network you are allowed to test and a phone whose owner has agreed.
+3. Open **Router Wi-Fi → Choose device → Same Wi-Fi**. Devices appear automatically, with advertised names first and addresses underneath. The Mac first asks for each device’s own advertised name with a short multicast query, then falls back to the network resolver. Display names omit domain suffixes and turn hostname separators into spaces, for example Ipad.mynet becomes iPad and Laurens-iPhone.local becomes Laurens iPhone. Four devices are queried concurrently and results are cached for two minutes. Devices that publish no name appear as **Unnamed device**. Read your phone’s IP under iPhone **Settings → Wi-Fi → ⓘ**, or Android **Wi-Fi → your network → Details**; wording varies by manufacturer.
+4. Tick the participant-consent checkbox, then select your phone. On Mac/Linux, approve capture in the launcher with your login password. On Windows, approve any Npcap request. Use only a network you are allowed to test and a phone whose owner has agreed.
 5. Use an app. The status shows which IPv4/IPv6 directions were observed. **End** or **Change device** stops the relay and sends restoration announcements. A session lasts at most ten minutes. If browsing fails afterwards, disconnect and rejoin that Wi-Fi.
 
 **Connection help** in the picker gives the settings for your computer. Windows needs Wireshark + Npcap; Linux needs native Wi-Fi, tcpdump/libpcap, iproute2 and ping. The phone does not need an app, cable, certificate or a manual gateway. An ordinary webpage alone cannot capture this traffic: the local launcher must stay running.
+
+On macOS, the helper uses the original installation’s kernel-forwarding method, with temporary forwarding/redirect settings restored after the session. IPv6 forwarding already enabled is supported.
 
 Keep **IPv4 + IPv6** selected normally. If IPv6 neighbours cannot be found, wake the phone and retry. **IPv4 only** is an explicit partial test: IPv6 traffic may bypass the tool. Guest/client isolation, neighbour protections, VPNs and unsupported adapters can prevent the connection. The list can include computers or wired devices; it is not a complete router association list, and response time does not prove when a phone joined. Hostnames are not guaranteed. Large networks are probed only near the computer’s address plus cached neighbours.
 
@@ -40,13 +42,15 @@ Keep **IPv4 + IPv6** selected normally. If IPv6 neighbours cannot be found, wake
 | Google Maps | Drums |
 | Spotify | Strings |
 
-Use **Mute**, **Fullscreen** or **End** during a session. **Change device** opens the picker again on Router Wi-Fi. On a computer hotspot, the first active phone owns the session. End the session and disconnect that phone before trying another.
+Use **Mute**, **Fullscreen** or **End** during a session. **Change device** finishes the current connection and opens a refreshed picker on Router Wi-Fi. On a computer hotspot, the first active phone owns the session. End the session and disconnect that phone before trying another.
 
 Press **Ctrl+C** in the launcher to close MYOT. Turn off a computer hotspot separately when finished.
 
 ## Requirements
 
 Use a current browser with Web Audio and WebGL. The launcher prepares Node, Python and the Wireshark tools. Direct router access works from macOS, Windows and Linux. The USB iPhone option uses Apple’s tools on macOS. The computer hotspot option needs Ethernet and a Wi-Fi adapter that can host a hotspot. Windows hotspot capture uses Npcap. Linux hotspot capture uses NetworkManager. Driver support varies.
+
+The browser reduces decorative graphics when drawing becomes slow, limits large-display pixel allocations and loads piano histories only when needed. Overloaded traffic processing ends the session and restores the connection instead of keeping the relay active without analysis. These controls help on smaller computers; a minimum hardware specification has not yet been established. [Safety and performance audit, including the compatibility limits](AUDIT-2026-11-28.md).
 
 ## Commands
 
@@ -73,6 +77,8 @@ Traffic is processed locally, in bounded memory, and is not uploaded or saved as
 Host controls listen on `127.0.0.1` and use a per-run token. During a computer hotspot session, a separate read-only page serves the Wi-Fi notice to visitors. It exposes no capture data or host controls. On macOS, the optional sign-in notice uses temporary, narrowly scoped packet-filter rules. The phone decides whether to open its sign-in window. The local notice address remains available if no pop-up appears.
 
 Same-Wi-Fi sessions end after ten minutes and the relay stops after ten seconds without its parent heartbeat. Other connection modes end after two hours. The browser session lease ends after about 90 seconds without browser heartbeats. No distance is measured. Musical controls that require a distance value use a fixed internal setting.
+
+The consent button requires the operator’s confirmation; it cannot verify another person’s agreement or prevent an administrator from modifying the code. Use current capture tools and keep the main application unprivileged. A forced helper kill or power loss can prevent cleanup; successful local restoration also cannot prove that the phone and router accepted repair announcements.
 
 ## Troubleshooting
 

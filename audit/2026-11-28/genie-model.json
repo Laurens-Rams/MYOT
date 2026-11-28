@@ -1,0 +1,24 @@
+{
+  "runtime": "v24.19.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "backend": "cpu",
+  "init_ms": 13.57,
+  "initial_models": 1,
+  "final_models": 2,
+  "notes": 160,
+  "right_p95_ms": 1.1189170000000104,
+  "left_p95_ms": 0.7287500000000193,
+  "tensors_after_right": 13,
+  "tensors_after_left": 18,
+  "rss_mib": 104.984375,
+  "heap_used_mib": 16.35649871826172,
+  "warnings": [
+    "TensorFlow.js deprecation warnings have been disabled.",
+    "failed to asynchronously prepare wasm: ReferenceError: XMLHttpRequest is not defined",
+    "Aborted(ReferenceError: XMLHttpRequest is not defined)",
+    "Initialization of backend wasm failed",
+    "Make sure the server can serve the `.wasm` file relative to the bundled js file. For more details see https://github.com/tensorflow/tfjs/blob/master/tfjs-backend-wasm/README.md#using-bundlers",
+    "Piano Genie: WebAssembly unavailable, using slower CPU backend. Error: WebAssembly backend unavailable"
+  ]
+}

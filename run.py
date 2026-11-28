@@ -138,11 +138,13 @@ def main():
         def stop(*_): threading.Thread(target=server.shutdown, daemon=True).start()
         signal.signal(signal.SIGINT, stop)
         signal.signal(signal.SIGTERM, stop)
+        if hasattr(signal, 'SIGHUP'):
+            signal.signal(signal.SIGHUP, stop)
         if args.managed:
             def watch_launcher():
                 # A command or EOF (parent exit) ends the session. No user data
                 # or passwords travel through this private control pipe.
-                sys.stdin.readline()
+                os.read(sys.stdin.fileno(), 1)
                 stop()
             threading.Thread(target=watch_launcher, daemon=True).start()
         try: server.serve_forever(poll_interval=.2)

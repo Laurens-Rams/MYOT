@@ -1,6 +1,7 @@
 """Bounded one-phone Ethernet relay. Only this process may need capture privilege.
 
-No OS forwarding, DNS, DHCP, firewall, default-route or certificate changes.
+On macOS, forwarding flags are saved for the session and restored on exit.
+The other desktop platforms use the bounded userspace relay.
 The selected peers' temporary neighbour announcements are repaired on exit.
 PCAP is streamed to the parent; no packet file is written.
 """
@@ -190,6 +191,15 @@ def packets(stream,on_ready=None):
         if size==original: yield sec,usec,frame
 
 
+def require_current_peers(topo, selected, peers, method):
+    if peers.get(selected['ip']) != selected['mac']:
+        raise ValueError('The selected device address changed; the session stopped.')
+    if peers.get(topo['router']) != selected['gateway']:
+        raise ValueError('The router address changed; the session stopped.')
+    if method == 'dual' and topo.get('router6') and peers.get(topo['router6']) != selected['router6mac']:
+        raise ValueError('The IPv6 router address changed; the session stopped.')
+
+
 def worker(options):
     stop=threading.Event();ready=threading.Event();heartbeat=[time.monotonic()];reader=None;injector=None;relay=None;announced=False;release=None
     incoming=queue.Queue(maxsize=128);outgoing=queue.Queue(maxsize=128)
@@ -197,12 +207,16 @@ def worker(options):
     def report(**value): print(json.dumps(value),file=sys.stderr,flush=True)
     def controls():
         try:
-            for line in sys.stdin.buffer:
+            # The parent can keep its control pipe open while waiting for our
+            # exit. A blocked daemon must not hold Python's buffered stdin lock
+            # when the interpreter finalizes its standard streams.
+            for line in sys.stdin.buffer.raw:
                 if line!=b'live\n': break
                 heartbeat[0]=time.monotonic()
         finally: stop.set()
     threading.Thread(target=controls,daemon=True).start()
-    for sig in (signal.SIGINT,signal.SIGTERM): signal.signal(sig,lambda *_:stop.set())
+    for sig in (signal.SIGINT,signal.SIGTERM,*([signal.SIGHUP] if hasattr(signal,'SIGHUP') else [])):
+        signal.signal(sig,lambda *_:stop.set())
     def read_capture():
         try:
             for record in packets(reader.stdout,ready.set):
@@ -231,7 +245,7 @@ def worker(options):
         while not stop.wait(5):
             try:
                 if net.topology()['signature']!=topo['signature']: raise ValueError('Wi-Fi changed; the session stopped.')
-                if net.neighbours(topo).get(selected['ip'])!=selected['mac']: raise ValueError('The selected device address changed; the session stopped.')
+                require_current_peers(topo, selected, net.neighbours(topo), options.method)
                 net.require_no_forwarding(topo)
             except Exception as exc:
                 failures.append(str(exc)[:300]);stop.set();return
@@ -295,11 +309,195 @@ def worker(options):
     return 0 if cleanup['verified'] and not failures else 1
 
 
+def mac_worker(options):
+    """Use the original installation's macOS forwarding and restoration path."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent / 'app'))
+    import pwd
+    from airfield import same_wifi_network as macnet
+    from airfield import same_wifi_packets as macpackets
+
+    stopping = threading.Event()
+    ready = threading.Event()
+    heartbeat = [time.monotonic()]
+    outgoing = queue.Queue(maxsize=128)
+    failures = []
+    cleanup = {'verified': True, 'errors': []}
+    drops = {'analysis_queue': 0}
+    stage = reader = release = None
+    threads = []
+
+    def report(**value):
+        print(json.dumps(value), file=sys.stderr, flush=True)
+
+    def controls():
+        # Read the OS descriptor so shutdown cannot deadlock on buffered stdin.
+        import select
+        pending = b''
+        try:
+            while not stopping.is_set():
+                if not select.select([sys.stdin.fileno()], [], [], .2)[0]:
+                    continue
+                chunk = os.read(sys.stdin.fileno(), 1024)
+                if not chunk:
+                    break
+                pending += chunk
+                while b'\n' in pending:
+                    line, pending = pending.split(b'\n', 1)
+                    if line != b'live':
+                        return
+                    heartbeat[0] = time.monotonic()
+                if len(pending) > 16:
+                    break
+        finally:
+            stopping.set()
+
+    def write_capture():
+        def write(data):
+            while data:
+                data = data[os.write(sys.stdout.fileno(), data):]
+        try:
+            write(HEADER)
+            while not stopping.is_set():
+                try:
+                    sec, usec, frame = outgoing.get(timeout=.2)
+                except queue.Empty:
+                    continue
+                write(struct.pack('<IIII', sec, usec, len(frame), len(frame)) + frame)
+        except OSError:
+            stopping.set()
+
+    def capture():
+        try:
+            for sec, usec, frame in packets(reader.stdout, ready.set):
+                if stopping.is_set():
+                    break
+                peer = selection.arp_peer(frame)
+                if peer:
+                    stage.respond_arp(peer)
+                if selection.offer(frame) and stage.active:
+                    try:
+                        outgoing.put_nowait((sec, usec, frame))
+                    except queue.Full:
+                        drops['analysis_queue'] += 1
+            if not stopping.is_set():
+                raise ValueError('The Ethernet capture reader ended.')
+        except Exception as exc:
+            if not stopping.is_set():
+                failures.append(str(exc)[:300])
+                stopping.set()
+        finally:
+            ready.set()
+
+    def diagnostics():
+        for line in reader.stderr:
+            if b'permission' in line.lower() or b'not permitted' in line.lower():
+                failures.append('Capture permission was denied. Allow the packet reader in Terminal.')
+                stopping.set()
+
+    def start_thread(target):
+        thread = threading.Thread(target=target, daemon=True)
+        threads.append(thread)
+        thread.start()
+
+    start_thread(controls)
+    for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, lambda *_: stopping.set())
+    try:
+        release = exclusive_session()
+        if net.topology()['signature'] != options.signature:
+            raise ValueError('The Wi-Fi network changed. Select the phone again.')
+        topo = macnet.wifi_topology()
+        phone = macnet.validate_phone(options.ip, topo)
+        selected = macnet.phone_mac(topo, phone)
+        gateway = macnet.router_mac(topo)
+        if selected != options.mac:
+            raise ValueError('That address now belongs to a different device. Select the phone again.')
+        v6 = macnet.ipv6_info(topo, selected)
+        method = 'arp_ndp' if options.method == 'dual' else 'arp_both'
+        if method == 'arp_ndp' and not v6['available']:
+            raise ValueError('IPv6 neighbours are unavailable. Wake the phone and retry, or select IPv4 only.')
+        profile = macpackets.profile_for(topo, v6, macnet.root_command(['/sbin/ifconfig', '-a']))
+        selection = macpackets.Selection(topo, phone, selected, gateway, v6, profile)
+        stage = macnet.Stage(method, topo, phone, selected, gateway, v6)
+        user = pwd.getpwuid(int(os.environ.get('SUDO_UID', os.getuid()))).pw_name
+        reader = subprocess.Popen(macpackets.capture_command(topo, phone, selected, gateway, v6, user),
+                                  stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE, bufsize=0)
+        for target in (capture, diagnostics, write_capture):
+            start_thread(target)
+        if not ready.wait(6) or stopping.is_set() or reader.poll() is not None:
+            raise ValueError(failures[0] if failures else 'Ethernet capture did not become ready.')
+        macnet.require_same_network(topo, macnet.wifi_topology())
+        if stopping.is_set() or time.monotonic() - heartbeat[0] > 10:
+            raise ValueError('The app closed before the connection could start.')
+        # Signal ownership before start, which may change settings then fail.
+        report(event='armed')
+        stage.start()
+        began = time.monotonic()
+        last_guard = last_tick = 0
+        while not stopping.wait(.2):
+            now = time.monotonic()
+            if now - began >= 600 or now - heartbeat[0] > 10:
+                break
+            if reader.poll() is not None:
+                raise ValueError('The Ethernet capture reader ended.')
+            if now - last_tick >= 1:
+                with selection.lock, stage.send_lock:
+                    stage.v6['phone_addresses'] = sorted(selection.addresses)
+                stage.tick()
+                observed = selection.snapshot()
+                paths = {family: {'up': row['phone_to_mac'], 'down': row['mac_to_phone']}
+                         for family, row in observed['paths'].items()}
+                report(event='stats', paths=paths, forwarding_paths=observed['paths'],
+                       drops=drops, remaining_s=max(0, int(600 - (now - began))),
+                       ipv6=method == 'arp_ndp')
+                last_tick = now
+            if now - last_guard >= 5:
+                macnet.require_same_network(topo, macnet.wifi_topology())
+                if macnet.phone_mac(topo, phone) != selected or macnet.router_mac(topo) != gateway:
+                    raise ValueError('The phone or router address changed. Restoring the connection.')
+                if method == 'arp_ndp':
+                    current = macnet.ipv6_info(topo, selected)
+                    if not current['available'] or any(current.get(k) != v6.get(k) for k in ('router', 'router_mac')):
+                        raise ValueError('The IPv6 route changed. Restoring the connection.')
+                stage.route.check()
+                last_guard = now
+    except Exception as exc:
+        failures.append(str(exc)[:300])
+    finally:
+        stopping.set()
+        if stage:
+            try:
+                cleanup = stage.cleanup()
+            except Exception as exc:
+                cleanup = {'verified': False, 'errors': [str(exc)[:300]]}
+        if reader:
+            try:
+                reader.terminate()
+                try:
+                    reader.wait(timeout=4)
+                except subprocess.TimeoutExpired:
+                    reader.kill()
+                    reader.wait(timeout=2)
+                    cleanup['reader_forced_stop'] = True
+            except Exception as exc:
+                cleanup['verified'] = False
+                cleanup.setdefault('errors', []).append('Reader exit unconfirmed: ' + str(exc)[:150])
+        for thread in threads:
+            thread.join(timeout=.5)
+        if release:
+            release()
+        for message in failures:
+            report(event='error', message=message)
+        report(event='stopped', cleanup=cleanup)
+    return 0 if cleanup['verified'] and not failures else 1
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--ip',required=True);parser.add_argument('--mac',required=True)
     parser.add_argument('--signature',required=True);parser.add_argument('--method',choices=['dual','ipv4'],default='dual')
     args=parser.parse_args()
-    return worker(args)
+    return mac_worker(args) if sys.platform == "darwin" else worker(args)
 
 if __name__=='__main__': sys.exit(main())

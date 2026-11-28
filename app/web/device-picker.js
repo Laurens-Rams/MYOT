@@ -11,6 +11,7 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
   const iphone = $('#iphone-source');
   const same = $('#same-wifi-source');
   const method = $('#same-wifi-method');
+  const consent = $('#participant-consent');
   let source = 'same_wifi';
   let timer, pending, generation = 0, signature = null, connecting = false;
 
@@ -32,6 +33,7 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
     const buttons = devices.map(device => {
       const button = document.createElement('button');
       button.type = 'button';
+      button.disabled = source === 'same_wifi' && !consent.checked;
       button.dataset.device = device.id;
       const name = document.createElement('span');
       name.textContent = device.name;
@@ -39,18 +41,18 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
       detail.textContent = device.detail;
       button.append(name, detail);
       button.onclick = async () => {
-        if (connecting) return;
+        if (connecting || (source === 'same_wifi' && !consent.checked)) return;
         connecting = true;
         showConnectionError();
         cancelRefresh();
         const options = connection();
-        for (const element of [same, method, router, iphone, host, $('#picker-close'), ...list.children]) element.disabled = true;
+        for (const element of [same, method, consent, router, iphone, host, $('#picker-close'), ...list.children]) element.disabled = true;
         status.textContent = 'Connecting to ' + device.name + '…' + (source !== 'router' ? ' Check the launcher if asked for permission.' : '');
         try {
           // Unlock sound in the device-selection gesture.
           dispatchEvent(new Event('myot:unlock'));
           if (pending) await pending.catch(() => {});
-          await connect({...options, ...(source === 'same_wifi' ? {method:method.value} : {}), device: device.id});
+          await connect({...options, ...(source === 'same_wifi' ? {method:method.value, participant_consent:consent.checked} : {}), device: device.id});
           dialog.close();
         } catch (error) {
           showConnectionError(error.message || 'The connection stopped before the session could start.');
@@ -59,7 +61,8 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
           schedule(3500);
         } finally {
           connecting = false;
-          for (const element of [same, method, router, iphone, host, $('#picker-close'), ...list.children]) element.disabled = false;
+          for (const element of [same, method, consent, router, iphone, host, $('#picker-close'), ...list.children]) element.disabled = false;
+          for (const button of list.children) button.disabled = source === 'same_wifi' && !consent.checked;
         }
       };
       return button;
@@ -103,6 +106,7 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
       const [response] = await task;
       if (current !== generation || !dialog.open) return;
       renderDevices(response.devices);
+      if (response.scanning) retry = 1500;
       status.textContent = source === 'same_wifi' ? (response.scanning ? 'Looking for devices… ' : '') + (response.message || 'Wake your phone on the same Wi-Fi. The list refreshes automatically.') : response.devices.length ? '' : source === 'router'
         ? 'No wireless devices listed yet. Join this router’s Wi-Fi on your phone.'
         : 'Connect your iPhone by USB, unlock it and tap Trust.';
@@ -121,13 +125,14 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
     if (connecting) return;
     cancelRefresh();
     if (source !== value) showConnectionError();
+    if (source !== value) consent.checked = false;
     source = value;
     same.setAttribute('aria-pressed', String(source === 'same_wifi'));
     router.setAttribute('aria-pressed', String(source === 'router'));
     iphone.setAttribute('aria-pressed', String(source === 'iphone'));
     $('#router-address').hidden = source !== 'router';
     $('#same-wifi-options').hidden = source !== 'same_wifi';
-    $('#picker-hint').textContent = source === 'same_wifi' ? 'Keep your computer and phone on the same ordinary Wi-Fi. Wake the phone and select its IP address below.' : source === 'router' ? 'Select your phone from your OpenWrt router to start.' : 'Leave Wi-Fi on. Plug your iPhone into this Mac, then select it below.';
+    $('#picker-hint').textContent = source === 'same_wifi' ? 'Keep your computer and phone on the same ordinary Wi-Fi. Wake the phone and choose its name below. Its IP address is shown underneath for checking.' : source === 'router' ? 'Select your phone from your OpenWrt router to start.' : 'Leave Wi-Fi on. Plug your iPhone into this Mac, then select it below.';
     $('#picker-help-text').textContent = source === 'same_wifi' ? sameWifiHelp(info().platform) : source === 'router'
       ? 'Use an OpenWrt router you manage, with iw, tcpdump and a trusted SSH key for root from this computer. For other routers, try Same Wi-Fi, iPhone via USB on a Mac, or Computer hotspot.'
       : 'Install and open Xcode once. Connect the unlocked phone with a data cable and trust this Mac in Finder and on the phone. Keep it connected while you play.';
@@ -139,6 +144,10 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
   router.onclick = () => chooseSource('router');
   same.onclick = () => chooseSource('same_wifi');
   iphone.onclick = () => chooseSource('iphone');
+  consent.onchange = () => {
+    for (const button of list.children) button.disabled = !consent.checked;
+    showConnectionError();
+  };
   method.onchange = () => showConnectionError();
   host.oninput = () => {
     showConnectionError();
@@ -153,6 +162,8 @@ export function createDevicePicker({request, info, liveHelper, prepare, connect,
   addEventListener('pagehide', cancelRefresh);
 
   return opener => {
+    consent.checked = false;
+    signature = null;
     const mac = info().platform === 'darwin';
     iphone.hidden = !mac;
     if (source === 'iphone' && !mac) source = 'router';

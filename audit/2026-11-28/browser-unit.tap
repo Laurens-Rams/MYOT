@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: direct selection starts now, finishes its click edge in 12 ms, and is not reset by packets
+ok 1 - direct selection starts now, finishes its click edge in 12 ms, and is not reset by packets
+  ---
+  duration_ms: 0.549292
+  type: 'test'
+  ...
+# Subtest: interrupted fades preserve the audio-clock gain even when the page clock is far ahead
+ok 2 - interrupted fades preserve the audio-clock gain even when the page clock is far ahead
+  ---
+  duration_ms: 0.765917
+  type: 'test'
+  ...
+# Subtest: replacing a voice releases its own output, then disposes only the outgoing context
+ok 3 - replacing a voice releases its own output, then disposes only the outgoing context
+  ---
+  duration_ms: 1.559208
+  type: 'test'
+  ...
+# Subtest: silencing during a voice release closes the outgoing context immediately
+ok 4 - silencing during a voice release closes the outgoing context immediately
+  ---
+  duration_ms: 0.124917
+  type: 'test'
+  ...
+# Subtest: a quiet app releases its announcement, while mute still cancels immediately
+ok 5 - a quiet app releases its announcement, while mute still cancels immediately
+  ---
+  duration_ms: 0.8695
+  type: 'test'
+  ...
+# Subtest: switching app voices keeps one running hardware stream and a separate stereo bus per phone
+ok 6 - switching app voices keeps one running hardware stream and a separate stereo bus per phone
+  ---
+  duration_ms: 2.757291
+  type: 'test'
+  ...
+# Subtest: this edition always uses system audio and ignores native output settings
+ok 7 - this edition always uses system audio and ignores native output settings
+  ---
+  duration_ms: 0.220958
+  type: 'test'
+  ...
+# Subtest: silent warmup prepares admitted tracks without claiming or starting the musical scheduler
+ok 8 - silent warmup prepares admitted tracks without claiming or starting the musical scheduler
+  ---
+  duration_ms: 2.906042
+  type: 'test'
+  ...
+# Subtest: first and repeated Instagram entries reuse the prepared stream, while full stop closes it
+ok 9 - first and repeated Instagram entries reuse the prepared stream, while full stop closes it
+  ---
+  duration_ms: 1.729958
+  type: 'test'
+  ...
+# Subtest: panic during cold preparation cannot reconnect or build a retired Guitar output
+ok 10 - panic during cold preparation cannot reconnect or build a retired Guitar output
+  ---
+  duration_ms: 0.212833
+  type: 'test'
+  ...
+# Subtest: concurrent warmup and entry share one output and one graph
+ok 11 - concurrent warmup and entry share one output and one graph
+  ---
+  duration_ms: 0.759833
+  type: 'test'
+  ...
+# Subtest: Piano can stay silent with its stream open between apps and suspends after the session stops
+ok 12 - Piano can stay silent with its stream open between apps and suspends after the session stops
+  ---
+  duration_ms: 163.063083
+  type: 'test'
+  ...
+# Subtest: a recovered frame rate does not erase an intermittent freeze
+ok 13 - a recovered frame rate does not erase an intermittent freeze
+  ---
+  duration_ms: 0.850292
+  type: 'test'
+  ...
+# Subtest: a new scene starts clean and does not report startup as a freeze
+ok 14 - a new scene starts clean and does not report startup as a freeze
+  ---
+  duration_ms: 0.073958
+  type: 'test'
+  ...
+# Subtest: per-frame phone motion stays fresh while unchanged design avoids repeated preparation
+ok 15 - per-frame phone motion stays fresh while unchanged design avoids repeated preparation
+  ---
+  duration_ms: 1.300083
+  type: 'test'
+  ...
+# Subtest: crowded displays keep genuine sources, both ends of a connection and the whole turn
+ok 16 - crowded displays keep genuine sources, both ends of a connection and the whole turn
+  ---
+  duration_ms: 4.62075
+  type: 'test'
+  ...
+# Subtest: a cue packet without an exchange keeps its own burst in a crowded ensemble
+ok 17 - a cue packet without an exchange keeps its own burst in a crowded ensemble
+  ---
+  duration_ms: 0.602458
+  type: 'test'
+  ...
+# Subtest: paged progress moves the hand to confirmed data and healthy prediction resumes
+ok 18 - paged progress moves the hand to confirmed data and healthy prediction resumes
+  ---
+  duration_ms: 0.093667
+  type: 'test'
+  ...
+# Subtest: one late timestamp does not rescan the full retention window on empty polls
+ok 19 - one late timestamp does not rescan the full retention window on empty polls
+  ---
+  duration_ms: 12.924834
+  type: 'test'
+  ...
+# Subtest: a backlogged phone wakes the next poll while another phone is still reading
+ok 20 - a backlogged phone wakes the next poll while another phone is still reading
+  ---
+  duration_ms: 1.856
+  type: 'test'
+  ...
+# Subtest: one phone update error leaves a healthy phone connected and retries the failed card
+ok 21 - one phone update error leaves a healthy phone connected and retries the failed card
+  ---
+  duration_ms: 0.329084
+  type: 'test'
+  ...
+# Subtest: sparse named exchanges still require an unambiguous rounded timestamp on both sides
+ok 22 - sparse named exchanges still require an unambiguous rounded timestamp on both sides
+  ---
+  duration_ms: 1.075792
+  type: 'test'
+  ...
+# Subtest: bin boundaries and direction totals exclude contested or incomplete evidence
+ok 23 - bin boundaries and direction totals exclude contested or incomplete evidence
+  ---
+  duration_ms: 0.180916
+  type: 'test'
+  ...
+# Subtest: independent parts enter at editable thresholds
+ok 24 - independent parts enter at editable thresholds
+  ---
+  duration_ms: 3.736875
+  type: 'test'
+  ...
+# Subtest: modes compose distinct arrangements with expression
+ok 25 - modes compose distinct arrangements with expression
+  ---
+  duration_ms: 23.197917
+  type: 'test'
+  ...
+# Subtest: low readings and brief gaps retain earned buildup
+ok 26 - low readings and brief gaps retain earned buildup
+  ---
+  duration_ms: 0.191458
+  type: 'test'
+  ...
+# Subtest: quiet cancels new notes; late callbacks cannot catch up bars
+ok 27 - quiet cancels new notes; late callbacks cannot catch up bars
+  ---
+  duration_ms: 6.807583
+  type: 'test'
+  ...
+# Subtest: layer switches remove each part independently
+ok 28 - layer switches remove each part independently
+  ---
+  duration_ms: 24.427667
+  type: 'test'
+  ...
+# Subtest: distance reaches bass and high strings; notes stay bounded
+ok 29 - distance reaches bass and high strings; notes stay bounded
+  ---
+  duration_ms: 12.917958
+  type: 'test'
+  ...
+# Subtest: sustain, bend and density have substantial range
+ok 30 - sustain, bend and density have substantial range
+  ---
+  duration_ms: 11.944042
+  type: 'test'
+  ...
+# Subtest: Off preserves direct playing exactly
+ok 31 - Off preserves direct playing exactly
+  ---
+  duration_ms: 0.308208
+  type: 'test'
+  ...
+# Subtest: layer level changes output mix without changing amp excitation
+ok 32 - layer level changes output mix without changing amp excitation
+  ---
+  duration_ms: 0.133917
+  type: 'test'
+  ...
+# Subtest: each layer fades in independently after entry and holds its earned level
+ok 33 - each layer fades in independently after entry and holds its earned level
+  ---
+  duration_ms: 0.091334
+  type: 'test'
+  ...
+# Subtest: typing uses a lighter struck pickup without changing the attack envelope
+ok 34 - typing uses a lighter struck pickup without changing the attack envelope
+  ---
+  duration_ms: 0.773833
+  type: 'test'
+  ...
+# Subtest: typing touch changes time, articulation and accents without writing a melody
+ok 35 - typing touch changes time, articulation and accents without writing a melody
+  ---
+  duration_ms: 0.113291
+  type: 'test'
+  ...
+# Subtest: Genie phrasing connects nearby notes and harmonic accents inside the CURRENT distance window
+ok 36 - Genie phrasing connects nearby notes and harmonic accents inside the CURRENT distance window
+  ---
+  duration_ms: 0.106541
+  type: 'test'
+  ...
+# Subtest: Send is stronger and longer without adding extra chords or changing pitches
+ok 37 - Send is stronger and longer without adding extra chords or changing pitches
+  ---
+  duration_ms: 0.102042
+  type: 'test'
+  ...
+# Subtest: one phone reduces decorative work under load and recovers when drawing is cheap
+ok 38 - one phone reduces decorative work under load and recovers when drawing is cheap
+  ---
+  duration_ms: 0.466208
+  type: 'test'
+  ...
+# Subtest: retina and large displays keep sharp and background allocations bounded
+ok 39 - retina and large displays keep sharp and background allocations bounded
+  ---
+  duration_ms: 0.161417
+  type: 'test'
+  ...
+# Subtest: frame pacing keeps 60 Hz callbacks and skips surplus high-refresh work
+ok 40 - frame pacing keeps 60 Hz callbacks and skips surplus high-refresh work
+  ---
+  duration_ms: 0.202084
+  type: 'test'
+  ...
+# Subtest: Genie creates only needed histories and rejects expired work without inference
+ok 41 - Genie creates only needed histories and rejects expired work without inference
+  ---
+  duration_ms: 1.358542
+  type: 'test'
+  ...
+# Subtest: silent synth warmup prepares one stream and no musical scheduling
+ok 42 - silent synth warmup prepares one stream and no musical scheduling
+  ---
+  duration_ms: 7.895791
+  type: 'test'
+  ...
+# Subtest: repeated synth handovers retain the audio graph, silence idle voices and reset musical history
+ok 43 - repeated synth handovers retain the audio graph, silence idle voices and reset musical history
+  ---
+  duration_ms: 7.716958
+  type: 'test'
+  ...
+# Subtest: concurrent preparation and first entry build the synth graph once
+ok 44 - concurrent preparation and first entry build the synth graph once
+  ---
+  duration_ms: 5.352209
+  type: 'test'
+  ...
+# Subtest: panic while the synth worklet loads cannot reconnect a retired stream
+ok 45 - panic while the synth worklet loads cannot reconnect a retired stream
+  ---
+  duration_ms: 0.205959
+  type: 'test'
+  ...
+# Subtest: app departure during synth loading leaves only a silent reusable stream
+ok 46 - app departure during synth loading leaves only a silent reusable stream
+  ---
+  duration_ms: 5.381208
+  type: 'test'
+  ...
+# Subtest: overlap group retains streams only on handover, while Silence all fully stops them
+ok 47 - overlap group retains streams only on handover, while Silence all fully stops them
+  ---
+  duration_ms: 0.344541
+  type: 'test'
+  ...
+# Subtest: idle worklet emits zeros, skips synthesis and ignores late actions until resumed
+ok 48 - idle worklet emits zeros, skips synthesis and ignores late actions until resumed
+  ---
+  duration_ms: 2.113167
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 224.048875

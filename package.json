@@ -52,7 +52,7 @@
     "prepack": "node package-check.mjs",
     "setup": "node launcher.mjs setup",
     "check": "node package-check.mjs",
-    "test": "python3 -B -m unittest discover -s tests -p \"test_*.py\" && node tests/test_cli.mjs"
+    "test": "node scripts/test.mjs"
   },
   "description": "Turn one phone’s network activity into live visuals and browser music.",
   "author": "Laurens Art Ramsenthaler",

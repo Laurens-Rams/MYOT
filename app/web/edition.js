@@ -333,19 +333,37 @@ async function check() {
 async function endSession(pickAgain) {
   if (operation) return;
   operation = 'stop';
+  const change = $('#change-device');
+  const stop = $('#stop-session');
+  const changeLabel = change.textContent;
+  change.disabled = stop.disabled = true;
+  if (pickAgain) setText(change, 'Stopping…');
   try {
     dispatchEvent(new Event('myot:stop-audio'));
-    await request('/api/command', {command: 'stop'});
-    $('#home-mode').disabled = $('#hotspot-mode').disabled = false;
+    const state = await request('/api/command', {command: 'stop'});
     started = false;
+    showState(state);
+    setupInfo = {...setupInfo, running: false, input: homeWifi ? 'same_wifi' : 'hotspot'};
+    $('#home-mode').disabled = $('#hotspot-mode').disabled = false;
     phase('setup');
     setError();
-    await check();
+    if (homeWifi) {
+      selectMode(true, false);
+    } else {
+      await check();
+    }
+    operation = '';
     if (pickAgain) openPicker(begin);
     else begin.focus({preventScroll: true});
-  } catch (error) { setError(error.message); }
-  finally { operation = ''; }
+  } catch (error) {
+    setError(error.message);
+  } finally {
+    operation = '';
+    change.disabled = stop.disabled = false;
+    setText(change, changeLabel);
+  }
 }
+
 $('#stop-session').onclick = () => endSession(false);
 $('#change-device').onclick = () => endSession(true);
 

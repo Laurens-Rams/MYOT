@@ -1,0 +1,23 @@
+{
+  "runtime": "v24.19.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "backend": "cpu",
+  "init_ms": 10.62,
+  "initial_models": 1,
+  "final_models": 2,
+  "notes": 160,
+  "right_p95_ms": 1.1322080000000057,
+  "left_p95_ms": 0.7604169999999897,
+  "tensors_after_right": 13,
+  "tensors_after_left": 18,
+  "rss_mib": 104.3125,
+  "heap_used_mib": 19.44024658203125,
+  "warnings": [
+    "TensorFlow.js deprecation warnings have been disabled.",
+    "Aborted(no native wasm support detected)",
+    "Initialization of backend wasm failed",
+    "Make sure the server can serve the `.wasm` file relative to the bundled js file. For more details see https://github.com/tensorflow/tfjs/blob/master/tfjs-backend-wasm/README.md#using-bundlers",
+    "Piano Genie: WebAssembly unavailable, using slower CPU backend. Error: WebAssembly backend unavailable"
+  ]
+}

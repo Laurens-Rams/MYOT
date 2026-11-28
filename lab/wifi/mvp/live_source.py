@@ -12,6 +12,33 @@ from .quic_identity import Packet, FIELDS
 from .transport import facts
 
 
+class PacketQueue(queue.Queue):
+    """Bound both packet count and retained wire bytes under the queue mutex."""
+    def __init__(self, maxsize=20000, max_bytes=16*1024*1024):
+        super().__init__(maxsize)
+        self.max_bytes = max_bytes
+        self.wire_bytes = self.peak_bytes = 0
+
+    def _put(self, packet):
+        size = len(packet.evidence_frame)
+        if self.wire_bytes + size > self.max_bytes:
+            raise queue.Full('Decoded packet bytes exceeded the memory limit')
+        super()._put(packet)
+        self.wire_bytes += size
+        self.peak_bytes = max(self.peak_bytes, self.wire_bytes)
+
+    def _get(self):
+        packet = super()._get()
+        self.wire_bytes -= len(packet.evidence_frame)
+        return packet
+
+    def snapshot(self):
+        with self.mutex:
+            return dict(queued_packets=self._qsize(), wire_bytes=self.wire_bytes,
+                        peak_bytes=self.peak_bytes, byte_limit=self.max_bytes,
+                        packet_limit=self.maxsize)
+
+
 @dataclass
 class LivePacket(Packet):
     # Original checked bytes for an optional evidence worker, never engine input.
@@ -50,8 +77,9 @@ class LiveSource:
     display_fields=()
     def __init__(self, setup, origin_ns, stop):
         self.origin=origin_ns;self.stop=stop
-        self.output=queue.Queue(maxsize=20000)
+        self.output=PacketQueue()
         self.pending={};self.pending_lock=threading.Lock()
+        self.pending_bytes=0;self.peak_pending_bytes=0;self.pending_byte_limit=16*1024*1024
         self.error=None;self.decoded=0;self.committed=0;self.latest_delay_ms=0
         self.names=deque(maxlen=30);self.names_lock=threading.Lock()
         self.proc=None;self.reader=None;self.writer=None
@@ -78,7 +106,9 @@ class LiveSource:
                 decoded=decoder_row(line,number+1,len(self.display_fields))
                 fields=decoded[:len(FIELDS)] if self.display_fields else decoded
                 number+=1
-                with self.pending_lock:item,frame,stamp,original=self.pending.pop(number)
+                with self.pending_lock:
+                    item,frame,stamp,original=self.pending.pop(number)
+                    self.pending_bytes-=len(frame)
                 self.decoded=number
                 delay=(available-item['received_mono_ns'])/1e6;self.latest_delay_ms=delay
                 metadata=self.parser.parse(frame,stamp,original)
@@ -106,7 +136,9 @@ class LiveSource:
                             [('DNS',n,False) for n in fields[4].split('|') if n]),
                         decoder_available_ns=available, display_fields=tuple(decoded[len(FIELDS):]),
                         **(transport or dict(payload=0)))
-                    self.output.put_nowait(packet)
+                    try:self.output.put_nowait(packet)
+                    except queue.Full:
+                        raise ValueError('Traffic processing fell behind its memory or packet limit. Close other apps and reconnect.') from None
                 if self.stop.is_set():break
             if not self.stop.is_set():raise RuntimeError('Name decoder ended during capture')
         except Exception as error:
@@ -114,16 +146,27 @@ class LiveSource:
 
     def snapshot(self):
         with self.names_lock:names=list(self.names)
+        with self.pending_lock:
+            pending_bytes=self.pending_bytes;peak_pending_bytes=self.peak_pending_bytes
         return dict(committed_packets=self.committed,decoded_packets=self.decoded,
                     pending_packets=max(0,self.committed-self.decoded),latest_delay_ms=round(self.latest_delay_ms,2),
+                    pending_bytes=pending_bytes,peak_pending_bytes=peak_pending_bytes,
+                    pending_byte_limit=self.pending_byte_limit,output=self.output.snapshot(),
                     names=names,error=self.error)
 
 
     def close(self):
         self.stop.set()
+        # TShark reading a pipe can wait for input after SIGTERM. Give it EOF
+        # once our writer has finished, so normal device changes need no kill.
+        if self.writer:self.writer.join(timeout=.25)
         if self.proc is not None:
-            try:self.proc.terminate();self.proc.wait(timeout=3)
-            except subprocess.TimeoutExpired:self.proc.kill();self.proc.wait(timeout=3)
+            if self.proc.stdin and (not self.writer or not self.writer.is_alive()):
+                self.proc.stdin.close()
+            try:self.proc.wait(timeout=.5)
+            except subprocess.TimeoutExpired:
+                try:self.proc.terminate();self.proc.wait(timeout=1)
+                except subprocess.TimeoutExpired:self.proc.kill();self.proc.wait(timeout=2)
         for thread in (self.writer,self.reader):
             if thread:thread.join(timeout=3)
         if self.proc is not None:

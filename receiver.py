@@ -178,8 +178,10 @@ class SharedWifiAdapter(WifiRouterAdapter):
             os.environ['MYOT_JOIN_WINDOW'] = '0'
 
     def prepare_input(self, data):
-        self.check_tools()
         kind = data.get('connection', 'hotspot')
+        if kind == 'same_wifi' and data.get('participant_consent') is not True:
+            raise ValueError('Confirm participant consent before connecting this phone.')
+        self.check_tools()
         host = data.get('host', '')
         if 'method' in data and kind != 'same_wifi': raise ValueError('Choose a same-Wi-Fi method only for that connection.')
         if kind == 'hotspot':
@@ -197,7 +199,9 @@ class SharedWifiAdapter(WifiRouterAdapter):
         if kind == 'same_wifi':
             method=data.get('method','dual')
             if method not in ('dual','ipv4'): raise ValueError('Choose IPv4 + IPv6 or IPv4 only.')
-            same_wifi_network.selected_device(topo['raw'], selected['address'], selected['key'], method)
+            if sys.platform != 'darwin':
+                same_wifi_network.require_no_forwarding(topo['raw'])
+            same_wifi_network.selected_device(topo['raw'], selected['address'], selected['key'], 'ipv4' if sys.platform == 'darwin' else method)
             topo['method']=method
             self.authorize_local_input(kind)
         if kind == 'iphone':
@@ -208,7 +212,8 @@ class SharedWifiAdapter(WifiRouterAdapter):
     def same_input(self, data):
         return (self.source_kind == data.get('connection', 'hotspot') and self.input_host == data.get('host', '')
                 and (self.selected or {}).get('id') == data.get('device')
-                and (self.source_kind != 'same_wifi' or self.topo.get('method') == data.get('method','dual')))
+                and (self.source_kind != 'same_wifi' or
+                     (data.get('participant_consent') is True and self.topo.get('method') == data.get('method','dual'))))
 
     def start(self, prepared=None):
         if self.capture_running:
@@ -330,7 +335,15 @@ class SharedWifiAdapter(WifiRouterAdapter):
                 try:
                     event=json.loads(line)
                     if event.get('event')=='armed': self.same_wifi_armed=True
-                    elif event.get('event')=='stats': self.same_wifi_stats=event
+                    elif event.get('event')=='stats':
+                        previous=(self.same_wifi_stats or {}).get('drops',{})
+                        current=event.get('drops',{})
+                        lost=sum(max(0,int(current.get(k,0))-int(previous.get(k,0)))
+                                 for k in ('relay_queue','analysis_queue'))
+                        if lost:
+                            self.capture_drops=(self.capture_drops or 0)+lost;self.stats_at=time.time()
+                            self.recover_until=max(getattr(self,'recover_until',0),time.time()+1)
+                        self.same_wifi_stats=event
                     elif event.get('event')=='stopped': self.same_wifi_cleanup=event.get('cleanup')
                     elif event.get('event')=='error': self.failure=str(event.get('message','Same-Wi-Fi stopped.'))[:300]
                 except (ValueError,TypeError): pass
@@ -403,6 +416,9 @@ class SharedWifiAdapter(WifiRouterAdapter):
                             for stamp, direction, size in row.get('payload_events', []):
                                 self._bursts.add(dict(phone_id=key, direction=direction, length=size,
                                     observed_at=self.started+stamp/1000), now)
+                        if getattr(stream.source, 'error', None):
+                            self.failure = 'Local analysis stopped: '+str(stream.source.error)[:200]
+                            break
                 self._intake.serviced(acquired-lock_started, time.monotonic()-acquired, len(rows))
         except Exception as e:
             self.failure = f'Local analysis stopped: {type(e).__name__}: {str(e)[:160]}'

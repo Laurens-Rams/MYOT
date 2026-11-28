@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import secrets
+import socket
 import threading
 import time
 import tempfile
@@ -278,7 +279,7 @@ class Runtime:
         if not isinstance(data, dict) or data.get("command") not in {"start", "stop", "panic", "resume"}:
             raise ValueError("Choose Connect, Stop, Silence or Resume.")
         command = data["command"]
-        _keys(data, {"command", "mode", "connection", "host", "device", "method"} if command == "start" else {"command"})
+        _keys(data, {"command", "mode", "connection", "host", "device", "method", "participant_consent"} if command == "start" else {"command"})
         if command == "start":
             if data.get("mode") != "wifi":
                 raise ValueError("This instrument uses the shared Wi-Fi connection.")
@@ -356,7 +357,34 @@ class Runtime:
 
 class LocalServer(ThreadingHTTPServer):
     daemon_threads = True
-    allow_reuse_address = True
+    allow_reuse_address = os.name != 'nt'
+    # A stalled local client must not create unlimited threads/asset copies.
+    request_limit = 16
+
+    def __init__(self, *args, **kwargs):
+        self._request_slots = threading.BoundedSemaphore(self.request_limit)
+        super().__init__(*args, **kwargs)
+
+    def server_bind(self):
+        if os.name == 'nt':
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+    def process_request(self, request, client_address):
+        if not self._request_slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self._request_slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._request_slots.release()
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -391,6 +419,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
     def _guard(self, api=False):
+        if any(len(self.headers.get_all(name, [])) > 1 for name in
+               ('Host', 'Origin', 'X-Airfield-Token', 'Content-Length', 'Transfer-Encoding')):
+            self._send(400, {"error": "Duplicate request headers are not accepted."})
+            return False
         port = self.server.server_port
         hosts = {"127.0.0.1:" + str(port), "localhost:" + str(port)}
         if self.headers.get("Host") not in hosts:
@@ -408,7 +440,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Sec-Fetch-Site") == "cross-site" and not opening_app:
             self._send(403, {"error": "Cross-site requests are not accepted."})
             return False
-        if api and not secrets.compare_digest(self.headers.get("X-Airfield-Token", ""), self.server.token):
+        supplied = self.headers.get("X-Airfield-Token", "")
+        if api and (not supplied.isascii() or not secrets.compare_digest(supplied, self.server.token)):
             self._send(403, {"error": "Reopen the Mind Your Own Traffic page to authenticate this session."})
             return False
         return True

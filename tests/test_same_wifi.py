@@ -137,10 +137,18 @@ class IntegratedTests(unittest.TestCase):
             adapter=receiver.SharedWifiAdapter(Path(temp)/'wifi')
             row=dict(key=PHONE,address=PEER['ip'],name=PEER['ip'],detail='Cached',recent=False)
             with patch.object(adapter.discovery,'watch',return_value=(TOPO,[dict(row)])),patch.object(adapter,'check_tools'), \
-                 patch.object(adapter,'authorize_local_input'),patch.object(net,'neighbours',return_value=NEIGHBOURS):
+                 patch.object(adapter,'authorize_local_input') as authorize,patch.object(net,'require_no_forwarding') as forwarding, \
+                 patch.object(net,'neighbours',return_value=NEIGHBOURS):
                 topo,rows=adapter.roster('same_wifi','')
                 request=dict(connection='same_wifi',device=rows[0]['id'],method='dual')
-                self.assertEqual(adapter.prepare_input(request)[0],'same_wifi')
+                forwarding.side_effect = AssertionError('Mac must use the original forwarding path')
+                with self.assertRaisesRegex(ValueError, 'consent'):
+                    adapter.prepare_input(request)
+                authorize.assert_not_called()
+                request['participant_consent'] = True
+                with patch.object(receiver.sys, 'platform', 'darwin'):
+                    self.assertEqual(adapter.prepare_input(request)[0],'same_wifi')
+                forwarding.assert_not_called()
                 with self.assertRaises(ValueError): adapter.prepare_input(dict(request,method='bogus'))
                 with patch.object(adapter.discovery,'watch',return_value=(dict(TOPO,signature='new-network'),[dict(row)])):
                     with self.assertRaisesRegex(ValueError,'disconnected'): adapter.prepare_input(request)
@@ -168,6 +176,31 @@ class IntegratedTests(unittest.TestCase):
 
 
 class WorkerLifecycleTests(unittest.TestCase):
+    def test_start_failure_exits_with_parent_control_pipe_open(self):
+        script = """
+import sys
+import time
+import same_wifi_worker as worker
+
+def fail_setup():
+    time.sleep(0.2)
+    raise ValueError('fixture setup failure')
+
+worker.net.topology = fail_setup
+sys.exit(worker.worker(None))
+"""
+        with subprocess.Popen([sys.executable, '-c', script], cwd=Path(worker.__file__).parent,
+                              stdin=subprocess.PIPE, stderr=subprocess.PIPE) as child:
+            try:
+                status = child.wait(timeout=5)
+            finally:
+                child.kill()
+            diagnostic = child.stderr.read().decode()
+        self.assertEqual(status, 1, diagnostic)
+        events = [json.loads(line) for line in diagnostic.splitlines()]
+        self.assertEqual(events[0]['message'], 'fixture setup failure')
+        self.assertEqual(events[-1]['event'], 'stopped')
+
     def run_worker(self,fail_repair=False,forced=False):
         announced=threading.Event();closed=threading.Event();sent=[]
         class Controls:
@@ -200,7 +233,7 @@ class WorkerLifecycleTests(unittest.TestCase):
              patch.object(worker.net,'selected_device',return_value=PEER),patch.object(worker.net,'require_no_forwarding'), \
              patch.object(worker,'exclusive_session',return_value=release),patch.object(worker,'Injector',Injector), \
              patch.object(worker,'capture_command',return_value=['fixture']),patch.object(worker.subprocess,'Popen',return_value=Reader()), \
-             patch.object(worker.signal,'signal'),patch.object(worker.sys,'stdin',SimpleNamespace(buffer=Controls())), \
+             patch.object(worker.signal,'signal'),patch.object(worker.sys,'stdin',SimpleNamespace(buffer=SimpleNamespace(raw=Controls()))), \
              patch.object(worker.sys,'stdout',output),patch.object(worker.sys,'stderr',log),patch.object(worker.time,'sleep'):
             result=worker.worker(options)
         release.assert_called_once()

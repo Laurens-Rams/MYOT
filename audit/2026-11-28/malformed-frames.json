@@ -1,0 +1,9 @@
+{
+  "seed": 5050,
+  "frames": 10000,
+  "parser_exceptions": [],
+  "exception_count": 0,
+  "tshark_returncode": 0,
+  "tshark_frames": 10000,
+  "tshark_stderr": ""
+}

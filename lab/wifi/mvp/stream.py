@@ -99,7 +99,12 @@ class StreamSource(LiveSource):
                 # The decoder still stamps actual availability packet by packet.
                 with self.pending_lock:
                     if len(self.pending)+len(batch)>4096:raise ValueError('Phone decoder backlog exceeds its bound')
+                    wire_bytes=sum(len(row[1]) for row in batch)
+                    if self.pending_bytes+wire_bytes>self.pending_byte_limit:
+                        raise ValueError('Phone decoder pending bytes exceeded the memory limit')
                     self.pending.update(pending)
+                    self.pending_bytes+=wire_bytes
+                    self.peak_pending_bytes=max(self.peak_pending_bytes,self.pending_bytes)
                 self.committed+=len(batch)
                 self._write(b''.join(records))
                 self.pipe_writes+=1;self.max_batch_packets=max(self.max_batch_packets,len(batch))
@@ -140,7 +145,7 @@ class PhoneStream:
         if observer_factory is not None:
             try:self.observer=observer_factory(self.origin)
             except Exception:self.observer_error='Network-event display unavailable; recognition continues.'
-        self.future=[];self.bins=deque(maxlen=240);self.end=BIN_MS
+        self.future=[];self.future_bytes=0;self.bins=deque(maxlen=240);self.end=BIN_MS
         try:
             self.source.start();self.protocol.start()
         except Exception:
@@ -168,6 +173,11 @@ class PhoneStream:
         for _ in range(MAX_DECODED_PER_PASS):
             try:packet=self.source.output.get_nowait()
             except queue.Empty:break
+            self.future_bytes+=len(packet.evidence_frame)
+            if self.future_bytes>16*1024*1024:
+                self.source.fail(ValueError('Recognition packet bytes exceeded the memory limit'))
+                self.future.clear();self.future_bytes=0
+                break
             self.future.append(packet)
             if getattr(self,'packet_trace',None) is not None:
                 try:self.packet_trace.observe(packet)
@@ -194,17 +204,18 @@ class PhoneStream:
             except Exception:self.packet_trace=None
         new_packets=self.future[first_new:]
         if len(self.future)>20000:
-            self.source.fail(ValueError('Recognition backlog exceeds its bound'));self.future.clear()
+            self.source.fail(ValueError('Recognition backlog exceeds its bound'));self.future.clear();self.future_bytes=0
         # A stalled consumer never emits a backlog as fresh music on resumption.
         stalled=now-self.end>2000
         if stalled:
-            self.future.clear();self.end=(int(now/BIN_MS)-1)*BIN_MS
+            self.future.clear();self.future_bytes=0;self.end=(int(now/BIN_MS)-1)*BIN_MS
             tick_until = now - BIN_MS  # Publish the gap even if old decode rows remain queued.
         emitted=[]
         feed_gap=False
         while self.end<=tick_until and len(emitted)<MAX_BINS_PER_PASS:
             ready=[p for p in self.future if p.time_ms<self.end]
             self.future=[p for p in self.future if p.time_ms>=self.end]
+            self.future_bytes-=sum(len(p.evidence_frame) for p in ready)
             late=any(p.time_ms<self.engine.last_tick for p in ready)
             ready=[p for p in ready if p.time_ms>=self.engine.last_tick]
             healthy=available and not self.source.error and not late and not stalled

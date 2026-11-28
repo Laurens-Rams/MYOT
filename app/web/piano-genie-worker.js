@@ -1,14 +1,29 @@
-/* Actual Magenta Piano Genie inference. One CPU worker, five independent histories. */
+/* Actual Magenta Piano Genie inference. One CPU worker, histories created on demand. */
 // Declare the legacy regenerator global so the pinned TF bundle does not use
 // its dynamic Function fallback. Keeps script-src free of unsafe-eval.
 var regeneratorRuntime;
 importScripts('./vendor/piano-genie/tf-4.22.0.min.js', './vendor/piano-genie/tf-backend-wasm-4.22.0.min.js', './vendor/piano-genie/model.worker.js', './piano-genie-free.js');
-let models = [], loading, initialized = false, sharedWeights, checkpoint, leftLoading;
+let models = [], loading, initialized = false, sharedWeights, checkpoint;
+const modelLoads = new Map();
+const modelCount = () => models.filter(Boolean).length;
 const histories = Array(6).fill(0);
 const lastNotes = Array(6).fill(null);
 const repeatedCounts = Array(6).fill(0);
 const lastModelTimes = Array(6).fill(null);
 const recentNotes = Array.from({length: 6}, () => []);
+
+async function ensureModel(index) {
+  if (!Number.isInteger(index) || index < 0 || index >= 6) throw new Error('Invalid piano voice.');
+  if (models[index]) return models[index];
+  if (!modelLoads.has(index)) modelLoads.set(index, (async () => {
+    const model = new PianoGenieModels.PianoGenie(checkpoint);
+    await model.initialize(sharedWeights);
+    models[index] = model;
+    postMessage({type: 'progress', phase: 'loading', modelCount: modelCount(), backend: tf.getBackend()});
+    return model;
+  })());
+  return modelLoads.get(index);
+}
 
 async function initialize() {
   if (initialized) return;
@@ -40,12 +55,9 @@ async function initialize() {
     sharedWeights=weights;
     // The weights are immutable and shared; each instance owns its own LSTM state.
     // Terminating this worker releases all weights and states together.
-    for (let i = 0; i < 5; i++) {
-      const model = new PianoGenieModels.PianoGenie(checkpoint);
-      await model.initialize(weights);
-      models.push(model);
-      postMessage({type: 'progress', phase: 'loading', modelCount: models.length, backend: tf.getBackend()});
-    }
+    // This edition admits one phone. Do not initialise four unused histories;
+    // the independent left hand (or another requested voice) is created once.
+    await ensureModel(0);
     initialized = true;
   })();
   return loading;
@@ -56,7 +68,7 @@ self.onmessage = async ({data}) => {
   try {
     if (type === 'init') {
       await initialize();
-      postMessage({type: 'ready', id, modelCount: models.length, backend: tf.getBackend(), tensors: tf.memory().numTensors});
+      postMessage({type: 'ready', id, modelCount: modelCount(), backend: tf.getBackend(), tensors: tf.memory().numTensors});
     } else if (type === 'reset') {
       const index=data.voice==='left'?5:data.track-1;
       if (initialized && index>=0 && index<6) {
@@ -69,16 +81,13 @@ self.onmessage = async ({data}) => {
       }
     } else if (type === 'hit') {
       const index = data.voice==='left'?5:data.track-1;
-      if(initialized&&index===5&&!models[5]){
-        leftLoading ||= (async()=>{
-          const model=new PianoGenieModels.PianoGenie(checkpoint);
-          await model.initialize(sharedWeights);models[5]=model;
-          postMessage({type:'progress',modelCount:models.length,backend:tf.getBackend()});
-        })();
-        await leftLoading;
+      if (!initialized) throw new Error('Piano Genie is not ready.');
+      if (!Number.isInteger(index) || index < 0 || index >= 6) throw new Error('Invalid piano voice.');
+      if (Date.now() > data.deadline || data.generation !== histories[index]) {
+        postMessage({type: 'note', id, cancelled: true});
+        return;
       }
-      const model = models[index];
-      if (!initialized || !model) throw new Error('Piano Genie is not ready.');
+      const model = await ensureModel(index);
       // Expired jobs never advance musical memory or emerge in a delayed burst.
       if (Date.now() > data.deadline || data.generation !== histories[index]) {
         postMessage({type: 'note', id, cancelled: true});

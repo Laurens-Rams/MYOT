@@ -1,0 +1,405 @@
+test_bad_checksum_never_runs (test_bootstrap.BootstrapChecks.test_bad_checksum_never_runs) ... ok
+test_verified_archive_and_cache (test_bootstrap.BootstrapChecks.test_verified_archive_and_cache) ... ok
+test_device_list_uses_current_associations (test_connections.Connections.test_device_list_uses_current_associations) ... ok
+test_iphone_directions_and_cellular_exclusion (test_connections.Connections.test_iphone_directions_and_cellular_exclusion) ... ok
+test_live_router_retains_only_the_selected_phone (test_connections.Connections.test_live_router_retains_only_the_selected_phone) ... ok
+test_native_apple_pcapng_filter_reads_wi_fi_only (test_connections.Connections.test_native_apple_pcapng_filter_reads_wi_fi_only) ... ok
+test_only_usb_physical_devices_and_owned_interface (test_connections.Connections.test_only_usb_physical_devices_and_owned_interface) ... ok
+test_device_advertised_name_wins_before_generic_router_name (test_device_names.DisplayNameTests.test_device_advertised_name_wins_before_generic_router_name) ... ok
+test_domain_suffixes_and_device_spelling_are_cleaned (test_device_names.DisplayNameTests.test_domain_suffixes_and_device_spelling_are_cleaned) ... ok
+test_closing_during_lookup_discards_old_results_and_reopens (test_device_names.NamesTests.test_closing_during_lookup_discards_old_results_and_reopens) ... ok
+test_every_discovered_device_is_looked_up_with_names_first (test_device_names.NamesTests.test_every_discovered_device_is_looked_up_with_names_first) ... ok
+test_lookup_batch_limit_does_not_skip_later_phones_or_reuse_changed_identity (test_device_names.NamesTests.test_lookup_batch_limit_does_not_skip_later_phones_or_reuse_changed_identity) ... ok
+test_original_bonjour_lookup_parses_ptr_and_has_timeout (test_device_names.NamesTests.test_original_bonjour_lookup_parses_ptr_and_has_timeout) ... ok
+test_missing_multicast_name_falls_back_to_network_resolver (test_device_names.PtrResponseTests.test_missing_multicast_name_falls_back_to_network_resolver) ... ok
+test_negative_dns_responses_never_become_device_names (test_device_names.PtrResponseTests.test_negative_dns_responses_never_become_device_names) ... ok
+test_real_ptr_fields_named_numeric_and_ttl_formats (test_device_names.PtrResponseTests.test_real_ptr_fields_named_numeric_and_ttl_formats) ... ok
+test_response_received_before_process_timeout_is_kept (test_device_names.PtrResponseTests.test_response_received_before_process_timeout_is_kept) ... ok
+test_existing_capture_access_does_not_require_sudo (test_edition.EditionChecks.test_existing_capture_access_does_not_require_sudo) ... ok
+test_http_boundaries (test_edition.EditionChecks.test_http_boundaries) ... ok
+test_preserved_settings_and_no_private_identifiers (test_edition.EditionChecks.test_preserved_settings_and_no_private_identifiers) ... ok
+test_second_phone_is_not_admitted (test_edition.EditionChecks.test_second_phone_is_not_admitted) ... ok
+test_windows_requires_one_hotspot_and_exact_ethernet (test_edition.EditionChecks.test_windows_requires_one_hotspot_and_exact_ethernet) ... ok
+test_continue_requires_local_authority_and_token (test_guest_notice.Guests.test_continue_requires_local_authority_and_token) ... ok
+test_host_state_and_setup_include_notice_only_for_authenticated_host (test_guest_notice.Guests.test_host_state_and_setup_include_notice_only_for_authenticated_host) ... ok
+test_interfaces_are_downstream_only_and_peers_checked (test_guest_notice.Guests.test_interfaces_are_downstream_only_and_peers_checked) ... ok
+test_native_probe_enters_real_guest_page (test_guest_notice.Guests.test_native_probe_enters_real_guest_page) ... ok
+test_other_path_or_host_immediately_releases_and_never_redirects (test_guest_notice.Guests.test_other_path_or_host_immediately_releases_and_never_redirects) ... ok
+test_page_assets_and_closed_controller_boundary (test_guest_notice.Guests.test_page_assets_and_closed_controller_boundary) ... ok
+test_stop_or_continue_while_async_start_is_pending (test_guest_notice.Guests.test_stop_or_continue_while_async_start_is_pending) ... ok
+test_unavailable_notice_does_not_prevent_session (test_guest_notice.Guests.test_unavailable_notice_does_not_prevent_session) ... Phone notice unavailable on this hotspot address.
+ok
+test_only_fixed_resolver_names_and_public_addresses (test_guest_probe_mac.ProbeChecks.test_only_fixed_resolver_names_and_public_addresses) ... ok
+test_rules_cover_shared_interface_and_explicit_ips_on_http_only (test_guest_probe_mac.ProbeChecks.test_rules_cover_shared_interface_and_explicit_ips_on_http_only) ... ok
+test_supervisor_cleanup_on_success_failure_parent_exit_and_timeout (test_guest_probe_mac.ProbeChecks.test_supervisor_cleanup_on_success_failure_parent_exit_and_timeout) ... ok
+test_unprivileged_start_closes_on_failure_and_gives_active_handle_on_success (test_guest_probe_mac.ProbeChecks.test_unprivileged_start_closes_on_failure_and_gives_active_handle_on_success) ... ok
+test_uplink_wrong_subnet_and_inactive_bridge_are_rejected (test_guest_probe_mac.ProbeChecks.test_uplink_wrong_subnet_and_inactive_bridge_are_rejected) ... ok
+test_discovery_reads_only_and_ignores_wired_connection (test_linux.LinuxChecks.test_discovery_reads_only_and_ignores_wired_connection) ... ok
+test_downstream_ap_only (test_linux.LinuxChecks.test_downstream_ap_only) ... ok
+test_exact_capture_and_privilege_drop (test_linux.LinuxChecks.test_exact_capture_and_privilege_drop) ... ok
+test_mac_start_failure_exits_with_control_pipe_open (test_mac_same_wifi.MacEntryTests.test_mac_start_failure_exits_with_control_pipe_open) ... ok
+test_missing_heartbeat_restores_settings (test_mac_same_wifi.MacEntryTests.test_missing_heartbeat_restores_settings) ... ok
+test_normal_entry_streams_phone_packets_and_restores_on_parent_eof (test_mac_same_wifi.MacEntryTests.test_normal_entry_streams_phone_packets_and_restores_on_parent_eof) ... ok
+test_reader_failure_and_network_change_restore_settings (test_mac_same_wifi.MacEntryTests.test_reader_failure_and_network_change_restore_settings) ... ok
+test_stalled_packet_consumer_cannot_block_restoration (test_mac_same_wifi.MacEntryTests.test_stalled_packet_consumer_cannot_block_restoration) ... ok
+test_terminal_signals_restore_settings_with_control_pipe_still_open (test_mac_same_wifi.MacEntryTests.test_terminal_signals_restore_settings_with_control_pipe_still_open) ... ok
+test_address_guards (test_mac_same_wifi.PacketTests.test_address_guards) ... ok
+test_both_families_count_four_legs_but_classify_only_two (test_mac_same_wifi.PacketTests.test_both_families_count_four_legs_but_classify_only_two) ... ok
+test_capture_format_and_wire_limits_reject_cooked_or_large_snapshots (test_mac_same_wifi.PacketTests.test_capture_format_and_wire_limits_reject_cooked_or_large_snapshots) ... ok
+test_ipv6_learning_is_only_from_selected_ethernet_sender (test_mac_same_wifi.PacketTests.test_ipv6_learning_is_only_from_selected_ethernet_sender) ... ok
+test_other_phones_mac_traffic_local_and_multicast_are_excluded (test_mac_same_wifi.PacketTests.test_other_phones_mac_traffic_local_and_multicast_are_excluded) ... ok
+test_profile_excludes_actual_global_ipv6_lan_prefix (test_mac_same_wifi.PacketTests.test_profile_excludes_actual_global_ipv6_lan_prefix) ... ok
+test_every_method_repairs_before_forwarding_is_removed (test_mac_same_wifi.RestorationTests.test_every_method_repairs_before_forwarding_is_removed) ... ok
+test_new_internet_sharing_is_not_overwritten (test_mac_same_wifi.RestorationTests.test_new_internet_sharing_is_not_overwritten) ... ok
+test_partial_start_is_repaired (test_mac_same_wifi.RestorationTests.test_partial_start_is_repaired) ... ok
+test_request_variant_keeps_same_ipv6_and_repairs_truthfully (test_mac_same_wifi.RestorationTests.test_request_variant_keeps_same_ipv6_and_repairs_truthfully) ... ok
+test_downstream_only (test_receiver.ReceiverChecks.test_downstream_only) ... ok
+test_existing_runtime_and_fixed_control (test_receiver.ReceiverChecks.test_existing_runtime_and_fixed_control) ... ok
+test_explicit_capture_format_and_reader_limits (test_receiver.ReceiverChecks.test_explicit_capture_format_and_reader_limits) ... ok
+test_internet_only_and_direction (test_receiver.ReceiverChecks.test_internet_only_and_direction) ... ok
+test_packets_arriving_while_intake_waits_reach_recognition (test_receiver.ReceiverChecks.test_packets_arriving_while_intake_waits_reach_recognition) ... ok
+test_concurrent_request_work_is_bounded_and_slots_recover (test_safety_audit.HttpAudit.test_concurrent_request_work_is_bounded_and_slots_recover) ... ok
+test_malformed_and_oversized_posts_are_rejected_before_mutation (test_safety_audit.HttpAudit.test_malformed_and_oversized_posts_are_rejected_before_mutation) ... ok
+test_remote_sites_rebinding_bad_tokens_and_duplicate_headers_cannot_control (test_safety_audit.HttpAudit.test_remote_sites_rebinding_bad_tokens_and_duplicate_headers_cannot_control) ... ok
+test_static_paths_symlink_escapes_and_embedded_pages (test_safety_audit.HttpAudit.test_static_paths_symlink_escapes_and_embedded_pages) ... ok
+test_decoded_byte_bound_rejects_large_packets_and_recovers_after_consume (test_safety_audit.MemoryAudit.test_decoded_byte_bound_rejects_large_packets_and_recovers_after_consume) ... ok
+test_malformed_capture_lengths_never_request_unbounded_reads (test_safety_audit.MemoryAudit.test_malformed_capture_lengths_never_request_unbounded_reads) ... ok
+test_slow_consumer_discards_stale_capture_and_decoder_rejects_stale_input (test_safety_audit.MemoryAudit.test_slow_consumer_discards_stale_capture_and_decoder_rejects_stale_input) ... ok
+test_stalled_decoder_cannot_accumulate_unbounded_pending_bytes (test_safety_audit.MemoryAudit.test_stalled_decoder_cannot_accumulate_unbounded_pending_bytes) ... ok
+test_all_original_ipv4_ipv6_forwarding_combinations_are_preserved (test_safety_audit.RestorationAudit.test_all_original_ipv4_ipv6_forwarding_combinations_are_preserved) ... ok
+test_changed_router_or_phone_identity_stops_other_desktop_relays (test_safety_audit.RestorationAudit.test_changed_router_or_phone_identity_stops_other_desktop_relays) ... ok
+test_command_api_cannot_add_shell_filters_or_other_capture_modes (test_safety_audit.RestorationAudit.test_command_api_cannot_add_shell_filters_or_other_capture_modes) ... ok
+test_consent_must_be_true_and_cannot_be_coerced_by_api_input (test_safety_audit.RestorationAudit.test_consent_must_be_true_and_cannot_be_coerced_by_api_input) ... ok
+test_decoder_failure_stops_relay_heartbeat_and_closes_control_pipe (test_safety_audit.RestorationAudit.test_decoder_failure_stops_relay_heartbeat_and_closes_control_pipe) ... ok
+test_each_partial_sysctl_write_failure_restores_original_state (test_safety_audit.RestorationAudit.test_each_partial_sysctl_write_failure_restores_original_state) ... ok
+test_relay_packet_loss_is_counted_once_and_marks_an_input_gap (test_safety_audit.RestorationAudit.test_relay_packet_loss_is_counted_once_and_marks_an_input_gap) ... ok
+test_missing_receipt_retains_lock_after_redirection_but_launch_failure_unlocks (test_same_wifi.IntegratedTests.test_missing_receipt_retains_lock_after_redirection_but_launch_failure_unlocks) ... ok
+test_picker_identity_scopes_network_and_start_revalidates (test_same_wifi.IntegratedTests.test_picker_identity_scopes_network_and_start_revalidates) ... ok
+test_default_wifi_topology_on_each_desktop (test_same_wifi.NetworkTests.test_default_wifi_topology_on_each_desktop) ... ok
+test_forwarding_check_never_changes_settings (test_same_wifi.NetworkTests.test_forwarding_check_never_changes_settings) ... ok
+test_selection_rejects_self_router_new_identity_or_missing_ipv6 (test_same_wifi.NetworkTests.test_selection_rejects_self_router_new_identity_or_missing_ipv6) ... ok
+test_arp_and_ndp_repairs_use_real_peer_addresses_and_valid_checksum (test_same_wifi.RelayTests.test_arp_and_ndp_repairs_use_real_peer_addresses_and_valid_checksum) ... ok
+test_capture_is_classic_ethernet_pcap_with_bounded_snapshots (test_same_wifi.RelayTests.test_capture_is_classic_ethernet_pcap_with_bounded_snapshots) ... ok
+test_ipv4_ipv6_select_one_phone_rewrite_only_ethernet (test_same_wifi.RelayTests.test_ipv4_ipv6_select_one_phone_rewrite_only_ethernet) ... ok
+test_ipv6_learning_is_bounded_and_only_from_selected_phone (test_same_wifi.RelayTests.test_ipv6_learning_is_bounded_and_only_from_selected_phone) ... ok
+test_other_devices_host_lan_multicast_truncated_and_wrong_gateway_excluded (test_same_wifi.RelayTests.test_other_devices_host_lan_multicast_truncated_and_wrong_gateway_excluded) ... ok
+test_repair_failure_is_not_reported_as_verified (test_same_wifi.WorkerLifecycleTests.test_repair_failure_is_not_reported_as_verified) ... ok
+test_start_failure_exits_with_parent_control_pipe_open (test_same_wifi.WorkerLifecycleTests.test_start_failure_exits_with_parent_control_pipe_open) ... ok
+test_stop_repairs_before_exit_and_confirmed_forced_reader_exit_is_not_failure (test_same_wifi.WorkerLifecycleTests.test_stop_repairs_before_exit_and_confirmed_forced_reader_exit_is_not_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 87 tests in 16.988s
+
+OK
+TAP version 13
+# Subtest: direct selection starts now, finishes its click edge in 12 ms, and is not reset by packets
+ok 1 - direct selection starts now, finishes its click edge in 12 ms, and is not reset by packets
+  ---
+  duration_ms: 0.822875
+  type: 'test'
+  ...
+# Subtest: interrupted fades preserve the audio-clock gain even when the page clock is far ahead
+ok 2 - interrupted fades preserve the audio-clock gain even when the page clock is far ahead
+  ---
+  duration_ms: 0.810875
+  type: 'test'
+  ...
+# Subtest: replacing a voice releases its own output, then disposes only the outgoing context
+ok 3 - replacing a voice releases its own output, then disposes only the outgoing context
+  ---
+  duration_ms: 1.5485
+  type: 'test'
+  ...
+# Subtest: silencing during a voice release closes the outgoing context immediately
+ok 4 - silencing during a voice release closes the outgoing context immediately
+  ---
+  duration_ms: 0.123041
+  type: 'test'
+  ...
+# Subtest: a quiet app releases its announcement, while mute still cancels immediately
+ok 5 - a quiet app releases its announcement, while mute still cancels immediately
+  ---
+  duration_ms: 0.472625
+  type: 'test'
+  ...
+# Subtest: switching app voices keeps one running hardware stream and a separate stereo bus per phone
+ok 6 - switching app voices keeps one running hardware stream and a separate stereo bus per phone
+  ---
+  duration_ms: 2.637625
+  type: 'test'
+  ...
+# Subtest: this edition always uses system audio and ignores native output settings
+ok 7 - this edition always uses system audio and ignores native output settings
+  ---
+  duration_ms: 0.213375
+  type: 'test'
+  ...
+# Subtest: silent warmup prepares admitted tracks without claiming or starting the musical scheduler
+ok 8 - silent warmup prepares admitted tracks without claiming or starting the musical scheduler
+  ---
+  duration_ms: 2.764
+  type: 'test'
+  ...
+# Subtest: first and repeated Instagram entries reuse the prepared stream, while full stop closes it
+ok 9 - first and repeated Instagram entries reuse the prepared stream, while full stop closes it
+  ---
+  duration_ms: 1.866875
+  type: 'test'
+  ...
+# Subtest: panic during cold preparation cannot reconnect or build a retired Guitar output
+ok 10 - panic during cold preparation cannot reconnect or build a retired Guitar output
+  ---
+  duration_ms: 0.176
+  type: 'test'
+  ...
+# Subtest: concurrent warmup and entry share one output and one graph
+ok 11 - concurrent warmup and entry share one output and one graph
+  ---
+  duration_ms: 1.588209
+  type: 'test'
+  ...
+# Subtest: Piano can stay silent with its stream open between apps and suspends after the session stops
+ok 12 - Piano can stay silent with its stream open between apps and suspends after the session stops
+  ---
+  duration_ms: 162.315208
+  type: 'test'
+  ...
+# Subtest: a recovered frame rate does not erase an intermittent freeze
+ok 13 - a recovered frame rate does not erase an intermittent freeze
+  ---
+  duration_ms: 0.829542
+  type: 'test'
+  ...
+# Subtest: a new scene starts clean and does not report startup as a freeze
+ok 14 - a new scene starts clean and does not report startup as a freeze
+  ---
+  duration_ms: 0.069958
+  type: 'test'
+  ...
+# Subtest: per-frame phone motion stays fresh while unchanged design avoids repeated preparation
+ok 15 - per-frame phone motion stays fresh while unchanged design avoids repeated preparation
+  ---
+  duration_ms: 1.3845
+  type: 'test'
+  ...
+# Subtest: crowded displays keep genuine sources, both ends of a connection and the whole turn
+ok 16 - crowded displays keep genuine sources, both ends of a connection and the whole turn
+  ---
+  duration_ms: 4.594209
+  type: 'test'
+  ...
+# Subtest: a cue packet without an exchange keeps its own burst in a crowded ensemble
+ok 17 - a cue packet without an exchange keeps its own burst in a crowded ensemble
+  ---
+  duration_ms: 0.717625
+  type: 'test'
+  ...
+# Subtest: paged progress moves the hand to confirmed data and healthy prediction resumes
+ok 18 - paged progress moves the hand to confirmed data and healthy prediction resumes
+  ---
+  duration_ms: 0.102917
+  type: 'test'
+  ...
+# Subtest: one late timestamp does not rescan the full retention window on empty polls
+ok 19 - one late timestamp does not rescan the full retention window on empty polls
+  ---
+  duration_ms: 12.701583
+  type: 'test'
+  ...
+# Subtest: a backlogged phone wakes the next poll while another phone is still reading
+ok 20 - a backlogged phone wakes the next poll while another phone is still reading
+  ---
+  duration_ms: 1.855
+  type: 'test'
+  ...
+# Subtest: one phone update error leaves a healthy phone connected and retries the failed card
+ok 21 - one phone update error leaves a healthy phone connected and retries the failed card
+  ---
+  duration_ms: 0.262042
+  type: 'test'
+  ...
+# Subtest: sparse named exchanges still require an unambiguous rounded timestamp on both sides
+ok 22 - sparse named exchanges still require an unambiguous rounded timestamp on both sides
+  ---
+  duration_ms: 1.250125
+  type: 'test'
+  ...
+# Subtest: bin boundaries and direction totals exclude contested or incomplete evidence
+ok 23 - bin boundaries and direction totals exclude contested or incomplete evidence
+  ---
+  duration_ms: 0.364791
+  type: 'test'
+  ...
+# Install Python 3.13
+# Install Wireshark interactively; keep TShark and Npcap selected
+# Install Python 3.13
+# PASS: arguments, dependency plans for Mac/Windows/Linux, Npcap repair, unsupported systems, preview, cancellation
+# Subtest: tests/test_cli.mjs
+ok 7 - tests/test_cli.mjs
+  ---
+  duration_ms: 80.955375
+  type: 'test'
+  ...
+# Subtest: independent parts enter at editable thresholds
+ok 25 - independent parts enter at editable thresholds
+  ---
+  duration_ms: 3.940083
+  type: 'test'
+  ...
+# Subtest: modes compose distinct arrangements with expression
+ok 26 - modes compose distinct arrangements with expression
+  ---
+  duration_ms: 22.016833
+  type: 'test'
+  ...
+# Subtest: low readings and brief gaps retain earned buildup
+ok 27 - low readings and brief gaps retain earned buildup
+  ---
+  duration_ms: 0.110541
+  type: 'test'
+  ...
+# Subtest: quiet cancels new notes; late callbacks cannot catch up bars
+ok 28 - quiet cancels new notes; late callbacks cannot catch up bars
+  ---
+  duration_ms: 6.885625
+  type: 'test'
+  ...
+# Subtest: layer switches remove each part independently
+ok 29 - layer switches remove each part independently
+  ---
+  duration_ms: 23.379083
+  type: 'test'
+  ...
+# Subtest: distance reaches bass and high strings; notes stay bounded
+ok 30 - distance reaches bass and high strings; notes stay bounded
+  ---
+  duration_ms: 12.390375
+  type: 'test'
+  ...
+# Subtest: sustain, bend and density have substantial range
+ok 31 - sustain, bend and density have substantial range
+  ---
+  duration_ms: 11.580625
+  type: 'test'
+  ...
+# Subtest: Off preserves direct playing exactly
+ok 32 - Off preserves direct playing exactly
+  ---
+  duration_ms: 0.333209
+  type: 'test'
+  ...
+# Subtest: layer level changes output mix without changing amp excitation
+ok 33 - layer level changes output mix without changing amp excitation
+  ---
+  duration_ms: 0.134167
+  type: 'test'
+  ...
+# Subtest: each layer fades in independently after entry and holds its earned level
+ok 34 - each layer fades in independently after entry and holds its earned level
+  ---
+  duration_ms: 0.092209
+  type: 'test'
+  ...
+# Subtest: typing uses a lighter struck pickup without changing the attack envelope
+ok 35 - typing uses a lighter struck pickup without changing the attack envelope
+  ---
+  duration_ms: 0.897333
+  type: 'test'
+  ...
+# Subtest: typing touch changes time, articulation and accents without writing a melody
+ok 36 - typing touch changes time, articulation and accents without writing a melody
+  ---
+  duration_ms: 0.136333
+  type: 'test'
+  ...
+# Subtest: Genie phrasing connects nearby notes and harmonic accents inside the CURRENT distance window
+ok 37 - Genie phrasing connects nearby notes and harmonic accents inside the CURRENT distance window
+  ---
+  duration_ms: 0.129958
+  type: 'test'
+  ...
+# Subtest: Send is stronger and longer without adding extra chords or changing pitches
+ok 38 - Send is stronger and longer without adding extra chords or changing pitches
+  ---
+  duration_ms: 0.122792
+  type: 'test'
+  ...
+# Subtest: one phone reduces decorative work under load and recovers when drawing is cheap
+ok 39 - one phone reduces decorative work under load and recovers when drawing is cheap
+  ---
+  duration_ms: 0.468875
+  type: 'test'
+  ...
+# Subtest: retina and large displays keep sharp and background allocations bounded
+ok 40 - retina and large displays keep sharp and background allocations bounded
+  ---
+  duration_ms: 0.156292
+  type: 'test'
+  ...
+# Subtest: frame pacing keeps 60 Hz callbacks and skips surplus high-refresh work
+ok 41 - frame pacing keeps 60 Hz callbacks and skips surplus high-refresh work
+  ---
+  duration_ms: 0.201166
+  type: 'test'
+  ...
+# Subtest: Genie creates only needed histories and rejects expired work without inference
+ok 42 - Genie creates only needed histories and rejects expired work without inference
+  ---
+  duration_ms: 1.799166
+  type: 'test'
+  ...
+# Subtest: silent synth warmup prepares one stream and no musical scheduling
+ok 43 - silent synth warmup prepares one stream and no musical scheduling
+  ---
+  duration_ms: 7.852083
+  type: 'test'
+  ...
+# Subtest: repeated synth handovers retain the audio graph, silence idle voices and reset musical history
+ok 44 - repeated synth handovers retain the audio graph, silence idle voices and reset musical history
+  ---
+  duration_ms: 6.458458
+  type: 'test'
+  ...
+# Subtest: concurrent preparation and first entry build the synth graph once
+ok 45 - concurrent preparation and first entry build the synth graph once
+  ---
+  duration_ms: 6.388542
+  type: 'test'
+  ...
+# Subtest: panic while the synth worklet loads cannot reconnect a retired stream
+ok 46 - panic while the synth worklet loads cannot reconnect a retired stream
+  ---
+  duration_ms: 0.200792
+  type: 'test'
+  ...
+# Subtest: app departure during synth loading leaves only a silent reusable stream
+ok 47 - app departure during synth loading leaves only a silent reusable stream
+  ---
+  duration_ms: 5.24475
+  type: 'test'
+  ...
+# Subtest: overlap group retains streams only on handover, while Silence all fully stops them
+ok 48 - overlap group retains streams only on handover, while Silence all fully stops them
+  ---
+  duration_ms: 0.28275
+  type: 'test'
+  ...
+# Subtest: idle worklet emits zeros, skips synthesis and ignores late actions until resumed
+ok 49 - idle worklet emits zeros, skips synthesis and ignores late actions until resumed
+  ---
+  duration_ms: 1.989042
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 225.302625
+Device picker: same-Wi-Fi selection, partial coverage, router/USB options, waiting/live states, end/switch and hotspot fallback passed.
+Browser runtime: imports, state polling, presentation mounting and teardown passed.
+A failed connection stays visible through a device-list refresh and clears on changing source.
+Package checked: 697 files, 47.6 MiB.

@@ -1,0 +1,7 @@
+{"case":"reveal","phones":1,"mode":"unchanged","samples":60,"medianMs":1.319,"p95Ms":2.007,"captureMs":1.123,"meshMs":0.193,"grainsMs":0,"bursts":1200,"links":600,"vertices":30876,"grains":31424,"meshMarkedForUpload":false,"grainsResampled":false}
+{"case":"reveal","phones":1,"mode":"growing","samples":60,"medianMs":1.37,"p95Ms":4.342,"captureMs":1.134,"meshMs":0.222,"grainsMs":0,"bursts":1452,"links":726,"vertices":37314,"grains":31477,"meshMarkedForUpload":false,"grainsResampled":false}
+{"case":"reveal","phones":3,"mode":"unchanged","samples":60,"medianMs":1.125,"p95Ms":1.577,"captureMs":1.019,"meshMs":0.103,"grainsMs":0,"bursts":1200,"links":600,"vertices":11568,"grains":13689,"meshMarkedForUpload":false,"grainsResampled":false}
+{"case":"reveal","phones":3,"mode":"growing","samples":60,"medianMs":1.175,"p95Ms":2.695,"captureMs":1.045,"meshMs":0.109,"grainsMs":0,"bursts":1284,"links":642,"vertices":12636,"grains":14218,"meshMarkedForUpload":true,"grainsResampled":true}
+{"case":"pianoRings","phraseCount":1,"medianMs":0.639,"vertices":3114,"grains":2582}
+{"case":"pianoRings","phraseCount":5,"medianMs":2.48,"vertices":15570,"grains":3849}
+{"case":"latePacketIdlePoll","retained":80000,"medianMs":0,"p95Ms":0.001}

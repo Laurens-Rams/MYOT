@@ -9,7 +9,7 @@ export class CircleFramePacer{
  }
 }
 export function nextBackgroundLevel(current,{phones,frameMs,workMs,callbackMs=1000/60}){
- if(phones<=1)return 1;
+ if(phones<1)return 1;
  // A steady 30 Hz browser/display with cheap frames is not proof of overload.
  // Keep the data readable in that case; shed decorative work when drawing is
  // actually consuming most of the 60 fps budget.
